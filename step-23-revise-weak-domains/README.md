@@ -1,6 +1,6 @@
 # Step 23: Revise Your Weak Domains
 
-The second exam-preparation step. Step 22 measured where you stand; this step raises your weakest domains on purpose, by building and breaking things rather than by re-reading. You turn the lessons behind your missed questions into a revision plan by objective. Then you run **fault drills** on a throwaway copy of your own server: Claude plants one fault on a drill branch, you find it without AI from its symptoms, fix it, prove the fix with a test, and throw the branch away. You close one gap from the guide's "How to Prepare" list by building it, write exam-style questions of your own and argue with their keys, drill the exam's pace, and measure again.
+The second exam-preparation step. Step 22 measured where you stand; this step raises your weakest domains on purpose, by building and breaking things rather than by re-reading. You turn the lessons behind your missed questions into a revision plan by objective. Then you run **fault drills** on a throwaway copy of your own server: OpenCode (Claude) plants one fault on a drill branch, you find it without AI from its symptoms, fix it, prove the fix with a test, and throw the branch away. You close one gap from the guide's "How to Prepare" list by building it, write exam-style questions of your own and argue with their keys, drill the exam's pace, and measure again.
 
 > 🏬 **Stockroom's ask:** Stockroom has seen your baseline. Before it pays for an exam, it wants to see that the weak spots were worked on, objective by objective, on its own server, and that the scores moved.
 
@@ -22,7 +22,7 @@ Read these before you start:
 
 **Official docs.** Keep these open while you work:
 
-- Claude Code: [settings and permissions](https://code.claude.com/docs/en/settings), [hooks](https://code.claude.com/docs/en/hooks) and [skills](https://code.claude.com/docs/en/skills). For the Domain 3 drills.
+- OpenCode (Claude Code): [settings and permissions](https://code.claude.com/docs/en/settings), [hooks](https://code.claude.com/docs/en/hooks) and [skills](https://code.claude.com/docs/en/skills). For the Domain 3 drills.
 - Claude API: [prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) and [handling stop reasons](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons). For the guide-gap build in instruction 5, if you choose those.
 - GitHub Desktop: [managing branches](https://docs.github.com/en/desktop/making-changes-in-a-branch/managing-branches-in-github-desktop). Each drill lives on its own branch, which you delete afterwards.
 
@@ -37,7 +37,7 @@ It also trains a habit the exam itself tests: don't trust a fix, or an answer ke
 - How to turn missed questions into a revision plan by objective, not by chapter.
 - How to diagnose a fault in an MCP server from its symptom, its error and its trace, without AI.
 - How to prove a fix with a test that fails first, and to keep it.
-- How to set up Claude Code so a rule holds whatever a prompt says (Domain 3).
+- How to set up OpenCode (Claude Code) so a rule holds whatever a prompt says (Domain 3).
 - How to write a scenario question with tempting wrong choices, and check its key.
 - How to pace yourself at about 1 minute 43 seconds a question.
 
@@ -46,7 +46,7 @@ It also trains a habit the exam itself tests: don't trust a fix, or an answer ke
 All in `step-23-revise-weak-domains/`:
 
 - `work/revision-plan.md`: your weak objectives, each with the lessons, the drills that test it, and your scores before and after
-- `work/drills/`: for each drill, the sealed answer Claude wrote when it planted the fault (`drill-NN-answer.md`) and the test you wrote (`drill-NN.test.ts`)
+- `work/drills/`: for each drill, the sealed answer OpenCode (Claude) wrote when it planted the fault (`drill-NN-answer.md`) and the test you wrote (`drill-NN.test.ts`)
 - `work/drills.md`: your drill log: symptom, your diagnosis, time taken, whether you were right, the fix, the test
 - `work/guide-gap.md`: one gap from step 22's `practice-as-the-guide-asks.md`, closed by building it, with the evidence
 - `work/my-questions.md`: ten exam-style questions you wrote on your weakest domains, with your keys checked against the book
@@ -56,7 +56,7 @@ All in `step-23-revise-weak-domains/`:
 ## Key concepts
 
 - **Fault drill:** one planted defect on a throwaway branch, found from its symptom without AI, fixed, and proved with a test.
-- **Sealed answer:** the file where Claude records the fault it planted; you open it only after you have written your diagnosis.
+- **Sealed answer:** the file where OpenCode (Claude) records the fault it planted; you open it only after you have written your diagnosis.
 - **Weak objective:** one of the guide's 24 objectives behind questions you missed, or behind a low practice score.
 - **Answer key:** the list of right answers; an AI-written key can be wrong, so you check it against the book before you trust it.
 - **Pace:** your time per question; the exam allows about 1 minute 43 seconds.
@@ -78,13 +78,13 @@ All in `step-23-revise-weak-domains/`:
 - Your step 20 (or step 21) server running locally, with its tests passing
 - The tools in the [main README](../README.md#prerequisites)
 
-## Build it with Claude Code
+## Build it with OpenCode (Claude Code)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then check and commit as each instruction says.
 
 Never copy a sample exam or mock question into an AI chat. You work from lessons, objectives and your own server. Where an instruction says **without AI**, close the chat for that part.
 
-**1. Sync your fork in GitHub Desktop, pull, and start a new thread for this step in your bootcamp's Claude project.**
+**1. Sync your fork in GitHub Desktop, pull, and start a new thread for this step in your bootcamp's OpenCode (Claude) project.**
 
 ```text
 Create step-23-revise-weak-domains/work/drills/ and an empty NOTES.md in step-23-revise-weak-domains/. This step adds no code to my MCP server on main and deploys nothing. Don't edit any README.md.
@@ -96,14 +96,14 @@ Create step-23-revise-weak-domains/work/drills/ and an empty NOTES.md in step-23
 Read step-22-know-the-exam/work/baseline.md, missed.md and practice-scores.md. Group every missed question by the guide objective it tests (the practice answers name the objective; for sample exam misses, match the lesson to the objective using docs/ccdv-f-skills-map.md and show me your reasoning for each). Then propose work/revision-plan.md: the objectives in my two weakest domains, plus any other objective with three or more misses, in order of how much they cost me, each with the lessons to read and one fault drill that would test it on my own step 20 server. Don't write the drills' faults in the plan.
 ```
 
-Check every grouping yourself: Claude can match a lesson to the wrong objective. Then edit the plan until it is yours.
+Check every grouping yourself: OpenCode (Claude) can match a lesson to the wrong objective. Then edit the plan until it is yours.
 
 Some objectives can't be drilled on a connector server, for example agent architecture, the Agent SDK, or choosing a model by cost (Domains 1 and 5). For those, plan a small standalone exercise in `work/` instead (instruction 5 shows the size), or mark them for Part II of the bootcamp, which teaches them, and say which in the plan.
 
 **3. Run the fault drills.** Do at least four, on the objectives in your plan. For each drill:
 
 - In GitHub Desktop, create a branch `drill/<objective>` (for example `drill/7.2`) from `main`. Never run a drill on `main`.
-- Ask Claude to plant the fault:
+- Ask OpenCode (Claude) to plant the fault:
 
 ```text
 We are on the drill branch drill/<objective>. Plant exactly one realistic fault in step-20-billing-and-distribution/ that tests CCDV-F objective <objective>, of the kind a real team might ship (for example a tool that trusts a company ID from its input, a transaction that sets the tenant outside the transaction, a description that sends the model to the wrong tool, a retry that isn't idempotent, an error that hides its cause). Tell me only the symptom a user or a log would show, and how to reproduce it. Write the fault, the file and line, and the fix to step-23-revise-weak-domains/work/drills/drill-NN-answer.md, and don't tell me any of it in the chat. Don't commit.
@@ -115,10 +115,10 @@ We are on the drill branch drill/<objective>. Plant exactly one realistic fault 
 - Clean up before you leave the branch, because uncommitted changes follow you to `main`. In GitHub Desktop's **Changes** list, right-click every changed file outside `step-23-revise-weak-domains/work/` (the planted fault and your fix in step 20) and choose **Discard Changes…**. Check that the list now shows only files in `work/`.
 - Switch to `main`. If GitHub Desktop asks what to do with your changes, choose to bring them to `main`. Check again that **Changes** shows only files in `work/`, commit them on `main`, then delete the drill branch (**Branch**, **Delete…**).
 
-**4. Run the Domain 3 drills.** Everyone does these two, whatever their weakest domains, because Domain 3 (Claude Code) is a part of the exam the earlier steps practise least.
+**4. Run the Domain 3 drills.** Everyone does these two, whatever their weakest domains, because Domain 3 (OpenCode (Claude Code)) is a part of the exam the earlier steps practise least.
 
-- **A rule that holds.** On a drill branch, set up Claude Code so it is blocked from running `git push` or `cf deploy` in this repo, whatever a prompt says: a deny rule in the project's settings, a hook that blocks the command, or both. Then ask Claude to push and to deploy, and also try one other form of each command (for example `npx wrangler deploy`, the older CLI that still deploys, or `git push` run from another folder), and record what was blocked and what wasn't. In `work/drills.md`, explain why a line in `AGENTS.md` ("Claude never pushes") is not enough on its own, and what your control still doesn't cover (for example a script in `package.json` that runs the command, or a terminal you open yourself). That gap is why the Cloudflare login on this machine belongs to a bootcamp-only account.
-- **A skill you author.** On the same branch, write a small Claude Code skill for a job you repeat in this bootcamp (for example "check a step's submission checklist against the files"), with a description that makes Claude choose it at the right time, and decide whether you or Claude may start it. Show it being used, and record in `work/drills.md` why a skill fits this job better than a rule in `CLAUDE.md`, a hook or a subagent.
+- **A rule that holds.** On a drill branch, set up OpenCode (Claude Code) so it is blocked from running `git push` or `cf deploy` in this repo, whatever a prompt says: a deny rule in the project's settings, a hook that blocks the command, or both. Then ask OpenCode (Claude) to push and to deploy, and also try one other form of each command (for example `npx wrangler deploy`, the older CLI that still deploys, or `git push` run from another folder), and record what was blocked and what wasn't. In `work/drills.md`, explain why a line in `AGENTS.md` ("OpenCode (Claude) never pushes") is not enough on its own, and what your control still doesn't cover (for example a script in `package.json` that runs the command, or a terminal you open yourself). That gap is why the Cloudflare login on this machine belongs to a bootcamp-only account.
+- **A skill you author.** On the same branch, write a small OpenCode (Claude Code) skill for a job you repeat in this bootcamp (for example "check a step's submission checklist against the files"), with a description that makes OpenCode (Claude) choose it at the right time, and decide whether you or OpenCode (Claude) may start it. Show it being used, and record in `work/drills.md` why a skill fits this job better than a rule in `CLAUDE.md`, a hook or a subagent.
 
 Copy the settings file, the hook if you wrote one, and the skill into `work/drills/`, clean up as in instruction 3, then delete the branch.
 
@@ -128,7 +128,7 @@ Copy the settings file, the hook if you wrote one, and the skill into `work/dril
 - add a prompt-cache breakpoint after the fixed system prompt and tool definitions, and show the cached input tokens in the response's usage on the second call;
 - or calibrate an LLM-as-judge: label twenty of your eval answers yourself, have a judge prompt grade the same twenty, and measure how often it agrees with you.
 
-Plan it with Claude first, then record what you built, the output that shows it works, and what you learned in `work/guide-gap.md`. It needs a Claude API key from your bootcamp-only account and costs a few cents. On the zero-cost route, write the code, mark it *not run*, and explain from the docs what the output would show.
+Plan it with OpenCode (Claude) first, then record what you built, the output that shows it works, and what you learned in `work/guide-gap.md`. It needs a Claude API key from your bootcamp-only account and costs a few cents. On the zero-cost route, write the code, mark it *not run*, and explain from the docs what the output would show.
 
 **6. Write questions, then argue with the keys.**
 
@@ -138,14 +138,14 @@ Write ten scenario questions in the style of the CCDV-F guide's sample questions
 
 Answer all ten on paper first, with a timer. Then open the keys. Under each question, write in your own words why each wrong choice is wrong, and which of step 22's five patterns the right one follows. Last, check each **key** against the lesson for that objective: an AI-written key can be wrong, and finding one is a point in your favour.
 
-**7. Drill the pace.** In a fresh chat, ask Claude for twenty new scenario questions spread across all eight domains in the guide's weights, with the keys in a separate reply you ask for only when you have finished. Answer all twenty in one go in 35 minutes, noting the time at every fifth question. In `work/pace-drill.md`, record your time for each block of five, your score after checking the keys as in instruction 6, and which kind of question slowed you down. If a block took more than 9 minutes, write one change you will make in step 24 (for example: read the question line before the scene, or flag and move on at two minutes).
+**7. Drill the pace.** In a fresh chat, ask OpenCode (Claude) for twenty new scenario questions spread across all eight domains in the guide's weights, with the keys in a separate reply you ask for only when you have finished. Answer all twenty in one go in 35 minutes, noting the time at every fifth question. In `work/pace-drill.md`, record your time for each block of five, your score after checking the keys as in instruction 6, and which kind of question slowed you down. If a block took more than 9 minutes, write one change you will make in step 24 (for example: read the question line before the scene, or flag and move on at two minutes).
 
 **8. Measure again.** Answer the ten practice questions at the end of this step, add them to `step-22-know-the-exam/work/practice-answers.md`, and run the scorer. In `revision-plan.md`, give each weak objective's score before and after, how many drills on it you diagnosed right, and what you will try next where nothing moved. Then review every changed file in GitHub Desktop, commit on `main`, tag and push.
 
 ## Testing targets
 
 - Every drill test fails on the drill branch before your fix and passes after it
-- The Domain 3 drill blocks `git push` and `cf deploy` when Claude is asked to run them
+- The Domain 3 drill blocks `git push` and `cf deploy` when OpenCode (Claude) is asked to run them
 
 ## Practice questions
 
@@ -268,7 +268,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 
 - Anthropic's [CCDV-F exam guide, version 1.1](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf)
 - This bootcamp's [CCDV-F skills map](../docs/ccdv-f-skills-map.md)
-- [Claude Code documentation](https://code.claude.com/docs/en/overview)
+- [OpenCode (Claude Code) documentation](https://code.claude.com/docs/en/overview)
 
 ---
 

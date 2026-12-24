@@ -20,7 +20,7 @@
 - write a validated, transactional `create_order` tool scoped to the signed-in user
 - force row-level security on every business table, set the company once per transaction, and prove with planted bugs which check catches which mistake
 
-**Have open:** your Claude project (a new thread for each step), GitHub Desktop, a terminal for secrets, the MCP Inspector, claude.ai or Claude Desktop and the Neon console.
+**Have open:** your OpenCode (Claude) project (a new thread for each step), GitHub Desktop, a terminal for secrets, the MCP Inspector, claude.ai or Claude Desktop and the Neon console.
 
 **What you'll make** (some of it is finished at home):
 
@@ -51,7 +51,7 @@ Today: instructions 1 to 6, in this order. The [step itself](../../step-06-neon-
 
 > 🏬 **Stockroom's ask:** Stockroom's first paying customers are coming on. Their staff will page through thousands of orders and record new ones, and they must never see another customer's rows, even if one of your queries has a bug.
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 5 code into `step-06-neon-production/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 5 code into `step-06-neon-production/`.**
 
 ```text
 Copy my step-05 code into step-06-neon-production/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-06 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -106,7 +106,7 @@ Plan about 4 to 6 hours. Short of time? See [what to cut first](../semester-edit
 
 **1. Finish the work.** Step 06: the rest of instruction 6 (the gaps from lesson 19.10, the data matrix, the three planted bugs and the query check), instruction 7 (deploy and test), screenshots, tag `step-06-done` and push.
 
-**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
+**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then OpenCode (Claude) tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
 
 ```text
 Practice questions for class 5.
@@ -120,7 +120,7 @@ Use the practice-questions skill for the book's questions for step 06.
 
 **3. Your notes and reflection.** Fill in each step's `NOTES.md` ([the layout](../notes-template.md)): the live `/mcp` URL first, your route and your hours, what the step asks for in it, and your reflection last: what you learned, what was hard and how you got past it, and what you will learn next on your own.
 
-**4. Check each step before you commit it,** in that step's thread in your Claude project. Fix what it lists, then commit, tag the finished step `step-NN-done` and push in GitHub Desktop:
+**4. Check each step before you commit it,** in that step's thread in your OpenCode (Claude) project. Fix what it lists, then commit, tag the finished step `step-NN-done` and push in GitHub Desktop:
 
 ```text
 Use the work-checker skill to check my step 06 before I commit.
@@ -128,7 +128,7 @@ Use the work-checker skill to check my step 06 before I commit.
 
 **5. Read for the next class:** the lessons under **Before class** on [class 6](class-06.md)'s page.
 
-**Claude plan:** Claude Pro (Claude Code). Neon's Free plan and Hyperdrive on Cloudflare's free plan. **Free route:** plant and remove the three bugs exactly as the step says, and write the proof in `NOTES.md`; it is the evidence that your free model's code is safe.
+**OpenCode (Claude) plan:** Claude Pro (OpenCode). Neon's Free plan and Hyperdrive on Cloudflare's free plan. **Free route:** plant and remove the three bugs exactly as the step says, and write the proof in `NOTES.md`; it is the evidence that your free model's code is safe.
 
 ---
 

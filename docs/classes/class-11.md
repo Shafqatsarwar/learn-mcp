@@ -20,7 +20,7 @@
 - refuse tokens for another audience, cut every tool down to least privilege, and confirm every destructive action through elicitation with a sealed request state and a two-call fallback
 - show that injected text can't cause a write, and that secrets never reach logs or tool results
 
-**Have open:** your Claude project (a new thread for each step), GitHub Desktop, a terminal for secrets, the MCP Inspector, claude.ai or Claude Desktop and the Neon console.
+**Have open:** your OpenCode (Claude) project (a new thread for each step), GitHub Desktop, a terminal for secrets, the MCP Inspector, claude.ai or Claude Desktop and the Neon console.
 
 **What you'll make** (some of it is finished at home):
 
@@ -33,7 +33,7 @@ A hardened version of the server, plus `SECURITY.md` in the step folder: the thr
 | Start | Do | Where | Done when |
 | --- | --- | --- | --- |
 | 0:00 | Recall, then the concept talk: what can go wrong in an MCP server | — | — |
-| 0:15 | Copy, and the threat model drafted in pairs before Claude proposes any fix | Instructions 1 and 2 | `SECURITY.md` lists the threats and who is affected |
+| 0:15 | Copy, and the threat model drafted in pairs before OpenCode (Claude) proposes any fix | Instructions 1 and 2 | `SECURITY.md` lists the threats and who is affected |
 | 1:15 | Tokens and permissions | Instruction 3 | Wrong-audience tokens are refused |
 | 1:55 | Confirm destructive actions with elicitation | Instruction 4 | A changed, expired or cross-company confirmation is refused |
 | 2:50 | Check and commit | Done today when | Pushed |
@@ -50,7 +50,7 @@ Today: instructions 1 to 4, in this order. The [step itself](../../step-16-secur
 
 > 🏬 **Stockroom's ask:** A large retailer's security team sends Stockroom a questionnaire before it will connect anything. Stockroom needs a threat model and proof that each risk is handled.
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 15 code into `step-16-security-hardening/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 15 code into `step-16-security-hardening/`.**
 
 ```text
 Copy my step-15 code into step-16-security-hardening/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-16 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -92,7 +92,7 @@ Plan about 3 to 4 hours. Short of time? See [what to cut first](../semester-edit
 
 **1. Finish the work.** Step 16: instruction 5 (input and output), instruction 6 (secrets, limits and audit), instruction 7 (prove it), deploy, screenshots, tag `step-16-done` and push.
 
-**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
+**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then OpenCode (Claude) tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
 
 ```text
 Practice questions for class 11.
@@ -106,7 +106,7 @@ Use the practice-questions skill for the book's questions for step 16.
 
 **3. Your notes and reflection.** Fill in each step's `NOTES.md` ([the layout](../notes-template.md)): the live `/mcp` URL first, your route and your hours, what the step asks for in it, and your reflection last: what you learned, what was hard and how you got past it, and what you will learn next on your own.
 
-**4. Check each step before you commit it,** in that step's thread in your Claude project. Fix what it lists, then commit, tag the finished step `step-NN-done` and push in GitHub Desktop:
+**4. Check each step before you commit it,** in that step's thread in your OpenCode (Claude) project. Fix what it lists, then commit, tag the finished step `step-NN-done` and push in GitHub Desktop:
 
 ```text
 Use the work-checker skill to check my step 16 before I commit.
@@ -114,7 +114,7 @@ Use the work-checker skill to check my step 16 before I commit.
 
 **5. Read for the next class:** the lessons under **Before class** on [class 12](class-12.md)'s page.
 
-**Claude plan:** Claude Pro (Claude Code). **Free route:** keep the sealed confirmation in every later step, because a free model refactoring may "simplify" it away.
+**OpenCode (Claude) plan:** Claude Pro (OpenCode). **Free route:** keep the sealed confirmation in every later step, because a free model refactoring may "simplify" it away.
 
 ---
 

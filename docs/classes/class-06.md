@@ -20,7 +20,7 @@
 - resolve one tenant context per request, route shared and dedicated companies, and re-check membership and role on every call
 - prove isolation with a cross-tenant suite for a shared-tier and a dedicated-tier company
 
-**Have open:** your Claude project (a new thread for each step), GitHub Desktop, a terminal for secrets, the MCP Inspector, claude.ai or Claude Desktop and the Neon console.
+**Have open:** your OpenCode (Claude) project (a new thread for each step), GitHub Desktop, a terminal for secrets, the MCP Inspector, claude.ai or Claude Desktop and the Neon console.
 
 **What you'll make** (some of it is finished at home):
 
@@ -58,7 +58,7 @@ Today: instructions 1 to 4, in this order. The [step itself](../../step-07-multi
 
 > 🏬 **Stockroom's ask:** Stockroom is signing many small distributors on a shared plan and one large retailer that insists on its own database and its own sign-in. One deployment must serve them all, and a single leak between them would end Stockroom's business.
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 6 code into `step-07-multi-tenancy/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 6 code into `step-07-multi-tenancy/`.**
 
 ```text
 Copy my step-06 code into step-07-multi-tenancy/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-07 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -105,7 +105,7 @@ Plan about 5 to 7 hours. Short of time? See [what to cut first](../semester-edit
 
 **1. Finish the work.** Step 07: instruction 5 (company settings and members), the optional instruction 6 (per-company single sign-on), instruction 7 (the cross-tenant suite), instruction 8 (deploy and test), screenshots, tag `step-07-done` and push.
 
-**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
+**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then OpenCode (Claude) tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
 
 ```text
 Practice questions for class 6.
@@ -119,7 +119,7 @@ Use the practice-questions skill for the book's questions for step 07.
 
 **3. Your notes and reflection.** Fill in each step's `NOTES.md` ([the layout](../notes-template.md)): the live `/mcp` URL first, your route and your hours, what the step asks for in it, and your reflection last: what you learned, what was hard and how you got past it, and what you will learn next on your own.
 
-**4. Check each step before you commit it,** in that step's thread in your Claude project. Fix what it lists, then commit, tag the finished step `step-NN-done` and push in GitHub Desktop:
+**4. Check each step before you commit it,** in that step's thread in your OpenCode (Claude) project. Fix what it lists, then commit, tag the finished step `step-NN-done` and push in GitHub Desktop:
 
 ```text
 Use the work-checker skill to check my step 07 before I commit.
@@ -127,7 +127,7 @@ Use the work-checker skill to check my step 07 before I commit.
 
 **5. Read for the next class:** the lessons under **Before class** on [class 7](class-07.md)'s page.
 
-**Claude plan:** Claude Pro (Claude Code). A second Neon database for the dedicated company fits Neon's Free plan. **Free route:** test that company A's tools against company B's data return the same "not found" as a missing row.
+**OpenCode (Claude) plan:** Claude Pro (OpenCode). A second Neon database for the dedicated company fits Neon's Free plan. **Free route:** test that company A's tools against company B's data return the same "not found" as a missing row.
 
 ---
 

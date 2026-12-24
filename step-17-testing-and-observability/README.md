@@ -1,6 +1,6 @@
 # Step 17: Testing, Evals and Observability
 
-Prove the server works, keep proving it on every change, and see what it does once real users arrive. You add automated tests that run the Worker the way Cloudflare does, integration tests that call the server over MCP, an **eval set** that checks the model picks the right tool and widget for realistic requests in Claude and ChatGPT, and structured logs, traces and metrics on Cloudflare. You also write down the server's architecture, the few boundaries every change must stay inside, and add a check that blocks any change that crosses one, because from here on coding agents write most of your changes and nobody can read every line. Last, you go beyond code and tests: an agent drives your deployed app in a real browser, you compare its answers with business answers you worked out yourself, and you write the evidence in `VERIFICATION.md`.
+Prove the server works, keep proving it on every change, and see what it does once real users arrive. You add automated tests that run the Worker the way Cloudflare does, integration tests that call the server over MCP, an **eval set** that checks the model picks the right tool and widget for realistic requests in OpenCode (Claude) and ChatGPT, and structured logs, traces and metrics on Cloudflare. You also write down the server's architecture, the few boundaries every change must stay inside, and add a check that blocks any change that crosses one, because from here on coding agents write most of your changes and nobody can read every line. Last, you go beyond code and tests: an agent drives your deployed app in a real browser, you compare its answers with business answers you worked out yourself, and you write the evidence in `VERIFICATION.md`.
 
 > 🏬 **Stockroom's ask:** Stockroom ships changes every week and can't afford a reworded tool description that silently breaks a customer's workflow. It wants tests, evals and logs that catch it first.
 
@@ -22,7 +22,7 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 **Optional reading.** Not required, and it adds nothing to the submission checklist:
 
 - [Software Factories, Light and Dark](https://addyo.substack.com/p/software-factories-light-and-dark) (Addy Osmani, July 2026; one practitioner's view, not a study). Osmani argues that checking code, not writing it, limits how much autonomy an agent should get: give a loop only "as much autonomy as you can cheaply and reliably verify." He recommends types, test seams and clear boundaries to help catch mistakes. This step puts part of that argument into practice with tests, evals and an architecture check. Those checks give you evidence, not a guarantee. The article doesn't change what you build.
-- [The AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) (Louis Claxton, Anthropic, August 2026; one vendor's view of its own products, not a study), its **Test** section. Claude checks its own work with tests and builds before a person looks, and "If a test fails, fix the code, not the test." A test can still be wrong: then Claude should say why, and you approve that change on its own, never as part of making the code pass. It also suggests a small eval set (20 to 50 tasks) that runs in CI whenever `CLAUDE.md`, skills or hooks change, with every production incident turned into a new eval. Compare that with the eval set you build in this step. The article doesn't change what you build.
+- [The AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) (Louis Claxton, Anthropic, August 2026; one vendor's view of its own products, not a study), its **Test** section. OpenCode (Claude) checks its own work with tests and builds before a person looks, and "If a test fails, fix the code, not the test." A test can still be wrong: then OpenCode (Claude) should say why, and you approve that change on its own, never as part of making the code pass. It also suggests a small eval set (20 to 50 tasks) that runs in CI whenever `CLAUDE.md`, skills or hooks change, with every production incident turned into a new eval. Compare that with the eval set you build in this step. The article doesn't change what you build.
 
 **Official docs.** Keep these open while you build:
 
@@ -53,7 +53,7 @@ By now the server has many moving parts, and a change to one tool description ca
 
 - Run unit tests in the Workers runtime with real bindings (KV, D1, Durable Objects, Queues)
 - Write integration tests that call the server over MCP, signed in as test users
-- Build an eval set of realistic prompts with expected tools and widgets, run it automatically through the Claude API's MCP connector, and run a manual pass in Claude and ChatGPT
+- Build an eval set of realistic prompts with expected tools and widgets, run it automatically through the Claude API's MCP connector, and run a manual pass in OpenCode (Claude) and ChatGPT
 - Log every tool call as structured data, without secrets or full personal data
 - Trace a tool call across Neon, queues and workflows, and read metrics
 - Write the server's boundaries in `ARCHITECTURE.md` and enforce them with an architecture check that blocks a change
@@ -91,13 +91,13 @@ A test suite (unit, integration and isolation tests), an `evals/` folder with 30
 - [Step 16](../step-16-security-hardening/)
 - The tools and accounts listed in the [main README](../README.md#prerequisites)
 
-## Build it with Claude Code
+## Build it with OpenCode (Claude Code)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
-Every step is built with **Claude in a thread of your bootcamp's Claude project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what Claude proposes before you approve it, because understanding the code is the point. Claude never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
+Every step is built with **OpenCode (Claude) in a thread of your bootcamp's OpenCode (Claude) project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what OpenCode (Claude) proposes before you approve it, because understanding the code is the point. OpenCode (Claude) never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 16 code into `step-17-testing-and-observability/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 16 code into `step-17-testing-and-observability/`.**
 
 ```text
 Copy my step-16 code into step-17-testing-and-observability/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-17 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -141,7 +141,7 @@ Write the failure the check printed in `NOTES.md`. If it did not fail, the check
 Add a CI workflow that runs the tests and scripts/check-architecture.sh on every push. Deploy, trigger a few tool calls from Claude and ChatGPT, and show me the logs, a trace and the metrics for them with cf (npx cf o11y telemetry query, and npx cf observability tail for live logs).
 ```
 
-**8. Verify the running app and its business answers.** Read [Agentic Application Verification](../docs/agentic-app-verification.md) first. Two design calls are yours, and `VERIFICATION.md` records both: which browser driver you use (Claude in Chrome, Chrome DevTools for agents or Playwright) and why, and which oracle cases and match rule matter to Stockroom. Work out every oracle answer yourself, with your own SQL on your Neon branch or a spreadsheet of the seed rows, before you ask Claude to compare.
+**8. Verify the running app and its business answers.** Read [Agentic Application Verification](../docs/agentic-app-verification.md) first. Two design calls are yours, and `VERIFICATION.md` records both: which browser driver you use (Claude in Chrome, Chrome DevTools for agents or Playwright) and why, and which oracle cases and match rule matter to Stockroom. Work out every oracle answer yourself, with your own SQL on your Neon branch or a spreadsheet of the seed rows, before you ask OpenCode (Claude) to compare.
 
 ```text
 Help me verify this server at the four levels in docs/agentic-app-verification.md. First, show me what levels 1 and 2 already prove, with the commands and their results. Then help me write verification/oracle.md: suggest at least ten business questions about my seed data, covering a money total, a top-N ranking, a date edge, an empty result and a cross-tenant request, and list the browser drivers I could use with what each costs me. I will choose the cases, the match rule and the driver, and I will work out each answer myself, so don't compute any oracle answer. Once I have filled them in, write a script that calls the tools over MCP as my two test users and compares each structured result with the oracle. Then drive a real browser against my deployed server as my test users only (I will sign in myself, and you never type a password), ask the oracle questions that show a widget, and record what each widget showed, any console error and a screenshot in verification/browser/. List every mismatch and stop. Don't change any code until I have read the mismatches and decided whether the oracle or the code is wrong. Then draft VERIFICATION.md with the four-level table for this commit, what failed and what I changed, and what this does not prove.
@@ -160,7 +160,7 @@ If every oracle case passed on the first run, add one case you expect to fail (f
 
 > 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 17` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
 
-**1.** A team rewords the description of `get_sales_summary`. Unit and integration tests pass, but in Claude the model now picks `list_orders` for "how did we do in March?". Which check would have caught this before release? *Choose one.*
+**1.** A team rewords the description of `get_sales_summary`. Unit and integration tests pass, but in OpenCode (Claude) the model now picks `list_orders` for "how did we do in March?". Which check would have caught this before release? *Choose one.*
 
 - **A.** A snapshot test that fails whenever any of the tool descriptions change in the code
 - **B.** An eval set of realistic prompts with expected tools, run against a real model
@@ -202,12 +202,12 @@ If every oracle case passed on the first run, add one case you expect to fail (f
 - **C.** Snapshot tests that save each response and compare it again on the next run
 - **D.** Cloudflare's Vitest plugin, which runs tests in the Workers runtime
 
-**7.** An eval script calls the Claude API with the team's MCP server attached and must record which tool Claude called and with what arguments. How should it find them? *Choose one.*
+**7.** An eval script calls the Claude API with the team's MCP server attached and must record which tool OpenCode (Claude) called and with what arguments. How should it find them? *Choose one.*
 
 - **A.** Turn on streaming and parse the text deltas for the tool's name as they arrive
 - **B.** Set `tool_choice` to the expected tool, then record that the call was made
 - **C.** Read the tool-use blocks in the response content, with their name and input fields
-- **D.** Read the response's `stop_reason`, which names the tool Claude called last
+- **D.** Read the response's `stop_reason`, which names the tool OpenCode (Claude) called last
 
 **8.** The eval set has 30 prompts and passes 29. The team wants to add an LLM judge to grade answer quality. Before trusting the judge, what should they do? *Choose one.*
 
@@ -230,7 +230,7 @@ If every oracle case passed on the first run, add one case you expect to fail (f
 - **C.** Move order creation to a queue, so the tool returns before the insert runs
 - **D.** Check how the Worker reaches Neon, such as Hyperdrive pooling or a sleeping branch
 
-**11.** The automated eval through the Claude API passes 30 of 30 prompts. Why does the step still ask for a manual pass in Claude and ChatGPT? *Choose one.*
+**11.** The automated eval through the Claude API passes 30 of 30 prompts. Why does the step still ask for a manual pass in OpenCode (Claude) and ChatGPT? *Choose one.*
 
 - **A.** The API run uses a smaller model than the apps, so its results don't apply to what users see
 - **B.** Automated evals can't check tool calls, so the manual pass is the only way to see which tool was used
@@ -242,7 +242,7 @@ If every oracle case passed on the first run, add one case you expect to fail (f
 - **A.** Run typecheck, tests and the architecture check in CI on every push, and fail on any error
 - **B.** Add a reminder to `NOTES.md` to run all of the checks by hand before every commit and every push
 - **C.** Run the checks weekly on the main branch, and fix whatever failures turn up
-- **D.** Ask Claude Code to run the checks at the end of each thread and to report back what it found
+- **D.** Ask OpenCode (Claude Code) to run the checks at the end of each thread and to report back what it found
 
 **13.** A trace of `bulk_import_orders` stops at the queue, and the consumer's spans show up as a separate, unlinked trace. What should change? *Choose one.*
 
@@ -251,7 +251,7 @@ If every oracle case passed on the first run, add one case you expect to fail (f
 - **C.** Give the consumer its own service name, so that its traces are easier to find in the dashboard
 - **D.** Pass the trace context with the request ID in the message, then continue the trace in the consumer
 
-**14.** An eval case checks only the final text of Claude's answer. What should each case record as well? *Choose one.*
+**14.** An eval case checks only the final text of OpenCode (Claude)'s answer. What should each case record as well? *Choose one.*
 
 - **A.** The model's temperature setting, so that the very same answer comes back on every run of the case
 - **B.** The expected tools, their key arguments and the expected widget, each one scored apart from the text
@@ -282,7 +282,7 @@ If every oracle case passed on the first run, add one case you expect to fail (f
 
 **6. D.** Running tests in the real runtime catches what mocks hide. (A) still mocks, (B) uses the real runtime but only by hand before releases, so it doesn't check each change, and (C) checks that output didn't change, not that it was right. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
 
-**7. C.** The API returns tool calls as structured content blocks, so read those. (A) still parses free text, (B) forces the tool, so the eval no longer tests Claude's choice, and (D) misreads `stop_reason`, which says why the turn ended, not which tool ran. *Domain 2, Applications and Integration (2.1 Messages API Mechanics). Read:* [14.9 Reading SDK-shaped code](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/reading-sdk-code/)
+**7. C.** The API returns tool calls as structured content blocks, so read those. (A) still parses free text, (B) forces the tool, so the eval no longer tests OpenCode (Claude)'s choice, and (D) misreads `stop_reason`, which says why the turn ended, not which tool ran. *Domain 2, Applications and Integration (2.1 Messages API Mechanics). Read:* [14.9 Reading SDK-shaped code](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/reading-sdk-code/)
 
 **8. A.** A judge is a measuring tool, and it must be checked against human labels. (B) may help, but still leaves the judge unchecked, (C) trusts plausible text, and (D) checks consistency, not accuracy. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/)
 
@@ -316,7 +316,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `VERIFICATION.md` covers all four levels of [verification](../docs/agentic-app-verification.md) for the commit you tag: what ran, the result and the evidence for each, with your oracle (cases, answers you worked out yourself and how) in `verification/oracle.md`, browser screenshots in `verification/browser/`, what failed and what you changed, and what this does not prove
 - [ ] It works in claude.ai or Claude Desktop
 - [ ] It works in ChatGPT (custom MCP server)
-- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing passing CI, your eval results, and a trace of a tool call from **Claude** or **ChatGPT**
+- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing passing CI, your eval results, and a trace of a tool call from **OpenCode (Claude)** or **ChatGPT**
 - [ ] NOTES.md starts with this step's live `/mcp` URL
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-17-done` and pushed (in GitHub Desktop: **History**, right-click the commit, **Create Tag…**, then **Push origin**)

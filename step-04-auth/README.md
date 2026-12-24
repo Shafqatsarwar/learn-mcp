@@ -4,7 +4,7 @@ Protect the server so that only signed-in users can use it, and so that every to
 
 > 🏬 **Stockroom's ask:** Stockroom sells to companies, not individuals. Each customer company's staff must sign in and see only their own notes, admins need more rights than members, and Stockroom's bigger prospects already ask whether their staff can sign in with their company accounts (SSO).
 
-> 🎓 **In a class?** This step is part of **class 3 of 15**. Open the [class 3 workspace](../docs/classes/class-03.md) for the day's plan and prompts. In class: instructions 1 to 7, as far as signing in from Claude; an AI-free challenge and a defence rehearsal. At home: signing in from ChatGPT, instructions 8 and 9, a second AI's review, **defence 1**. Class learners submit **milestone 1** after class 3. Studying on your own, or in the hackathon? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 3 of 15**. Open the [class 3 workspace](../docs/classes/class-03.md) for the day's plan and prompts. In class: instructions 1 to 7, as far as signing in from OpenCode (Claude); an AI-free challenge and a defence rehearsal. At home: signing in from ChatGPT, instructions 8 and 9, a second AI's review, **defence 1**. Class learners submit **milestone 1** after class 3. Studying on your own, or in the hackathon? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 ## Learn first
 
@@ -22,7 +22,7 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 
 - [MCP: Authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization). The OAuth rules every remote MCP server follows.
 - [MCP: Authorization server discovery](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/authorization-server-discovery). The metadata clients look for after a 401.
-- [MCP: Client registration](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/client-registration). How Claude and ChatGPT register with your auth server. Client ID Metadata Documents are now the preferred way; Dynamic Client Registration is deprecated in this spec version but still allowed for older clients.
+- [MCP: Client registration](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/client-registration). How OpenCode (Claude) and ChatGPT register with your auth server. Client ID Metadata Documents are now the preferred way; Dynamic Client Registration is deprecated in this spec version but still allowed for older clients.
 - [MCP: Authorization extensions](https://modelcontextprotocol.io/extensions/auth/overview). What the official extensions add on top of the core spec: client credentials for machines, and Enterprise-Managed Authorization for companies.
 - [MCP: Enterprise-Managed Authorization](https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization). How a company's identity provider (such as Okta) authorizes your server once for all its staff.
 - [Better Auth: MCP plugin](https://better-auth.com/docs/plugins/mcp). Better Auth's support for MCP servers, now in its own packages: `@better-auth/mcp` (the `mcp()` plugin, which is itself the OAuth server), `@better-auth/cimd` (Client ID Metadata Documents) and the `jwt()` plugin from `better-auth/plugins`. Older guides import an MCP plugin from `better-auth/plugins`, which no longer exists.
@@ -34,12 +34,12 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 
 ## Why this step matters
 
-Real servers act on behalf of real users. Claude and ChatGPT both support OAuth when connecting to a remote MCP server. Getting auth right early means every later step (business data, UI, tasks) can safely be per-user.
+Real servers act on behalf of real users. OpenCode (Claude) and ChatGPT both support OAuth when connecting to a remote MCP server. Getting auth right early means every later step (business data, UI, tasks) can safely be per-user.
 
 ## Why this technology in an MCP server: OAuth with Better Auth and Cloudflare D1
 
 - **What it is.** OAuth is the sign-in standard that MCP's authorization spec is built on. Better Auth is a TypeScript library that can act as the OAuth server for your MCP server. D1 is Cloudflare's SQLite database, where Better Auth keeps users, sessions and registered clients. Its open-source `@better-auth/sso` plugin adds single sign-on with a company's own identity provider (such as Okta or Microsoft Entra ID) over OIDC or SAML.
-- **Why an MCP server uses it.** When a user adds your server as a connector, Claude and ChatGPT run the OAuth sign-in for them and then send a token with every request. That token tells your tools **who** is calling, which is what lets the server keep each user's data apart and decide what each user may do.
+- **Why an MCP server uses it.** When a user adds your server as a connector, OpenCode (Claude) and ChatGPT run the OAuth sign-in for them and then send a token with every request. That token tells your tools **who** is calling, which is what lets the server keep each user's data apart and decide what each user may do.
 - **What it solves.** A shared API key can't tell one person from another, can't be limited per user, and is hard to revoke (book lesson 18.1). OAuth gives each user their own revocable access, which clients and their security teams expect.
 - **Why SSO matters for client work.** Enterprise clients usually require their staff to sign in with the company account their IT team manages, so access starts and ends with employment. Better Auth gives you that with an open-source plugin, inside your own Worker and database, instead of a paid identity service. SSO proves who the person is; your server still decides what they may do.
 - **Alternatives.** Hosted identity providers such as Auth0, Clerk, WorkOS or Stytch, or Cloudflare's own OAuth provider library for Workers. We use Better Auth because it supports SSO through an open-source plugin, runs inside your Worker, stores its data in your own database and is what the book teaches.
@@ -50,7 +50,7 @@ Real servers act on behalf of real users. Claude and ChatGPT both support OAuth 
 
 - Understand how MCP authorization works: the server as an OAuth resource server, discovery metadata, and tokens on every request
 - Set up Better Auth on Cloudflare Workers, with Cloudflare D1 as its database
-- Run the OAuth flow when a user adds the connector in Claude or ChatGPT
+- Run the OAuth flow when a user adds the connector in OpenCode (Claude) or ChatGPT
 - Read the authenticated user inside a tool handler
 - Apply per-user authorization rules to tools
 - Put every user in a company (a tenant) with a role, using Better Auth's organization plugin, so later steps can keep each company's data apart
@@ -75,13 +75,13 @@ The notes server from steps 2 and 3, now behind sign-in. Every user belongs to a
 
 ## Outline
 
-1. How Claude and ChatGPT authenticate to remote MCP servers
+1. How OpenCode (Claude) and ChatGPT authenticate to remote MCP servers
 2. Creating the D1 database and binding it to the Worker
 3. Configuring Better Auth
 4. Exposing the OAuth metadata MCP clients expect
 5. Protecting the `/mcp` endpoint
 6. Companies, roles and the user's identity in tools
-7. Connecting and signing in from Claude and ChatGPT
+7. Connecting and signing in from OpenCode (Claude) and ChatGPT
 8. Security checklist
 
 ## Prerequisites
@@ -89,13 +89,13 @@ The notes server from steps 2 and 3, now behind sign-in. Every user belongs to a
 - [Step 3](../step-03-resources-and-prompts/)
 - The tools and accounts listed in the [main README](../README.md#prerequisites)
 
-## Build it with Claude Code
+## Build it with OpenCode (Claude Code)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
-Every step is built with **Claude in a thread of your bootcamp's Claude project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what Claude proposes before you approve it, because understanding the code is the point. Claude never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
+Every step is built with **OpenCode (Claude) in a thread of your bootcamp's OpenCode (Claude) project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what OpenCode (Claude) proposes before you approve it, because understanding the code is the point. OpenCode (Claude) never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 3 code into `step-04-auth/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 3 code into `step-04-auth/`.**
 
 ```text
 Copy my step-03 code into step-04-auth/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-04 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -119,7 +119,7 @@ Tell me the cf commands to create a D1 database for auth (cf d1 create), then ad
 Set up Better Auth in the Worker with the D1 database, and enable what an MCP server needs to act as an OAuth-protected resource, including the discovery metadata clients look for. Add the organization plugin so every user belongs to a company with a role (member or admin), and create a personal company on a user's first sign-in. Explain each config option you set. Use Better Auth's MCP packages: mcp() from @better-auth/mcp (it is the OAuth server, so don't add oauthProvider() as well), cimd() from @better-auth/cimd for Client ID Metadata Documents, and the jwt() plugin. Keep Dynamic Client Registration only as the fallback the spec still allows, and tell me which one Claude and ChatGPT use when they connect. Once the plugins are set, generate the schema migrations for D1 with Better Auth's CLI, which is now the auth package (npx auth generate; the old @better-auth/cli package is deprecated), and apply them.
 ```
 
-> **If the Worker stops at startup with `ZodLazy is not a constructor`:** the bundle has ended up with two copies of Zod (one imported as `zod`, one as `zod/v4`). Ask Claude to alias `zod/v4` to `zod` in `vite.config.ts` (`resolve.alias`), and to explain why two copies of Zod broke the Worker.
+> **If the Worker stops at startup with `ZodLazy is not a constructor`:** the bundle has ended up with two copies of Zod (one imported as `zod`, one as `zod/v4`). Ask OpenCode (Claude) to alias `zod/v4` to `zod` in `vite.config.ts` (`resolve.alias`), and to explain why two copies of Zod broke the Worker.
 
 **5. Protect the MCP endpoint.**
 
@@ -139,7 +139,7 @@ Change the notes tools so each user only sees and changes their own notes, by pr
 List the cf workers secrets update commands for the needed secrets, which I run in my own terminal and paste each value into, then deploy with cf deploy once I say they're set, and give me a checklist for connecting and signing in from claude.ai, Claude Desktop and ChatGPT.
 ```
 
-> 💡 **Tip: test ChatGPT's sign-in on the deployed server.** ChatGPT identifies itself with a Client ID Metadata Document at `https://chatgpt.com/oauth/client.json`, which your auth server fetches. From `npm run dev` that fetch can get a bot-check page (HTTP 403) instead of the document, while the deployed Worker gets it fine. So you can try Claude locally, but test ChatGPT against your deployed `/mcp` URL.
+> 💡 **Tip: test ChatGPT's sign-in on the deployed server.** ChatGPT identifies itself with a Client ID Metadata Document at `https://chatgpt.com/oauth/client.json`, which your auth server fetches. From `npm run dev` that fetch can get a bot-check page (HTTP 403) instead of the document, while the deployed Worker gets it fine. So you can try OpenCode (Claude) locally, but test ChatGPT against your deployed `/mcp` URL.
 
 **8. Run a security review.**
 
@@ -162,7 +162,7 @@ Read Better Auth's SSO plugin docs and the "sign in with your company (SSO)" sec
 
 > 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 4` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
 
-**1.** A Claude client calls an MCP server for the first time without a token. Which server response starts the sign-in flow correctly? *Choose one.*
+**1.** An OpenCode (Claude) client calls an MCP server for the first time without a token. Which server response starts the sign-in flow correctly? *Choose one.*
 
 - **A.** A 200 response with an error message in the tool result asking the user to paste an access key
 - **B.** A 401 response whose `WWW-Authenticate` header points to the server's protected-resource metadata
@@ -211,12 +211,12 @@ Read Better Auth's SSO plugin docs and the "sign in with your company (SSO)" sec
 - **C.** A shared client secret pasted into the app by each user from the server's settings page
 - **D.** A client ID taken from the app's TLS certificate, checked by the authorization server on each connection
 
-**8.** While debugging sign-in, Claude Code asks to read `.dev.vars`, which holds `BETTER_AUTH_SECRET`. The developer wants it to keep debugging but never read that file in any session. What should they set? *Choose one.*
+**8.** While debugging sign-in, OpenCode (Claude Code) asks to read `.dev.vars`, which holds `BETTER_AUTH_SECRET`. The developer wants it to keep debugging but never read that file in any session. What should they set? *Choose one.*
 
 - **A.** A note in `CLAUDE.md` saying the agent must never open `.dev.vars` while it debugs
 - **B.** Add `.dev.vars` to `.gitignore`, so the agent's tools skip the file
 - **C.** A sandbox for Bash commands, so that no shell command can open the file
-- **D.** A deny rule for reading `.dev.vars` in the project's Claude Code settings file
+- **D.** A deny rule for reading `.dev.vars` in the project's OpenCode (Claude Code) settings file
 
 **9.** A team debates storing users and sessions in D1 and the business data in the same D1 database. What is the reason the bootcamp keeps D1 for auth data only? *Choose one.*
 
@@ -315,7 +315,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] It works in claude.ai or Claude Desktop
 - [ ] It works in ChatGPT (custom MCP server)
 - [ ] Project defence recorded (up to five minutes: it works, one tool end to end, one tenant-isolation decision, one change you made; see [SUBMITTING.md](../SUBMITTING.md#10-defend-your-project)) and its link added to this step's NOTES.md
-- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing signing in and using your own notes in **Claude** and **ChatGPT**
+- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing signing in and using your own notes in **OpenCode (Claude)** and **ChatGPT**
 - [ ] NOTES.md starts with this step's live `/mcp` URL
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-04-done` and pushed (in GitHub Desktop: **History**, right-click the commit, **Create Tag…**, then **Push origin**)

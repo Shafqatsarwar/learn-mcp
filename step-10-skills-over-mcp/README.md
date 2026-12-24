@@ -6,7 +6,7 @@ Ship *know-how* along with tools. Skills over MCP lets a server provide packaged
 
 > 🎓 **In a class?** This step is part of **class 8 of 15**, with step 09. Open the [class 8 workspace](../docs/classes/class-08.md) for the day's plan and prompts. In class: instructions 1 and 2; an AI-free challenge and a defence rehearsal. At home: instructions 3 to 7, a second AI's review, **defence 3**. Class learners submit **milestone 3** after class 8. Studying on your own, or in the hackathon? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
-> **Note:** Skills over MCP (`io.modelcontextprotocol/skills`) is a Beta extension. Anthropic announced public beta support in Claude and Claude Code on November 24, 2026: on by default for Pro, Max and Ultra plans, enabled by an admin on Team plans, with Enterprise to follow. ChatGPT has partial support. Check the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix) for the latest status.
+> **Note:** Skills over MCP (`io.modelcontextprotocol/skills`) is a Beta extension. Anthropic announced public beta support in OpenCode (Claude) and OpenCode (Claude Code) on November 24, 2026: on by default for Pro, Max and Ultra plans, enabled by an admin on Team plans, with Enterprise to follow. ChatGPT has partial support. Check the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix) for the latest status.
 
 ## Learn first
 
@@ -21,7 +21,7 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 
 - [MCP: Skills over MCP](https://modelcontextprotocol.io/extensions/skills/overview). How a server provides skills to a client.
 - [Skills extension specification: security considerations](https://github.com/modelcontextprotocol/ext-skills/blob/main/specification/beta/skills.mdx#security-considerations). The approval, origin and cache rules a client applies before it loads a server's skill.
-- [Extensions client support matrix](https://modelcontextprotocol.io/extensions/client-matrix). Current Claude and ChatGPT support.
+- [Extensions client support matrix](https://modelcontextprotocol.io/extensions/client-matrix). Current OpenCode (Claude) and ChatGPT support.
 
 ## Why this step matters
 
@@ -80,13 +80,13 @@ A shared `monthly-sales-review` skill that guides the model through querying Neo
 - [Step 9](../step-09-generative-ui-mcp-apps/)
 - The tools and accounts listed in the [main README](../README.md#prerequisites)
 
-## Build it with Claude Code
+## Build it with OpenCode (Claude Code)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
-Every step is built with **Claude in a thread of your bootcamp's Claude project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what Claude proposes before you approve it, because understanding the code is the point. Claude never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
+Every step is built with **OpenCode (Claude) in a thread of your bootcamp's OpenCode (Claude) project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what OpenCode (Claude) proposes before you approve it, because understanding the code is the point. OpenCode (Claude) never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 9 code into `step-10-skills-over-mcp/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 9 code into `step-10-skills-over-mcp/`.**
 
 ```text
 Copy my step-09 code into step-10-skills-over-mcp/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-10 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -151,11 +151,11 @@ Deploy and give me prompts that should trigger each skill in each client, signed
 - **C.** Keep admin text as data inside a fixed template, and rely on server checks for any action
 - **D.** Send the new playbook to the model and ask it whether the text looks like an attack
 
-**3.** A developer writes a Claude Code skill for checking a step's submission checklist. When they ask "is step 10 ready to submit?", Claude doesn't use the skill. What should they change first? *Choose one.*
+**3.** A developer writes an OpenCode (Claude Code) skill for checking a step's submission checklist. When they ask "is step 10 ready to submit?", OpenCode (Claude) doesn't use the skill. What should they change first? *Choose one.*
 
 - **A.** The skill's name, so it matches the words in the user's question
 - **B.** The skill's instructions, adding more detail and an example of how each item is checked
-- **C.** A line in `CLAUDE.md` telling Claude to check skills before replying
+- **C.** A line in `CLAUDE.md` telling OpenCode (Claude) to check skills before replying
 - **D.** The skill's description, saying what it does and when to use it
 
 **4.** A client loads a server's skill once, and the server later changes the skill's text. What should the client do, and why? *Choose one.*
@@ -219,7 +219,7 @@ Deploy and give me prompts that should trigger each skill in each client, signed
 - **A.** A test that lists every tool a skill names and fails if the server no longer offers any one of them
 - **B.** A note in the skill's description asking the model to look for a similar tool when one is missing
 - **C.** Rewriting the skill so it names no tools, leaving the model to choose the tools on each run
-- **D.** Checking the skill by hand in Claude once a month, after the month's releases have gone out
+- **D.** Checking the skill by hand in OpenCode (Claude) once a month, after the month's releases have gone out
 
 **13.** Why does a client ask the user to approve a skill from a server before loading it? *Choose one.*
 
@@ -235,11 +235,11 @@ Deploy and give me prompts that should trigger each skill in each client, signed
 - **C.** In the repository's `CLAUDE.md`, so the model follows them whenever it works on the server's code
 - **D.** In company A's own skill, served only to its users, while the shared skill keeps the common steps
 
-**15.** A learner's Claude Code skill `deploy-step` runs `npm run deploy`. They want it to run only when they type `/deploy-step`, never because Claude decided to. What should they do? *Choose one.*
+**15.** A learner's OpenCode (Claude Code) skill `deploy-step` runs `npm run deploy`. They want it to run only when they type `/deploy-step`, never because OpenCode (Claude) decided to. What should they do? *Choose one.*
 
-- **A.** Write "only run this when the user asks" in the skill's description, so Claude knows when to use it
-- **B.** Give the skill a name that starts with an underscore, so Claude treats it as private to the user
-- **C.** Add a deny rule for the skill in the user's settings, so Claude can see it but can't start it
+- **A.** Write "only run this when the user asks" in the skill's description, so OpenCode (Claude) knows when to use it
+- **B.** Give the skill a name that starts with an underscore, so OpenCode (Claude) treats it as private to the user
+- **C.** Add a deny rule for the skill in the user's settings, so OpenCode (Claude) can see it but can't start it
 - **D.** Set `disable-model-invocation: true` in the skill's frontmatter, so only a person can start it
 
 ### Answers
@@ -251,7 +251,7 @@ Deploy and give me prompts that should trigger each skill in each client, signed
 
 **2. C.** Admin-written settings are data placed inside the skill's fixed structure, and actions are still checked on the server. (A) lets settings become instructions, (B) is a weak filter, and (D) asks the model to police itself. *Domain 7, Security and Safety (7.1 Prompt Injection and Jailbreak Defense). Read:* [20.12 Who approves a skill from a server?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/approving-a-skill-from-a-server/)
 
-**3. D.** Claude chooses a skill from its description, so that is where the trigger goes. (A) changes a label while the description still doesn't say when to use it, (B) helps only once it is chosen, and (C) adds a general reminder instead of fixing the trigger. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.3 Writing a skill with the expert](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/writing-a-skill-with-the-expert/)
+**3. D.** OpenCode (Claude) chooses a skill from its description, so that is where the trigger goes. (A) changes a label while the description still doesn't say when to use it, (B) helps only once it is chosen, and (C) adds a general reminder instead of fixing the trigger. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.3 Writing a skill with the expert](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/writing-a-skill-with-the-expert/)
 
 **4. B.** Skill text steers the model, so a change is a new trust decision. (A) skips approval, (C) leaves users on stale text, and (D) lets the model approve text that steers the model. *Domain 7, Security and Safety (7.1 Prompt Injection and Jailbreak Defense). Read:* [20.12 Who approves a skill from a server?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/approving-a-skill-from-a-server/)
 
@@ -275,7 +275,7 @@ Deploy and give me prompts that should trigger each skill in each client, signed
 
 **14. D.** Per-company skills keep each company's rules away from every other company. (A) shows every company's rules to everyone, (B) puts one company's rules in a tool every company shares, and (C) confuses the coding agent's rules with what the server serves to users. *Domain 8, Tools and MCP (8.3 Capability Mechanism Selection). Read:* [20.11 How does a skill travel with the connector?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/skills-that-travel-with-the-server/)
 
-**15. D.** Frontmatter controls who may start a skill; a sentence in the description is advice Claude may not follow. (A) is a request, not a setting, (B) invents a naming rule, and (C) would block the person as well, so they couldn't run it either. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.4 Who starts a skill: you or the agent](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/commands-and-who-may-start-them/)
+**15. D.** Frontmatter controls who may start a skill; a sentence in the description is advice OpenCode (Claude) may not follow. (A) is a request, not a setting, (B) invents a naming rule, and (C) would block the person as well, so they couldn't run it either. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.4 Who starts a skill: you or the agent](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/commands-and-who-may-start-them/)
 
 </details>
 
@@ -298,10 +298,10 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] No secrets are committed (`.dev.vars.example` only)
 - [ ] The server is deployed to your own Cloudflare account and the `/mcp` URL works
 - [ ] Tenant isolation: the shared skill holds no company's data and uses only company-scoped tools, each company's playbook is listed and served only to that company (tested through `skills/list`, `skills/get` and `resources/read`), and per-company results are never cached as public
-- [ ] It works in claude.ai or Claude Desktop. If Claude doesn't support this extension yet, the rest of the server still works there and your NOTES.md records the support status from the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix)
+- [ ] It works in claude.ai or Claude Desktop. If OpenCode (Claude) doesn't support this extension yet, the rest of the server still works there and your NOTES.md records the support status from the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix)
 - [ ] It works in ChatGPT (custom MCP server), with the same exception and NOTES.md entry if ChatGPT doesn't support this extension yet
 - [ ] Project defence recorded (up to five minutes: it works, one tool end to end, one tenant-isolation decision, one change you made; see [SUBMITTING.md](../SUBMITTING.md#10-defend-your-project)) and its link added to this step's NOTES.md
-- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing the monthly-sales-review skill and a company playbook in use (or a note on client support if it isn't available yet) in **Claude** and **ChatGPT**
+- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing the monthly-sales-review skill and a company playbook in use (or a note on client support if it isn't available yet) in **OpenCode (Claude)** and **ChatGPT**
 - [ ] NOTES.md starts with this step's live `/mcp` URL
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-10-done` and pushed (in GitHub Desktop: **History**, right-click the commit, **Create Tag…**, then **Push origin**)

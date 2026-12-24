@@ -17,7 +17,7 @@ This bootcamp is taught with the **Panaversity AI Learning Framework (PALF): Rea
 | Stage | Where it happens | What you do | What it gives you |
 | --- | --- | --- | --- |
 | **Read** | *The AI Agent Factory*, chapters 12 to 20, at home | Read the lessons each step's **Learn first** section names, then check that you understood them | **Understanding:** the ideas, the words and the reasons behind them |
-| **Build** | Steps 1 to 21, in your own fork, in class or on your own | Build one remote MCP server for Stockroom with Claude, test it, and commit it yourself | **Skill:** you can do the work, not only describe it |
+| **Build** | Steps 1 to 21, in your own fork, in class or on your own | Build one remote MCP server for Stockroom with OpenCode (Claude), test it, and commit it yourself | **Skill:** you can do the work, not only describe it |
 | **Defend** | Your fork, your live server and your defence videos, reviewed by a grader | Explain your own code in project defences, reason about your server with AI closed, and pass the rubric | **Proof:** evidence that someone else can check |
 
 ## Read: the book, at home
@@ -28,9 +28,9 @@ This bootcamp is taught with the **Panaversity AI Learning Framework (PALF): Rea
 
 ## Build: the steps, in your fork
 
-- Steps 1 to 21 build **one remote MCP server** for Stockroom, your client. Each step adds to the same server, deploys as its own Worker, and is tested in Claude and ChatGPT.
-- You work in a Claude project on a local clone of your fork, following the [Panaversity AI Method](panaversity-ai-method.md): plan with Claude, read the plan before you approve it, build, test against what the server really returns, and improve in graded rounds.
-- There is no starter or solution code. Claude writes most of the code; you direct it, check it, and commit, tag and push it yourself in GitHub Desktop.
+- Steps 1 to 21 build **one remote MCP server** for Stockroom, your client. Each step adds to the same server, deploys as its own Worker, and is tested in OpenCode (Claude) and ChatGPT.
+- You work in an OpenCode (Claude) project on a local clone of your fork, following the [Panaversity AI Method](panaversity-ai-method.md): plan with OpenCode (Claude), read the plan before you approve it, build, test against what the server really returns, and improve in graded rounds.
+- There is no starter or solution code. OpenCode (Claude) writes most of the code; you direct it, check it, and commit, tag and push it yourself in GitHub Desktop.
 - In class, a classmate tries to break your deployed server before you commit. Each class ends with a check of your work: finish, check, commit and push it before the class ends where you can, and if you need more time, agree a completion plan with your instructor.
 
 ## Defend: proof that someone else can check

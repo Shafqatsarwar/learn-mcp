@@ -1,6 +1,6 @@
 # Step 05: Relational Databases and Normal Forms with Neon
 
-Give your remote MCP server a real business database, and learn to design one well while you do it. The server connects to Neon Postgres, its migrations create a sales schema that you take from a messy spreadsheet through the first three normal forms (1NF, 2NF and 3NF), and new read-only tools let Claude and ChatGPT explore the schema, answer business questions from it and show why normalization matters. Auth stays in D1, and the KV notes tools from steps 2 to 4 are replaced by sales data.
+Give your remote MCP server a real business database, and learn to design one well while you do it. The server connects to Neon Postgres, its migrations create a sales schema that you take from a messy spreadsheet through the first three normal forms (1NF, 2NF and 3NF), and new read-only tools let OpenCode (Claude) and ChatGPT explore the schema, answer business questions from it and show why normalization matters. Auth stays in D1, and the KV notes tools from steps 2 to 4 are replaced by sales data.
 
 > 🏬 **Stockroom's ask:** Notes aren't enough. Stockroom's customers want to ask about their sales ("who bought the most last month?"), and their history arrives as a messy spreadsheet. You design a proper sales database in Neon that the model can answer from.
 
@@ -81,26 +81,26 @@ The step 4 server, now backed by Neon. Its migrations load a flat spreadsheet of
 5. The copy we keep on purpose
 6. Constraints, migrations and seed data
 7. Read-only tools over the schema
-8. Testing in Claude and ChatGPT
+8. Testing in OpenCode (Claude) and ChatGPT
 
 ## Prerequisites
 
 - [Step 4](../step-04-auth/)
 - The tools and accounts listed in the [main README](../README.md#prerequisites), including a Neon account
 
-## Build it with Claude Code
+## Build it with OpenCode (Claude Code)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
-Every step is built with **Claude in a thread of your bootcamp's Claude project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what Claude proposes before you approve it, because understanding the code is the point. Claude never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)). In this step, ask Claude to explain every SQL statement, and predict each result before you run it.
+Every step is built with **OpenCode (Claude) in a thread of your bootcamp's OpenCode (Claude) project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what OpenCode (Claude) proposes before you approve it, because understanding the code is the point. OpenCode (Claude) never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)). In this step, ask OpenCode (Claude) to explain every SQL statement, and predict each result before you run it.
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 4 code into `step-05-relational-databases/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 4 code into `step-05-relational-databases/`.**
 
 ```text
 Copy my step-04 code into step-05-relational-databases/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-05 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
 ```
 
-**2. In the Neon console (or with the [`neonctl`](https://neon.com/docs/reference/neon-cli) command-line tool), create a Neon project, a branch named `step-05` and a dev branch from it, then switch to plan mode and plan the change.** Claude may not have access to your Neon account, so you make the branches yourself.
+**2. In the Neon console (or with the [`neonctl`](https://neon.com/docs/reference/neon-cli) command-line tool), create a Neon project, a branch named `step-05` and a dev branch from it, then switch to plan mode and plan the change.** OpenCode (Claude) may not have access to your Neon account, so you make the branches yourself.
 
 ```text
 Plan how to add Neon Postgres to this MCP server as its business database, keeping D1 for auth only and replacing the KV notes tools (and the NOTES binding) with sales data. Use node-postgres (pg), the driver Neon recommends with Hyperdrive, which step 6 adds, and plan a simple migration runner that lives in this project; explain why. I have created a Neon branch named step-05 for this step and a dev branch from it to experiment on, so each later step can get its own branch and never break this one while it is graded. Plan tests that run against a test database the test run owns (a local Postgres or a Neon branch made for the run), not a mock, because a mock can't catch a wrong SQL statement.
@@ -166,7 +166,7 @@ Apply the migrations to a fresh Neon branch, set the secret, deploy, and give me
 - **C.** It stops and waits for the learner to approve the new instructions inside the thread
 - **D.** It keeps its old instructions, so the learner tells it the new rule in its own thread
 
-**4.** A team wants Claude to answer questions such as "who were our top customers last month?" from Neon. One proposal is a tool that runs any SQL the model writes. Which design is safer and still useful? *Choose one.*
+**4.** A team wants OpenCode (Claude) to answer questions such as "who were our top customers last month?" from Neon. One proposal is a tool that runs any SQL the model writes. Which design is safer and still useful? *Choose one.*
 
 - **A.** Allow any SQL, but run it inside a transaction that is always rolled back, so nothing is ever changed
 - **B.** A tool that takes one of several named questions and runs a fixed, reviewed, parameterized query
@@ -208,7 +208,7 @@ Apply the migrations to a fresh Neon branch, set the secret, deploy, and give me
 - **C.** Split it into one tool per table, so each call returns one table's columns, indexes and sample rows
 - **D.** Return the text of the migration files instead, since they describe the design the team intended
 
-**10.** A learner asks Claude Code to write a query for "revenue by month". The query runs and returns numbers. Before trusting it, what should the learner do? *Choose one.*
+**10.** A learner asks OpenCode (Claude Code) to write a query for "revenue by month". The query runs and returns numbers. Before trusting it, what should the learner do? *Choose one.*
 
 - **A.** Ask a second model to review the SQL, and accept it if both models agree that it is correct
 - **B.** Check that the totals look reasonable against last year's monthly revenue figures
@@ -299,7 +299,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] NOTES.md has the 1NF, 2NF and 3NF walkthrough and the ER diagram
 - [ ] It works in claude.ai or Claude Desktop
 - [ ] It works in ChatGPT (custom MCP server)
-- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing the model explaining your schema and answering a business question in **Claude** and **ChatGPT**
+- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing the model explaining your schema and answering a business question in **OpenCode (Claude)** and **ChatGPT**
 - [ ] NOTES.md starts with this step's live `/mcp` URL
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-05-done` and pushed (in GitHub Desktop: **History**, right-click the commit, **Create Tag…**, then **Push origin**)

@@ -3,7 +3,7 @@
 *A model-independent strategy for students and software developers. Student and faculty guide, version 3, 26 November 2026.*
 
 > [!NOTE]
-> **How this fits the bootcamp.** This bootcamp is standardized on Claude Code in Claude Desktop, which needs a paid Claude plan (see [What it costs](../README.md#what-it-costs)). This guide helps you keep your wider AI spending low: what is free, what is worth paying for, and how to compare the options before you buy. The prices, plans and models below change often, so check each provider's live pricing before you pay.
+> **How this fits the bootcamp.** This bootcamp is standardized on OpenCode (Claude Code) in Claude Desktop, which needs a paid OpenCode (Claude) plan (see [What it costs](../README.md#what-it-costs)). This guide helps you keep your wider AI spending low: what is free, what is worth paying for, and how to compare the options before you buy. The prices, plans and models below change often, so check each provider's live pricing before you pay.
 >
 > **A route that worked.** [The Quratulain Zero-Cost AI Workflow](quratulain-zero-cost-ai-workflow.md) is how the first learner to complete this bootcamp did it for $0 of new spending with OpenCode's free models, and what free cost her in time.
 
@@ -32,16 +32,16 @@ Choose the lowest-cost option that completes your coursework reliably. Do not pu
 | **Layer** | **Examples**                    | **Role**                           |
 |-----------|---------------------------------|------------------------------------|
 | Interface | Claude Desktop, Codex, OpenCode | User interaction                   |
-| Harness   | Claude Code, Codex, OpenCode    | Context, tools, permissions, loops |
+| Harness   | OpenCode (Claude Code), Codex, OpenCode    | Context, tools, permissions, loops |
 | Runtime   | Laptop, container, VM           | Executes tools and tasks           |
 | Gateway   | OpenRouter, LiteLLM, Merge      | Routes and translates requests     |
-| Model     | Claude, GPT, DeepSeek, Qwen     | Reasoning and generation           |
+| Model     | OpenCode (Claude), GPT, DeepSeek, Qwen     | Reasoning and generation           |
 
 ### Claude Desktop after the Chat and Cowork merger
 
-The Chat and Code tabs do not mean Cowork capabilities have disappeared. Unified Claude combines conversation and knowledge-work features. Eligible scheduled tasks execute remotely; local files, apps and connectors can still require the desktop computer to be available. \[6, 7\]
+The Chat and Code tabs do not mean Cowork capabilities have disappeared. Unified OpenCode (Claude) combines conversation and knowledge-work features. Eligible scheduled tasks execute remotely; local files, apps and connectors can still require the desktop computer to be available. \[6, 7\]
 
-Standard path: Claude Desktop → Anthropic-managed harness/runtime → Claude model. Third-party path: Claude Desktop → local execution environment → compatible model endpoint or gateway. The second path does not automatically preserve the managed VM, cross-device synchronization, cloud memory or scheduling. Third-party configuration is documented, but full non-Claude compatibility and individual deployment eligibility are not established here. \[8–11\]
+Standard path: Claude Desktop → Anthropic-managed harness/runtime → OpenCode (Claude) model. Third-party path: Claude Desktop → local execution environment → compatible model endpoint or gateway. The second path does not automatically preserve the managed VM, cross-device synchronization, cloud memory or scheduling. Third-party configuration is documented, but full non-OpenCode (Claude) compatibility and individual deployment eligibility are not established here. \[8–11\]
 
 ### OpenCode as an alternative harness
 
@@ -55,7 +55,7 @@ An Anthropic-compatible gateway accepts the Messages API. Translation to another
 
 | **Gateway / endpoint**      | **Hosting**            | **What to verify**                                                                        |
 |-----------------------------|------------------------|-------------------------------------------------------------------------------------------|
-| OpenRouter                  | Managed                | Claude Code guide; Desktop routing via supported configuration; model/tool compatibility. |
+| OpenRouter                  | Managed                | OpenCode (Claude Code) guide; Desktop routing via supported configuration; model/tool compatibility. |
 | LiteLLM                     | Self-hosted or managed | Desktop guide; deployment and model mappings.                                             |
 | Merge Gateway               | Managed                | Desktop integration and model catalog.                                                    |
 | Cloudflare AI Gateway       | Managed                | Desktop guide uses Anthropic endpoint; cross-model translation not established.           |
@@ -79,8 +79,8 @@ Use a personal account and personal API key. Keep secrets outside source control
 | General chat             | Yes               | Yes                   | Yes              | Coding-oriented               |
 | Agentic coding           | Yes               | Local Codex           | Codex            | Yes                           |
 | Managed cloud coding     | Eligible          | No                    | Eligible         | Self-host separately          |
-| Knowledge work           | Unified Claude    | Chat tools            | Work eligible    | Customize                     |
-| Model choice             | Claude by default | OpenAI plan           | OpenAI plan      | Many providers                |
+| Knowledge work           | Unified OpenCode (Claude)    | Chat tools            | Work eligible    | Customize                     |
+| Model choice             | OpenCode (Claude) by default | OpenAI plan           | OpenAI plan      | Many providers                |
 | MCP / skills             | Supported\*       | Codex\*               | Codex\*          | Supported\*                   |
 | Open-source harness      | No                | Codex CLI             | Codex CLI        | Yes                           |
 | Local open-weight models | 3P setup\*        | Not via plan          | Not via plan     | Supported                     |
@@ -146,7 +146,7 @@ Formula: input millions × \[(1 − cache-hit share) × uncached rate + cache-hi
 
 ### Candidate routing strategy
 
-Try Flash-class models for routine edits; test MiniMax, Qwen and GLM on agent loops; escalate difficult architecture or debugging to stronger models such as DeepSeek Pro, Kimi or Claude. These are test candidates, not benchmark-backed rankings.
+Try Flash-class models for routine edits; test MiniMax, Qwen and GLM on agent loops; escalate difficult architecture or debugging to stronger models such as DeepSeek Pro, Kimi or OpenCode (Claude). These are test candidates, not benchmark-backed rankings.
 
 ## 6. Sensitivity and financial impact
 
@@ -171,9 +171,9 @@ At 80% cache hits and 25% of otherwise identical billed usage at peak rates, est
 | OpenCode APIs (\$5 target) | \$60                 | \$600,000                |
 | Free Codex                 | \$0                  | \$0                      |
 
-At \$5/month, savings versus \$20 are \$15/month or \$180/year per student (75%). Across 10,000 students paying independently for 12 months, hypothetical aggregate savings are \$1.8 million. This is not a Panaversity budget saving, an enrollment forecast or a promise of equivalent access. Claude annual billing may lower its effective monthly cost; check current price. \[1\]
+At \$5/month, savings versus \$20 are \$15/month or \$180/year per student (75%). Across 10,000 students paying independently for 12 months, hypothetical aggregate savings are \$1.8 million. This is not a Panaversity budget saving, an enrollment forecast or a promise of equivalent access. OpenCode (Claude) annual billing may lower its effective monthly cost; check current price. \[1\]
 
-### Why not share a Claude account?
+### Why not share an OpenCode (Claude) account?
 
 Three students splitting \$20 would nominally pay \$6.67 each, but Anthropic’s consumer terms prohibit credential sharing. Shared allowances, memory, files, connected apps and scheduled tasks also create privacy and assessment problems. Collaborate through shared repositories, not shared accounts or API keys. \[20\]
 
@@ -204,9 +204,9 @@ Three students splitting \$20 would nominally pay \$6.67 each, but Anthropic’s
 1. Verify Desktop third-party inference eligibility and install the supported version.
 2. Create your own OpenRouter key and set a small budget.
 3. Follow the vendor’s Desktop configuration instructions (developer mode and Gateway, if available); use the documented endpoint and model identifiers, not guessed URLs.
-4. Restart as instructed, test chat, file edits, tool calls and MCP separately. The Claude Code environment-variable setup is not necessarily the Desktop setup. \[8, 13, 27\] OpenRouter’s Ori documentation also describes desktop routing; this does not establish that Unified Chat/Cowork and cloud features work with every model.
+4. Restart as instructed, test chat, file edits, tool calls and MCP separately. The OpenCode (Claude Code) environment-variable setup is not necessarily the Desktop setup. \[8, 13, 27\] OpenRouter’s Ori documentation also describes desktop routing; this does not establish that Unified Chat/Cowork and cloud features work with every model.
 
-If third-party Desktop configuration is unavailable, use OpenCode directly or the documented Claude Code gateway integration. Do not patch the app or bypass account controls. None of these setup flows was executed for this guide.
+If third-party Desktop configuration is unavailable, use OpenCode directly or the documented OpenCode (Claude Code) gateway integration. Do not patch the app or bypass account controls. None of these setup flows was executed for this guide.
 
 ## 8. Local models and a progressive learning path
 
@@ -263,14 +263,14 @@ Report median and range of spend, time and accepted-task cost by arm; include fa
 
 ## 11. References and verification notes
 
-1. Claude pricing — <https://claude.com/pricing>
+1. OpenCode (Claude) pricing — <https://claude.com/pricing>
 2. Codex plan access and setup — <https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan>
 3. Pakistan App Store reference — <https://apps.apple.com/pk/app/chatgpt/id6448311069>
 4. OpenCode Go plans and limits — <https://opencode.ai/docs/console/go>
 5. DeepSeek rates and endpoints — <https://api-docs.deepseek.com/quick_start/pricing/>
 6. Cowork scheduling — <https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork>
 7. Cowork web, desktop, mobile — <https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile>
-8. Claude third-party setup (original reference) — <https://claude.com/docs/third-party/claude-desktop/in-app-configuration>
+8. OpenCode (Claude) third-party setup (original reference) — <https://claude.com/docs/third-party/claude-desktop/in-app-configuration>
 9. LiteLLM Desktop setup — <https://docs.litellm.ai/docs/proxy/client_setup/claude_desktop>
 10. Merge Desktop setup — <https://docs.merge.dev/merge-gateway/coding-agents/claude-desktop>
 11. Cloudflare Desktop setup — <https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/claude-desktop/>

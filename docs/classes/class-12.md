@@ -21,7 +21,7 @@
 - write down the server's boundaries in `ARCHITECTURE.md` and block any change that crosses one
 - release through staging and production with a CI pipeline, a rollback plan and a cross-client test plan, and defend one tenant-isolation decision
 
-**Have open:** your Claude project (a new thread for each step), GitHub Desktop, a terminal for secrets, the MCP Inspector, claude.ai or Claude Desktop and the Neon console.
+**Have open:** your OpenCode (Claude) project (a new thread for each step), GitHub Desktop, a terminal for secrets, the MCP Inspector, claude.ai or Claude Desktop and the Neon console.
 
 **What you'll make** (some of it is finished at home):
 
@@ -57,7 +57,7 @@ Today: instructions 1, 2, 3, 4 and 6, in this order. The [step itself](../../ste
 
 > 🏬 **Stockroom's ask:** Stockroom ships changes every week and can't afford a reworded tool description that silently breaks a customer's workflow. It wants tests, evals and logs that catch it first.
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 16 code into `step-17-testing-and-observability/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 16 code into `step-17-testing-and-observability/`.**
 
 ```text
 Copy my step-16 code into step-17-testing-and-observability/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-17 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -97,7 +97,7 @@ Today: instructions 1 to 3, in this order. The [step itself](../../step-18-deplo
 
 > 🏬 **Stockroom's ask:** Stockroom is going live with paying customers. It needs staging and production, safe releases with a rollback, and proof that everything works in each AI app its customers use.
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 17 code into `step-18-deploy-and-test/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 17 code into `step-18-deploy-and-test/`.**
 
 ```text
 Copy my step-17 code into step-18-deploy-and-test/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-18 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -121,7 +121,7 @@ The instructor gives you an incident: an excerpt of logs and a trace. Find the r
 
 ### 🎙️ Defence rehearsal
 
-In pairs, take turns: show it working, follow one tool from its input schema through the tenant context to the data and back, explain one tenant-isolation decision, and name one change you made to what Claude proposed ([SUBMITTING, section 10](../../SUBMITTING.md#10-defend-your-project)). Your partner asks one question a grader would. You record the real defence at home, in one take.
+In pairs, take turns: show it working, follow one tool from its input schema through the tenant context to the data and back, explain one tenant-isolation decision, and name one change you made to what OpenCode (Claude) proposed ([SUBMITTING, section 10](../../SUBMITTING.md#10-defend-your-project)). Your partner asks one question a grader would. You record the real defence at home, in one take.
 
 ## Done today when
 
@@ -141,7 +141,7 @@ Plan about 7 to 10 hours, plus defence 5. This is a heavy week: finish the build
 
 **1. Finish the work.** Step 17: instruction 5 (observability), the rest of instruction 6 (the architecture check), instruction 7 (CI and deploy), instruction 8 (verification and `VERIFICATION.md`), the manual eval pass in both clients, screenshots, tag `step-17-done` and push. Step 18: instruction 4 (CI/CD), instruction 5 (the cross-client test plan), instruction 6 (the release), a second AI's review, **the defence**, screenshots, tag `step-18-done` and push.
 
-**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
+**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then OpenCode (Claude) tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
 
 ```text
 Practice questions for class 12.
@@ -156,7 +156,7 @@ Use the practice-questions skill for the book's questions for step 18.
 
 **3. Your notes and reflection.** Fill in each step's `NOTES.md` ([the layout](../notes-template.md)): the live `/mcp` URL first, your route and your hours, what the step asks for in it, and your reflection last: what you learned, what was hard and how you got past it, and what you will learn next on your own.
 
-**4. Check each step before you commit it,** in that step's thread in your Claude project. Fix what it lists, then commit, tag the finished step `step-NN-done` and push in GitHub Desktop:
+**4. Check each step before you commit it,** in that step's thread in your OpenCode (Claude) project. Fix what it lists, then commit, tag the finished step `step-NN-done` and push in GitHub Desktop:
 
 ```text
 Use the work-checker skill to check my step 17 before I commit.
@@ -167,7 +167,7 @@ Use the work-checker skill to check my step 18 before I commit.
 
 **6. Submit milestone 5,** last, once everything above is committed, tagged and pushed: update the [form](https://forms.gle/u1m8F7UjDJxk3J9M6) with your fork's URL, `18` as the last step you completed and step 18's live `/mcp` URL, and your defence video's link ([SUBMITTING, section 8](../../SUBMITTING.md#8-submit-your-work)).
 
-**Claude plan:** Claude Pro (Claude Code). The automated eval calls the Claude API, which costs a little per run. A custom domain must be bought from a registrar. **Free route:** with no API credits, run all 30 eval prompts by hand in both clients, record first-pass and final results, still write the `npm run evals` script, and give the reason in `NOTES.md`. The checklist doesn't require a custom domain, so you may keep the `workers.dev` URL and say so in `NOTES.md`.
+**OpenCode (Claude) plan:** Claude Pro (OpenCode). The automated eval calls the Claude API, which costs a little per run. A custom domain must be bought from a registrar. **Free route:** with no API credits, run all 30 eval prompts by hand in both clients, record first-pass and final results, still write the `npm run evals` script, and give the reason in `NOTES.md`. The checklist doesn't require a custom domain, so you may keep the `workers.dev` URL and say so in `NOTES.md`.
 
 ---
 

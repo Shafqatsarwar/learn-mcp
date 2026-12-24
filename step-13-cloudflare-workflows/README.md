@@ -1,6 +1,6 @@
 # Step 13: Durable Jobs with Cloudflare Workflows
 
-Some jobs take minutes, run in several stages, wait for a person, or must survive a crash. Your MCP server handles them with Cloudflare Workflows: the Workflow is defined and bound inside the same Worker that serves `/mcp`, and runs each job as a series of durable steps: each finished step is saved, a failed step is retried, and the job picks up where it left off. An MCP tool starts the job and returns a run ID straight away, and a second tool lets the model check on it. This uses plain tools, so it works in Claude and ChatGPT today, and step 14 puts the standard MCP Tasks extension on top of it.
+Some jobs take minutes, run in several stages, wait for a person, or must survive a crash. Your MCP server handles them with Cloudflare Workflows: the Workflow is defined and bound inside the same Worker that serves `/mcp`, and runs each job as a series of durable steps: each finished step is saved, a failed step is retried, and the job picks up where it left off. An MCP tool starts the job and returns a run ID straight away, and a second tool lets the model check on it. This uses plain tools, so it works in OpenCode (Claude) and ChatGPT today, and step 14 puts the standard MCP Tasks extension on top of it.
 
 > 🏬 **Stockroom's ask:** Year-end sales reports take minutes to build and wait for a manager's approval before they are published. Stockroom wants these jobs to survive crashes and let the model check on them.
 
@@ -72,20 +72,20 @@ A `generate_sales_report` Workflow that reads a year of Neon sales data in pages
 5. Waiting for approval with `step.waitForEvent`
 6. Retries, idempotency and per-user scoping
 7. Limits, pricing and watching runs with cf
-8. Testing in Claude and ChatGPT
+8. Testing in OpenCode (Claude) and ChatGPT
 
 ## Prerequisites
 
 - [Step 12](../step-12-queues/)
 - The tools and accounts listed in the [main README](../README.md#prerequisites)
 
-## Build it with Claude Code
+## Build it with OpenCode (Claude Code)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
-Every step is built with **Claude in a thread of your bootcamp's Claude project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what Claude proposes before you approve it, because understanding the code is the point. Claude never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
+Every step is built with **OpenCode (Claude) in a thread of your bootcamp's OpenCode (Claude) project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what OpenCode (Claude) proposes before you approve it, because understanding the code is the point. OpenCode (Claude) never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 12 code into `step-13-cloudflare-workflows/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 12 code into `step-13-cloudflare-workflows/`.**
 
 ```text
 Copy my step-12 code into step-13-cloudflare-workflows/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-13 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -172,18 +172,18 @@ Deploy, then give me prompts to try in Claude and ChatGPT that start a report, c
 - **C.** A rate limit on the status tool, so guessing many run IDs takes too long
 - **D.** Run IDs built from a hash of the company and a timestamp
 
-**7.** Developers keep typing the same eight-line prompt to copy a step, changing only the step number each time. What is the best way to reuse it in Claude Code? *Choose one.*
+**7.** Developers keep typing the same eight-line prompt to copy a step, changing only the step number each time. What is the best way to reuse it in OpenCode (Claude Code)? *Choose one.*
 
 - **A.** A command or skill in the repo's `.claude/` folder, taking the step number
 - **B.** Put the whole prompt in `CLAUDE.md`, so the agent runs it at the start of each session
 - **C.** A `SessionStart` hook that asks which step to copy whenever a session opens
 - **D.** A saved prompt in the team wiki, which each developer pastes in and edits
 
-**8.** A learner is about to have Claude in the Code tab add a Workflow with five ordered steps across several files. They want to read and agree on the approach before any source file changes. What should they do? *Choose one.*
+**8.** A learner is about to have OpenCode (Claude) in the Code tab add a Workflow with five ordered steps across several files. They want to read and agree on the approach before any source file changes. What should they do? *Choose one.*
 
 - **A.** Choose Accept edits, then read each change in the diff view after it has landed
-- **B.** Ask Claude to describe its approach, then switch to Bypass permissions to save time
-- **C.** Choose Plan mode, review the plan Claude proposes, then switch to a mode that edits
+- **B.** Ask OpenCode (Claude) to describe its approach, then switch to Bypass permissions to save time
+- **C.** Choose Plan mode, review the plan OpenCode (Claude) proposes, then switch to a mode that edits
 - **D.** Turn on Worktree, so the edits wait on their own branch until the learner reads them
 
 **9.** A status tool returns the Workflow's entire saved state, including every page of raw sales data. Answers get slow. What should it return? *Choose one.*
@@ -284,7 +284,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Authority at run time: a test demotes the approver between approval and publish, and the report is not published
 - [ ] It works in claude.ai or Claude Desktop
 - [ ] It works in ChatGPT (custom MCP server)
-- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing a report being started, checked until it finishes, and approved in **Claude** and **ChatGPT**
+- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing a report being started, checked until it finishes, and approved in **OpenCode (Claude)** and **ChatGPT**
 - [ ] NOTES.md starts with this step's live `/mcp` URL
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-13-done` and pushed (in GitHub Desktop: **History**, right-click the commit, **Create Tag…**, then **Push origin**)

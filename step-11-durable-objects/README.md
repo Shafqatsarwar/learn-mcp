@@ -66,20 +66,20 @@ A `UserState` Durable Object, one per signed-in user, that holds a draft order a
 5. Per-user rate limits
 6. Alarms for clean-up
 7. A stateless handler with stateful objects behind it
-8. Testing in Claude and ChatGPT
+8. Testing in OpenCode (Claude) and ChatGPT
 
 ## Prerequisites
 
 - [Step 10](../step-10-skills-over-mcp/)
 - The tools and accounts listed in the [main README](../README.md#prerequisites)
 
-## Build it with Claude Code
+## Build it with OpenCode (Claude Code)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
-Every step is built with **Claude in a thread of your bootcamp's Claude project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what Claude proposes before you approve it, because understanding the code is the point. Claude never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
+Every step is built with **OpenCode (Claude) in a thread of your bootcamp's OpenCode (Claude) project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what OpenCode (Claude) proposes before you approve it, because understanding the code is the point. OpenCode (Claude) never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 10 code into `step-11-durable-objects/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 10 code into `step-11-durable-objects/`.**
 
 ```text
 Copy my step-10 code into step-11-durable-objects/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-11 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -172,7 +172,7 @@ Deploy, then give me prompts to try in Claude and ChatGPT that build a draft ord
 - **C.** That the draft is cleared before the order is written, so a failure never leaves a draft behind
 - **D.** That the retry sees the order already exists for that draft, so it doesn't create it twice
 
-**7.** A learner wants Claude to try two designs for the draft-order Durable Object at once, in two Code tab sessions on the same repository, without one session's edits touching the other's files. What should they turn on? *Choose one.*
+**7.** A learner wants OpenCode (Claude) to try two designs for the draft-order Durable Object at once, in two Code tab sessions on the same repository, without one session's edits touching the other's files. What should they turn on? *Choose one.*
 
 - **A.** Worktree for each session, so each one works on its own branch in its own folder
 - **B.** Plan mode in both sessions, so neither one writes until the learner has approved it
@@ -186,12 +186,12 @@ Deploy, then give me prompts to try in Claude and ChatGPT that build a draft ord
 - **C.** The external API rate-limits by object name, so the other calls are rejected
 - **D.** The object restarts after each awaited call, so later requests wait for it to warm up
 
-**9.** A repository has two similar files, `draft-order.ts` and `draft-orders.ts`. Asked to fix the draft limit, Claude Code edits the wrong one. How should the developer prompt to avoid this? *Choose one.*
+**9.** A repository has two similar files, `draft-order.ts` and `draft-orders.ts`. Asked to fix the draft limit, OpenCode (Claude Code) edits the wrong one. How should the developer prompt to avoid this? *Choose one.*
 
 - **A.** Describe the draft limit in more detail, so the agent can find the right code
 - **B.** Raise the effort level, so the agent spends longer searching for the right file to edit
 - **C.** Name the exact file with an @ reference, and ask for a plan before any change is made
-- **D.** Ask Claude to search the repo for every file mentioning the draft limit and update them all
+- **D.** Ask OpenCode (Claude) to search the repo for every file mentioning the draft limit and update them all
 
 **10.** A test of the draft tools passes alone but fails when run with the rate-limit tests. Both use the same test user. What is the most likely cause? *Choose one.*
 
@@ -283,7 +283,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: every Durable Object is named from the company and user (`org:<orgId>:user:<userId>`), never from tool input, and the cross-tenant suite still passes
 - [ ] It works in claude.ai or Claude Desktop
 - [ ] It works in ChatGPT (custom MCP server)
-- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing a draft order built over several messages and submitted, plus the rate-limit error, in **Claude** and **ChatGPT**
+- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing a draft order built over several messages and submitted, plus the rate-limit error, in **OpenCode (Claude)** and **ChatGPT**
 - [ ] NOTES.md starts with this step's live `/mcp` URL
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-11-done` and pushed (in GitHub Desktop: **History**, right-click the commit, **Create Tag…**, then **Push origin**)

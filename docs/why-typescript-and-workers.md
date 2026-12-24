@@ -6,7 +6,7 @@ The [Agent Factory Stack](agent-factory-stack.md) makes two choices that surpris
 
 ## The job has changed
 
-In a connector-native MCP app, Claude or ChatGPT does the understanding, reasoning and planning. Your app supplies signed-in access to a company's business capabilities: its data, its tools, its rules and its screens. That is mostly **integration engineering, not machine learning**.
+In a connector-native MCP app, OpenCode (Claude) or ChatGPT does the understanding, reasoning and planning. Your app supplies signed-in access to a company's business capabilities: its data, its tools, its rules and its screens. That is mostly **integration engineering, not machine learning**.
 
 | The previous generation of AI apps | Connector-native MCP apps |
 | --- | --- |
@@ -20,7 +20,7 @@ In a connector-native MCP app, Claude or ChatGPT does the understanding, reasoni
 
 Traditional AI engineering isn't disappearing. A new kind of AI application engineering is growing beside it, and this bootcamp trains you for that one.
 
-Look at what Stockroom's sales assistant needs, across the bootcamp's 21 build steps: sign people in, read and write each company's records in Postgres, define tools and their schemas, enforce roles and business rules, show interactive screens, run background jobs and keep audit logs. None of that needs Python's machine learning libraries, because the model is already in Claude or ChatGPT. If your app ever does need its own model calls, the major model APIs have official TypeScript SDKs too.
+Look at what Stockroom's sales assistant needs, across the bootcamp's 21 build steps: sign people in, read and write each company's records in Postgres, define tools and their schemas, enforce roles and business rules, show interactive screens, run background jobs and keep audit logs. None of that needs Python's machine learning libraries, because the model is already in OpenCode (Claude) or ChatGPT. If your app ever does need its own model calls, the major model APIs have official TypeScript SDKs too.
 
 ## TypeScript by default
 
@@ -39,7 +39,7 @@ Look at what Stockroom's sales assistant needs, across the bootcamp's 21 build s
 
 Two different jobs are both called AI engineering. **Model engineering** builds the model: training, fine-tuning, research and data science, and Python is its language. **Harness engineering** builds the software that puts a model to work: the agent loop, tools, MCP servers, screens, memory, approvals and tests. An FDE puts existing models to work for a client, so nearly everything in this bootcamp, and in Part II, is harness work, and TypeScript is its default.
 
-The teams who build harnesses point the same way. Claude Code (Anthropic), Gemini CLI (Google), Qwen Code (Alibaba), Pi, OpenCode and OpenClaw are written mainly in TypeScript; Codex CLI and goose in Rust; Aider, Hermes Agent and Mistral Vibe in Python (from each project's GitHub repository, as of 1 December 2026). It is a sample, not a market survey. GitHub's [Octoverse 2025 report](https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/) also found that TypeScript overtook Python and JavaScript as the most used language on GitHub in August 2025, as developers moved to typed languages that make coding with agents more reliable. The book sets out the full argument in [Why TypeScript is the default language](https://agentfactory.panaversity.org/building-ai-workers/overview/#why-typescript-is-the-default-language).
+The teams who build harnesses point the same way. OpenCode (Claude Code) (Anthropic), Gemini CLI (Google), Qwen Code (Alibaba), Pi, OpenCode and OpenClaw are written mainly in TypeScript; Codex CLI and goose in Rust; Aider, Hermes Agent and Mistral Vibe in Python (from each project's GitHub repository, as of 1 December 2026). It is a sample, not a market survey. GitHub's [Octoverse 2025 report](https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/) also found that TypeScript overtook Python and JavaScript as the most used language on GitHub in August 2025, as developers moved to typed languages that make coding with agents more reliable. The book sets out the full argument in [Why TypeScript is the default language](https://agentfactory.panaversity.org/building-ai-workers/overview/#why-typescript-is-the-default-language).
 
 ### TypeScript checks the code, Zod checks the data
 
@@ -68,10 +68,10 @@ An MCP App's screens are web pages, so they are written in JavaScript or TypeScr
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/diagram-typecheck-loop-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/diagram-typecheck-loop-light.png">
-  <img src="../assets/diagram-typecheck-loop-light.png" alt="The type-check loop. Claude writes code; npm run typecheck, which runs cf workers types and then tsc, checks it; on errors Claude fixes the code and the check runs again; once it passes, Vitest tests run in the Workers runtime, and a failing test also goes back to Claude; when tests pass, you review the diff in GitHub Desktop and commit." width="100%">
+  <img src="../assets/diagram-typecheck-loop-light.png" alt="The type-check loop. OpenCode (Claude) writes code; npm run typecheck, which runs cf workers types and then tsc, checks it; on errors OpenCode (Claude) fixes the code and the check runs again; once it passes, Vitest tests run in the Workers runtime, and a failing test also goes back to OpenCode (Claude); when tests pass, you review the diff in GitHub Desktop and commit." width="100%">
 </picture>
 
-In this bootcamp Claude writes most of the code and you direct and review it. Every check that runs before you look makes that safer, and the type checker is the cheapest one: it needs no deploy, no test data and no client. Each step's `typecheck` script (`cf workers types && tsc`, set up in step 1) catches a wrong field name, a missing binding or a tool result in the wrong shape, and Claude fixes it before the tests run. Python can do the same with Pyright or mypy and Pydantic, but in TypeScript the check is part of the normal build, so every learner and every agent runs it.
+In this bootcamp OpenCode (Claude) writes most of the code and you direct and review it. Every check that runs before you look makes that safer, and the type checker is the cheapest one: it needs no deploy, no test data and no client. Each step's `typecheck` script (`cf workers types && tsc`, set up in step 1) catches a wrong field name, a missing binding or a tool result in the wrong shape, and OpenCode (Claude) fixes it before the tests run. Python can do the same with Pyright or mypy and Pydantic, but in TypeScript the check is part of the normal build, so every learner and every agent runs it.
 
 ### And Python?
 
@@ -135,7 +135,7 @@ Workers have [limits](https://developers.cloudflare.com/workers/platform/limits/
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/diagram-workers-first-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/diagram-workers-first-light.png">
-  <img src="../assets/diagram-workers-first-light.png" alt="Claude and ChatGPT call your MCP server over MCP. The server is a Cloudflare Worker that checks sign-in and the company, validates input, runs tools and business rules and returns a structured result; most calls go from it to Neon Postgres with pgvector, KV, Queues and Workflows. Rarely, a heavy job that needs more than 128 MB of memory, native libraries or a full Linux filesystem, such as converting a large PDF or video, goes to a Cloudflare Container that the Worker starts on demand. Containers need the Workers Paid plan, and this bootcamp never needs one." width="100%">
+  <img src="../assets/diagram-workers-first-light.png" alt="OpenCode (Claude) and ChatGPT call your MCP server over MCP. The server is a Cloudflare Worker that checks sign-in and the company, validates input, runs tools and business rules and returns a structured result; most calls go from it to Neon Postgres with pgvector, KV, Queues and Workflows. Rarely, a heavy job that needs more than 128 MB of memory, native libraries or a full Linux filesystem, such as converting a large PDF or video, goes to a Cloudflare Container that the Worker starts on demand. Containers need the Workers Paid plan, and this bootcamp never needs one." width="100%">
 </picture>
 
 You don't have to choose one platform for everything. [Cloudflare Containers](https://developers.cloudflare.com/containers/) run code in any language or runtime as part of an app built on Workers: container instances start on demand and are controlled by code in your Worker. So a Workers-first app can send a rare heavy job to a container without adding a second host. Containers need the Workers Paid plan. This bootcamp never needs one, because every step fits in a Worker, but it is the path to take when a client project outgrows one.

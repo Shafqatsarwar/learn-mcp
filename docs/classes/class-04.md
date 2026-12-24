@@ -2,7 +2,7 @@
 
 **Steps:** [Step 05](../../step-05-relational-databases/README.md) · **3 hours** · [week by week](README.md) · [the semester timetable](../semester-edition.md)
 
-**The job.** Stockroom's customers want to ask about their sales, and their history arrives as a messy spreadsheet. You make the Neon branches yourself, connect the server, load the flat spreadsheet, and normalize it step by step to third normal form, writing down why each table exists. Then three read-only tools let Claude and ChatGPT describe the design, answer ten named business questions and show the anomalies the flat design causes. The checking you learn: run every migration on a fresh branch, and check every foreign key and every `org_id` yourself.
+**The job.** Stockroom's customers want to ask about their sales, and their history arrives as a messy spreadsheet. You make the Neon branches yourself, connect the server, load the flat spreadsheet, and normalize it step by step to third normal form, writing down why each table exists. Then three read-only tools let OpenCode (Claude) and ChatGPT describe the design, answer ten named business questions and show the anomalies the flat design causes. The checking you learn: run every migration on a fresh branch, and check every foreign key and every `org_id` yourself.
 
 > This page is your workspace for the class: start here, work down it, and tick the boxes at the end. Every prompt you need today is below, copied from the steps; the step READMEs stay the reference for the reading, the full checklists and anything this page doesn't cover.
 
@@ -20,7 +20,7 @@
 - take a flat sales spreadsheet through 1NF, 2NF and 3NF, explain each move in your own words, and draw the ER diagram
 - expose read-only tools whose fixed, parameterized SQL is scoped to the signed-in user's company
 
-**Have open:** your Claude project (a new thread for each step), GitHub Desktop, a terminal for secrets, the MCP Inspector, claude.ai or Claude Desktop and the Neon console.
+**Have open:** your OpenCode (Claude) project (a new thread for each step), GitHub Desktop, a terminal for secrets, the MCP Inspector, claude.ai or Claude Desktop and the Neon console.
 
 **What you'll make** (some of it is finished at home):
 
@@ -40,7 +40,7 @@ The step 4 server, now backed by Neon. Its migrations load a flat spreadsheet of
 | 0:15 | Copy, the Neon branches and the plan | Instructions 1 and 2 | Branches `step-05` and a dev branch exist |
 | 0:50 | Client role-play | Below | Three business questions written down |
 | 1:00 | Connect to Neon and load the flat spreadsheet | Instructions 3 and 4 | You can show three anomalies with queries |
-| 1:45 | Normal forms on paper in pairs, then with Claude | Instruction 5 | Migrations take the data to 3NF |
+| 1:45 | Normal forms on paper in pairs, then with OpenCode (Claude) | Instruction 5 | Migrations take the data to 3NF |
 | 2:50 | Check and commit | Done today when | Pushed |
 
 The times are a plan, not a rule: if a block runs over, finish its checks and move the next block home.
@@ -55,13 +55,13 @@ Today: instructions 1 to 5, in this order. The [step itself](../../step-05-relat
 
 > 🏬 **Stockroom's ask:** Notes aren't enough. Stockroom's customers want to ask about their sales ("who bought the most last month?"), and their history arrives as a messy spreadsheet. You design a proper sales database in Neon that the model can answer from.
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 4 code into `step-05-relational-databases/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 4 code into `step-05-relational-databases/`.**
 
 ```text
 Copy my step-04 code into step-05-relational-databases/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-05 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
 ```
 
-**2. In the Neon console (or with the [`neonctl`](https://neon.com/docs/reference/neon-cli) command-line tool), create a Neon project, a branch named `step-05` and a dev branch from it, then switch to plan mode and plan the change.** Claude may not have access to your Neon account, so you make the branches yourself.
+**2. In the Neon console (or with the [`neonctl`](https://neon.com/docs/reference/neon-cli) command-line tool), create a Neon project, a branch named `step-05` and a dev branch from it, then switch to plan mode and plan the change.** OpenCode (Claude) may not have access to your Neon account, so you make the branches yourself.
 
 ```text
 Plan how to add Neon Postgres to this MCP server as its business database, keeping D1 for auth only and replacing the KV notes tools (and the NOTES binding) with sales data. Use node-postgres (pg), the driver Neon recommends with Hyperdrive, which step 6 adds, and plan a simple migration runner that lives in this project; explain why. I have created a Neon branch named step-05 for this step and a dev branch from it to experiment on, so each later step can get its own branch and never break this one while it is graded. Plan tests that run against a test database the test run owns (a local Postgres or a Neon branch made for the run), not a mock, because a mock can't catch a wrong SQL statement.
@@ -87,7 +87,7 @@ Walk me through normalizing the flat table one form at a time. For 1NF, 2NF and 
 
 ### 🎭 Client role-play (10 minutes)
 
-Your buddy plays the owner of one of Stockroom's customers; find the three business questions the database must answer before you approve Claude's schema.
+Your buddy plays the owner of one of Stockroom's customers; find the three business questions the database must answer before you approve OpenCode (Claude)'s schema.
 
 ## Done today when
 
@@ -108,7 +108,7 @@ Plan about 4 to 6 hours. Short of time? See [what to cut first](../semester-edit
 
 **1. Finish the work.** Step 05: instruction 6 (the read-only tools), instruction 7 (deploy and test in both clients), the 1NF to 3NF walkthrough and ER diagram in `NOTES.md`, screenshots, tag `step-05-done` and push.
 
-**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
+**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then OpenCode (Claude) tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
 
 ```text
 Practice questions for class 4.
@@ -122,7 +122,7 @@ Use the practice-questions skill for the book's questions for step 05.
 
 **3. Your notes and reflection.** Fill in each step's `NOTES.md` ([the layout](../notes-template.md)): the live `/mcp` URL first, your route and your hours, what the step asks for in it, and your reflection last: what you learned, what was hard and how you got past it, and what you will learn next on your own.
 
-**4. Check each step before you commit it,** in that step's thread in your Claude project. Fix what it lists, then commit, tag the finished step `step-NN-done` and push in GitHub Desktop:
+**4. Check each step before you commit it,** in that step's thread in your OpenCode (Claude) project. Fix what it lists, then commit, tag the finished step `step-NN-done` and push in GitHub Desktop:
 
 ```text
 Use the work-checker skill to check my step 05 before I commit.
@@ -130,7 +130,7 @@ Use the work-checker skill to check my step 05 before I commit.
 
 **5. Read for the next class:** the lessons under **Before class** on [class 5](class-05.md)'s page.
 
-**Claude plan:** Claude Pro (Claude Code). Neon's Free plan (10 branches per project: delete a graded step's branch when you need room) and D1 on Cloudflare's free plan. **Free route:** draw the ER diagram in `NOTES.md` before any SQL, and check every key the free model writes.
+**OpenCode (Claude) plan:** Claude Pro (OpenCode). Neon's Free plan (10 branches per project: delete a graded step's branch when you need room) and D1 on Cloudflare's free plan. **Free route:** draw the ER diagram in `NOTES.md` before any SQL, and check every key the free model writes.
 
 ---
 

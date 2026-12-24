@@ -2,7 +2,7 @@
 
 **Steps:** [Step 09](../../step-09-generative-ui-mcp-apps/README.md), [Step 10](../../step-10-skills-over-mcp/README.md) · **3 hours** · [week by week](README.md) · [the semester timetable](../semester-edition.md)
 
-**The job.** Stockroom's customers find long text tables hard to read in a chat, and every customer sells a little differently. In step 09 your tools return real screens: React widgets that render inside Claude and ChatGPT, with the model choosing which one fits. In step 10 the server ships know-how as well as tools: a shared sales-review playbook and a playbook built for each company. This class ends milestone 3. The checking you learn: test every widget in both clients, and prove a company's playbook is never listed to another company.
+**The job.** Stockroom's customers find long text tables hard to read in a chat, and every customer sells a little differently. In step 09 your tools return real screens: React widgets that render inside OpenCode (Claude) and ChatGPT, with the model choosing which one fits. In step 10 the server ships know-how as well as tools: a shared sales-review playbook and a playbook built for each company. This class ends milestone 3. The checking you learn: test every widget in both clients, and prove a company's playbook is never listed to another company.
 
 > This page is your workspace for the class: start here, work down it, and tick the boxes at the end. Every prompt you need today is below, copied from the steps; the step READMEs stay the reference for the reading, the full checklists and anything this page doesn't cover.
 
@@ -17,11 +17,11 @@
 
 **By the end of this class, you can:**
 
-- return React widgets (an orders table, a sales chart, an order form) that render in Claude and ChatGPT and show only the signed-in company's data
+- return React widgets (an orders table, a sales chart, an order form) that render in OpenCode (Claude) and ChatGPT and show only the signed-in company's data
 - let the model choose the widget from the user's request, with a text answer behind every screen
 - serve a shared skill and a per-company playbook from your signed-in server, and defend which belongs in a tool and which in a skill
 
-**Have open:** your Claude project (a new thread for each step), GitHub Desktop, a terminal for secrets, the MCP Inspector, claude.ai or Claude Desktop and the Neon console.
+**Have open:** your OpenCode (Claude) project (a new thread for each step), GitHub Desktop, a terminal for secrets, the MCP Inspector, claude.ai or Claude Desktop and the Neon console.
 
 **What you'll make** (some of it is finished at home):
 
@@ -38,10 +38,10 @@ A shared `monthly-sales-review` skill that guides the model through querying Neo
 | Start | Do | Where | Done when |
 | --- | --- | --- | --- |
 | 0:00 | Recall, then the concept talk: a tool with a screen; skills from the server | — | — |
-| 0:15 | Copy, plan, the widget build and the first widget | Step 09, instructions 1 to 4 | A React widget renders in Claude |
+| 0:15 | Copy, plan, the widget build and the first widget | Step 09, instructions 1 to 4 | A React widget renders in OpenCode (Claude) |
 | 1:05 | Client role-play | Below | One change from what you saw |
-| 1:15 | More widgets, and let the model choose | Step 09, instructions 5 and 6 | Claude picks the right widget |
-| 1:55 | AI-free challenge | Below | Your change shows in Claude |
+| 1:15 | More widgets, and let the model choose | Step 09, instructions 5 and 6 | OpenCode (Claude) picks the right widget |
+| 1:55 | AI-free challenge | Below | Your change shows in OpenCode (Claude) |
 | 2:15 | Step 10: copy, client support and the plan | Step 10, instructions 1 and 2 | Plan approved |
 | 2:40 | Short defence rehearsal | SUBMITTING, section 10 | You can trace one widget's tool call |
 | 2:50 | Check and commit | Done today when | Pushed |
@@ -56,9 +56,9 @@ Today: instructions 1 to 6, in this order. The [step itself](../../step-09-gener
 
 > 🧭 **Work with the [Panaversity AI Method](../panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
-> 🏬 **Stockroom's ask:** Customers' staff find long text tables hard to read in a chat. Stockroom wants real screens (an orders table, a sales chart, an order form) that appear in Claude and ChatGPT when someone asks.
+> 🏬 **Stockroom's ask:** Customers' staff find long text tables hard to read in a chat. Stockroom wants real screens (an orders table, a sales chart, an order form) that appear in OpenCode (Claude) and ChatGPT when someone asks.
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 8 code into `step-09-generative-ui-mcp-apps/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 8 code into `step-09-generative-ui-mcp-apps/`.**
 
 ```text
 Copy my step-08 code into step-09-generative-ui-mcp-apps/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-09 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -102,7 +102,7 @@ Today: instructions 1 and 2, in this order. The [step itself](../../step-10-skil
 
 > 🏬 **Stockroom's ask:** Every Stockroom customer sells a little differently. Stockroom wants one shared sales-review playbook for everyone, plus each customer's own targets, terms and sign-off rules, served only to that customer.
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 9 code into `step-10-skills-over-mcp/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 9 code into `step-10-skills-over-mcp/`.**
 
 ```text
 Copy my step-09 code into step-10-skills-over-mcp/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-10 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -116,22 +116,22 @@ Read the Skills over MCP extension docs linked in this step and summarize how a 
 
 ### 🎭 Client role-play (10 minutes)
 
-Your buddy plays a sales rep who has never seen your widgets; watch in silence while they use your widgets in Claude for one real task, note every hesitation, then change one thing.
+Your buddy plays a sales rep who has never seen your widgets; watch in silence while they use your widgets in OpenCode (Claude) for one real task, note every hesitation, then change one thing.
 
 ### 🧠 AI-free challenge (20 minutes, every AI app closed)
 
-Change one thing in one of your widgets yourself (a label, or what it shows when there is no data), rebuild it and show it in Claude.
+Change one thing in one of your widgets yourself (a label, or what it shows when there is no data), rebuild it and show it in OpenCode (Claude).
 
 ### 🎙️ Defence rehearsal
 
-In pairs, take turns: show it working, follow one tool from its input schema through the tenant context to the data and back, explain one tenant-isolation decision, and name one change you made to what Claude proposed ([SUBMITTING, section 10](../../SUBMITTING.md#10-defend-your-project)). Your partner asks one question a grader would. You record the real defence at home, in one take.
+In pairs, take turns: show it working, follow one tool from its input schema through the tenant context to the data and back, explain one tenant-isolation decision, and name one change you made to what OpenCode (Claude) proposed ([SUBMITTING, section 10](../../SUBMITTING.md#10-defend-your-project)). Your partner asks one question a grader would. You record the real defence at home, in one take.
 
 ## Done today when
 
 Tick each box before you leave. A box you can't tick is the first thing you do at home.
 
 - [ ] Widgets show only the signed-in company's data, and every tool a widget calls re-checks the company
-- [ ] Claude chooses a widget from your intent
+- [ ] OpenCode (Claude) chooses a widget from your intent
 - [ ] You changed a widget yourself, without AI
 - [ ] Step 10's plan names the extension's client support today
 - [ ] The work-checker skill has checked each step you worked on (`Use the work-checker skill to check my step NN before I commit.`)
@@ -145,7 +145,7 @@ Plan about 7 to 9 hours, plus defence 3. This is a heavy week: finish the build 
 
 **1. Finish the work.** Step 09: instruction 7 (the portability test in ChatGPT), screenshots, tag `step-09-done` and push. Step 10: instructions 3 to 7 (write the skill, serve it, the per-company skill, tools versus skills, the tests), a second AI's review, **the defence**, screenshots, tag `step-10-done` and push. Optional and ungraded: once step 10 is done, a first timed sitting of the book's Connector sample exam (the step's *Check your progress* section), on your own.
 
-**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
+**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then OpenCode (Claude) tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
 
 ```text
 Practice questions for class 8.
@@ -160,7 +160,7 @@ Use the practice-questions skill for the book's questions for step 10.
 
 **3. Your notes and reflection.** Fill in each step's `NOTES.md` ([the layout](../notes-template.md)): the live `/mcp` URL first, your route and your hours, what the step asks for in it, and your reflection last: what you learned, what was hard and how you got past it, and what you will learn next on your own.
 
-**4. Check each step before you commit it,** in that step's thread in your Claude project. Fix what it lists, then commit, tag the finished step `step-NN-done` and push in GitHub Desktop:
+**4. Check each step before you commit it,** in that step's thread in your OpenCode (Claude) project. Fix what it lists, then commit, tag the finished step `step-NN-done` and push in GitHub Desktop:
 
 ```text
 Use the work-checker skill to check my step 09 before I commit.
@@ -171,7 +171,7 @@ Use the work-checker skill to check my step 10 before I commit.
 
 **6. Submit milestone 3,** last, once everything above is committed, tagged and pushed: update the [form](https://forms.gle/u1m8F7UjDJxk3J9M6) with your fork's URL, `10` as the last step you completed and step 10's live `/mcp` URL, and your defence video's link ([SUBMITTING, section 8](../../SUBMITTING.md#8-submit-your-work)).
 
-**Claude plan:** Claude Pro (Claude Code). **Free route:** one prompt per widget, with the host theme through CSS variables and no external requests; test skills in the MCP Inspector (`skills/list`, `skills/get`) where a client doesn't support the extension yet.
+**OpenCode (Claude) plan:** Claude Pro (OpenCode). **Free route:** one prompt per widget, with the host theme through CSS variables and no external requests; test skills in the MCP Inspector (`skills/list`, `skills/get`) where a client doesn't support the extension yet.
 
 ---
 

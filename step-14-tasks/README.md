@@ -2,11 +2,11 @@
 
 Handle work that takes longer than a single request, such as reports, imports and batch jobs, using the MCP Tasks extension so the client can start, track and retrieve results later. The work itself keeps running on the Cloudflare Workflow you built in step 13, and Tasks becomes the standard MCP face for it.
 
-> 🏬 **Stockroom's ask:** Stockroom wants its long jobs to appear as standard MCP tasks, so Claude can track progress and fetch the result without Stockroom's own status tools.
+> 🏬 **Stockroom's ask:** Stockroom wants its long jobs to appear as standard MCP tasks, so OpenCode (Claude) can track progress and fetch the result without Stockroom's own status tools.
 
 > 🎓 **In a class?** This step is part of **class 10 of 15**, with steps 13 and 15. Open the [class 10 workspace](../docs/classes/class-10.md) for the day's plan and prompts. In class: instructions 1 to 4; an AI-free challenge and a defence rehearsal. At home: instructions 5 and 6. Class learners submit **milestone 4** after class 10. Studying on your own, or in the hackathon? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
-> **Note:** Tasks (`io.modelcontextprotocol/tasks`) is a Beta extension on its way into the core spec. Anthropic announced on November 24, 2026 that Tasks is generally available in Claude and Claude Code for Pro, Max and Ultra plans, and still rolling out to Team and Enterprise. Check the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix) for ChatGPT and other clients, and keep the step 13 tools as the fallback.
+> **Note:** Tasks (`io.modelcontextprotocol/tasks`) is a Beta extension on its way into the core spec. Anthropic announced on November 24, 2026 that Tasks is generally available in OpenCode (Claude) and OpenCode (Claude Code) for Pro, Max and Ultra plans, and still rolling out to Team and Enterprise. Check the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix) for ChatGPT and other clients, and keep the step 13 tools as the fallback.
 
 ## Learn first
 
@@ -21,7 +21,7 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 **Official docs.** Keep these open while you build:
 
 - [MCP: Tasks](https://modelcontextprotocol.io/extensions/tasks/overview). Task handles, `tasks/get` and the task lifecycle.
-- [Extensions client support matrix](https://modelcontextprotocol.io/extensions/client-matrix). Current Claude and ChatGPT support.
+- [Extensions client support matrix](https://modelcontextprotocol.io/extensions/client-matrix). Current OpenCode (Claude) and ChatGPT support.
 - [Cloudflare Workflows](https://developers.cloudflare.com/workflows/). The engine behind each task.
 
 ## Why this step matters
@@ -31,7 +31,7 @@ Real business operations don't always finish in seconds. In step 13 the model ha
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/diagram-tasks-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/diagram-tasks-light.png">
-  <img src="../assets/diagram-tasks-light.png" alt="Claude starts generate_sales_report and gets a task handle at once. A Cloudflare Workflow runs the job while Claude keeps working. The task moves to input_required, an elicitation form asks the user to confirm an 18-month report, the answer returns through tasks/update, the Workflow resumes, and Claude receives the finished report." width="100%">
+  <img src="../assets/diagram-tasks-light.png" alt="OpenCode (Claude) starts generate_sales_report and gets a task handle at once. A Cloudflare Workflow runs the job while OpenCode (Claude) keeps working. The task moves to input_required, an elicitation form asks the user to confirm an 18-month report, the answer returns through tasks/update, the Workflow resumes, and OpenCode (Claude) receives the finished report." width="100%">
 </picture>
 
 ## Why this technology in an MCP server: The MCP Tasks extension
@@ -79,13 +79,13 @@ The step 13 `generate_sales_report` Workflow, now exposed as an MCP task: starti
 - [Step 13](../step-13-cloudflare-workflows/)
 - The tools and accounts listed in the [main README](../README.md#prerequisites)
 
-## Build it with Claude Code
+## Build it with OpenCode (Claude Code)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
-Every step is built with **Claude in a thread of your bootcamp's Claude project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what Claude proposes before you approve it, because understanding the code is the point. Claude never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
+Every step is built with **OpenCode (Claude) in a thread of your bootcamp's OpenCode (Claude) project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what OpenCode (Claude) proposes before you approve it, because understanding the code is the point. OpenCode (Claude) never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 13 code into `step-14-tasks/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 13 code into `step-14-tasks/`.**
 
 ```text
 Copy my step-13 code into step-14-tasks/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-14 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -137,7 +137,7 @@ Add tests that a task ID from another company is refused and that cancelling a t
 - **C.** A widget that polls the server every second until the report is ready to show
 - **D.** The Workflow's first step result, so the client sees early output while the rest runs
 
-**2.** A learner wants to try their deployed step 14 server from Claude Code, as a remote MCP server reached over HTTP at its `/mcp` URL. Which command adds it? *Choose one.*
+**2.** A learner wants to try their deployed step 14 server from OpenCode (Claude Code), as a remote MCP server reached over HTTP at its `/mcp` URL. Which command adds it? *Choose one.*
 
 - **A.** `claude mcp serve`, run with the server's `/mcp` URL as its first argument
 - **B.** `claude mcp add --transport stdio stockroom` followed by the server's URL
@@ -179,7 +179,7 @@ Add tests that a task ID from another company is refused and that cancelling a t
 - **C.** `working`, because the Workflow may still retry on its own
 - **D.** `failed`, with a clear reason the model can pass to the user
 
-**8.** Halfway through wiring Tasks to the Workflow, a developer closes Claude Code for the night. Next morning they want to carry on with the same plan and history. What should they do? *Choose one.*
+**8.** Halfway through wiring Tasks to the Workflow, a developer closes OpenCode (Claude Code) for the night. Next morning they want to carry on with the same plan and history. What should they do? *Choose one.*
 
 - **A.** Start a new session, and ask it to read `CLAUDE.md` and the recent diff
 - **B.** Open a new session and paste in the code files that were changed yesterday
@@ -242,7 +242,7 @@ Add tests that a task ID from another company is refused and that cancelling a t
 
 **1. B.** A task returns a handle that maps to the Workflow run, and the client tracks it. (A) blocks the call, (C) builds polling into the UI, and (D) returns a partial result with no handle to track the rest. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [20.14 How does a program sign in with no person?, "What is the Tasks extension?"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/machines-with-no-person/#what-is-the-tasks-extension)
 
-**2. D.** A remote server is added with the HTTP transport and its URL. (A) runs Claude Code itself as an MCP server, (B) is for a local process started by a command, and (C) expects a JSON configuration, not a bare URL. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [17.1 How does an AI app ask a connector for help?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/mcp-in-one-picture/)
+**2. D.** A remote server is added with the HTTP transport and its URL. (A) runs OpenCode (Claude Code) itself as an MCP server, (B) is for a local process started by a command, and (C) expects a JSON configuration, not a bare URL. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [17.1 How does an AI app ask a connector for help?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/mcp-in-one-picture/)
 
 **3. A.** Every task lookup checks ownership, and a foreign task looks the same as a missing one. (B) and (C) leak existence, and (D) relies on secrecy. *Domain 7, Security and Safety (7.2 Deterministic Guardrails and Least Privilege). Read:* [18.12 What can still leak after the token is checked?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
 
@@ -282,9 +282,9 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The server is deployed to your own Cloudflare account and the `/mcp` URL works
 - [ ] Tenant isolation: a task ID from another company is refused by `tasks/get` and by cancel
 - [ ] Authority at run time: a test removes the user while the task waits in `input_required`, and the task is cancelled instead of continuing
-- [ ] It works in claude.ai or Claude Desktop. If Claude doesn't support this extension yet, the rest of the server still works there and your NOTES.md records the support status from the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix)
+- [ ] It works in claude.ai or Claude Desktop. If OpenCode (Claude) doesn't support this extension yet, the rest of the server still works there and your NOTES.md records the support status from the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix)
 - [ ] It works in ChatGPT (custom MCP server), with the same exception and NOTES.md entry if ChatGPT doesn't support this extension yet
-- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing a report task running and finishing (or a note on client support if it isn't available yet) in **Claude** and **ChatGPT**
+- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing a report task running and finishing (or a note on client support if it isn't available yet) in **OpenCode (Claude)** and **ChatGPT**
 - [ ] NOTES.md starts with this step's live `/mcp` URL
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-14-done` and pushed (in GitHub Desktop: **History**, right-click the commit, **Create Tag…**, then **Push origin**)

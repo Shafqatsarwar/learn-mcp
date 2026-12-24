@@ -14,7 +14,7 @@ Your fork is public, like the original. Never commit secrets (see [Keep secrets 
 
 ## 2. Clone your fork
 
-Clone **your fork**, not the original. This bootcamp uses [GitHub Desktop](https://desktop.github.com/download/) for your own Git work, beside Claude, and Claude never commits or pushes for you.
+Clone **your fork**, not the original. This bootcamp uses [GitHub Desktop](https://desktop.github.com/download/) for your own Git work, beside OpenCode (Claude), and OpenCode (Claude) never commits or pushes for you.
 
 In [GitHub Desktop](https://desktop.github.com/download/), signed in to your GitHub account, choose **File → Clone Repository**, pick `<your-username>/learn-mcp` on the **GitHub.com** tab, choose where to save it, and click **Clone**. When GitHub Desktop asks how you plan to use this fork, choose **For my own purposes**, because you never send work back to the bootcamp repo.
 
@@ -30,7 +30,7 @@ git remote -v   # origin = your fork, upstream = the bootcamp repo
 
 </details>
 
-Then set up your Claude project: add your cloned `learn-mcp` folder (the repo root) and your GitHub fork to it, and tell it never to commit or push. [How we work](README.md#how-we-work-local-first-human-in-the-loop) in the main README has the steps.
+Then set up your OpenCode (Claude) project: add your cloned `learn-mcp` folder (the repo root) and your GitHub fork to it, and tell it never to commit or push. [How we work](README.md#how-we-work-local-first-human-in-the-loop) in the main README has the steps.
 
 ## 3. Keep your fork in sync
 
@@ -60,9 +60,9 @@ To avoid merge conflicts when you sync:
 
 - Start with the readiness check in [`step-00-readiness-check/`](step-00-readiness-check/). It isn't graded, but it tells you which book lessons to read before you build.
 - Then work through the steps in order, starting with [`step-01-hello-world/`](step-01-hello-world/).
-- Follow the **Build it with Claude Code** section in each step's README, working in a thread of your bootcamp's Claude project.
+- Follow the **Build it with OpenCode (Claude Code)** section in each step's README, working in a thread of your bootcamp's OpenCode (Claude) project.
 - All your code for a step goes inside that step's folder. Each step starts from a copy of your previous step's code.
-- Commit often, with clear messages. In GitHub Desktop, read the diff in the **Changes** tab, write a summary such as `step-01: add greet and get_time tools`, click **Commit to main**, then **Push origin**. Claude doesn't commit for you (your project's instructions tell it not to), so every commit is one you have read.
+- Commit often, with clear messages. In GitHub Desktop, read the diff in the **Changes** tab, write a summary such as `step-01: add greet and get_time tools`, click **Commit to main**, then **Push origin**. OpenCode (Claude) doesn't commit for you (your project's instructions tell it not to), so every commit is one you have read.
 
 ## 5. Deploy to your own accounts
 
@@ -70,7 +70,7 @@ Every student deploys to **their own** accounts:
 
 - **Cloudflare:** your own Workers deployment (`*.workers.dev` or your own domain). Each step is its own Worker named `learn-mcp-step-NN`, so deploying step 2 doesn't replace step 1
 - **Neon:** your own project, from step 5, with one branch per step (`step-05`, `step-06` …). Each step's first prompt creates its branch, so a later step's migrations never break an earlier step that is still being graded. Once a step's grade is in you may delete its branch, which you'll need to do on Neon's Free plan (see [Costs and cleanup](docs/costs-and-cleanup.md))
-- **Claude and ChatGPT:** connect your deployed server as a custom connector in claude.ai or Claude Desktop, and in ChatGPT as a custom MCP server
+- **OpenCode (Claude) and ChatGPT:** connect your deployed server as a custom connector in claude.ai or Claude Desktop, and in ChatGPT as a custom MCP server
 
 Keep each step's server running until it has been graded, and write its live `/mcp` URL at the top of that step's `NOTES.md`, so the grader can find the server for every step, not only the last one.
 
@@ -130,7 +130,7 @@ Each step is graded out of 10. A step passes at 7, and the grader reviews the co
 
 | Criterion | Points | What the grader checks |
 | --- | --- | --- |
-| Works in Claude | 2 | The step's tools (and widgets, from step 9) work in claude.ai or Claude Desktop, as `claude.png` in the step's folder shows |
+| Works in OpenCode (Claude) | 2 | The step's tools (and widgets, from step 9) work in claude.ai or Claude Desktop, as `claude.png` in the step's folder shows |
 | Works in ChatGPT | 2 | The same in ChatGPT as a custom MCP server, as `chatgpt.png` shows. For an extension a client doesn't support yet, your NOTES.md records the support status and the fallback works |
 | Builds what the step asks | 2 | Everything in the step's **What you will build** and **Submission checklist** is there, inside the remote MCP server |
 | Design and code quality | 1 | Clear tool names, descriptions and schemas, correct annotations, recoverable errors, no state kept in the Worker's memory, readable code |
@@ -149,21 +149,21 @@ Each step is graded out of 10. A step passes at 7, and the grader reviews the co
 
 ## 10. Defend your project
 
-Claude Code writes much of your code, so the bootcamp checks that you understand what it wrote. At the end of each milestone (steps 4, 8, 10, 15, 18 and the step 21 capstone) you record a short **project defence**: a screen recording, with your voice, of you walking through your own code. It is the same conversation a client or an interviewer will have with you.
+OpenCode (Claude Code) writes much of your code, so the bootcamp checks that you understand what it wrote. At the end of each milestone (steps 4, 8, 10, 15, 18 and the step 21 capstone) you record a short **project defence**: a screen recording, with your voice, of you walking through your own code. It is the same conversation a client or an interviewer will have with you.
 
 **Length:** up to five minutes (up to ten for the capstone). **Where:** any link the grader can open without signing in, such as an unlisted YouTube video or a shared Loom or Google Drive file. Put the link in that step's `NOTES.md`, and give the link to your latest defence in the form.
 
 Cover these four things, in your own words:
 
-1. **It works.** Show the step running in Claude or ChatGPT, in under a minute.
+1. **It works.** Show the step running in OpenCode (Claude) or ChatGPT, in under a minute.
 2. **One tool, end to end.** Open the code at your tag and follow one tool call from its input schema through auth and tenant context to the data it reads or writes, and back to what the model sees.
 3. **One tenant-isolation decision.** Pick one decision that keeps one company's data away from another's, and explain where the company comes from (never from tool input), what stops another company's data from coming back, and which test proves it. In step 4, this is how a user's company is chosen and how it scopes their notes' keys.
-4. **One change you made.** Something Claude proposed that you changed, refused or fixed, and why.
+4. **One change you made.** Something OpenCode (Claude) proposed that you changed, refused or fixed, and why.
 
 Talk, don't read: a script written by an AI and read aloud doesn't count as a defence. The grader may also ask any student for a short live defence on a call, at random or when the code and the recording don't match.
 
 ## Getting help
 
-- Re-read the step's README and ask Claude (in a thread of your Claude project) to explain whatever is unclear.
+- Re-read the step's README and ask OpenCode (Claude) (in a thread of your OpenCode (Claude) project) to explain whatever is unclear.
 - Still stuck, or found a prompt or a link that doesn't work? [Create an issue in the bootcamp repo](https://github.com/panaversity/learn-mcp/issues). Search the open issues first, name the step in the title, say what you tried, and never paste a key, a token or a connection string.
 - Issues are for questions only. Your work is still submitted from your fork, once, through the [submission form](https://forms.gle/u1m8F7UjDJxk3J9M6), never as a pull request and never as an issue.

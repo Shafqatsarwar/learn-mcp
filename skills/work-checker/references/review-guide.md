@@ -6,7 +6,7 @@ Work through the parts that fit the step, after the code half has run. For every
 
 - **Each code exception.** Open the file and line and say what you see. A rule hit can be a false alarm (a constant `Map`, an ID field that isn't a tool's input): say which it looks like, and leave the call to the learner.
 - **The Submission checklist, item by item.** For each item, find the evidence in the files and quote it: a test name, a line in `NOTES.md`, a section of `TENANCY.md` or `SECURITY.md`, a migration. Mark it *evidence found*, *evidence missing* or *can't tell from the files*. Never tick it for the learner.
-- **NOTES.md in the learner's own words.** The explanation of what they built, the choices they made and how to run it. Flag text that reads as pasted from Claude (the step asks for their words), quoting it.
+- **NOTES.md in the learner's own words.** The explanation of what they built, the choices they made and how to run it. Flag text that reads as pasted from OpenCode (Claude) (the step asks for their words), quoting it.
 
 ## Where the company comes from (from step 4)
 

@@ -53,7 +53,7 @@ Clients often arrive with data to load: a spreadsheet of last year's orders, a p
 
 A `bulk_import_orders` tool that accepts CSV data, validates its header, splits the rows into batches and puts them on a `learn-mcp-step-12-order-imports` queue, then returns an import ID. The Worker's queue consumer inserts each batch into Neon for the signed-in user, keyed by import ID and row number so retries are safe. A `get_import_status` tool reports rows done, rows failed and why, read from an `imports` table in Neon.
 
-> **Looking ahead: file uploads.** In this step the CSV travels as text inside the tool call, so it passes through the model's context and has to stay small. MCP's [File Uploads extension](https://github.com/modelcontextprotocol/experimental-ext-file-uploads) is an experimental draft (November 2026) in which the server gives the client an upload target, typically a pre-signed URL, and the client sends the file there directly over HTTPS, so the bytes never pass through the model. Anthropic has said Claude will support it soon, first with a few launch partners. Keep this step's size limit, and note in NOTES.md how `bulk_import_orders` would change once clients support uploads, for example a pre-signed upload to Cloudflare R2 under an `org:<orgId>:` key.
+> **Looking ahead: file uploads.** In this step the CSV travels as text inside the tool call, so it passes through the model's context and has to stay small. MCP's [File Uploads extension](https://github.com/modelcontextprotocol/experimental-ext-file-uploads) is an experimental draft (November 2026) in which the server gives the client an upload target, typically a pre-signed URL, and the client sends the file there directly over HTTPS, so the bytes never pass through the model. Anthropic has said OpenCode (Claude) will support it soon, first with a few launch partners. Keep this step's size limit, and note in NOTES.md how `bulk_import_orders` would change once clients support uploads, for example a pre-signed upload to Cloudflare R2 under an `org:<orgId>:` key.
 
 ## Key concepts
 
@@ -72,20 +72,20 @@ A `bulk_import_orders` tool that accepts CSV data, validates its header, splits 
 5. An idempotent consumer that writes to Neon
 6. Retries, the dead-letter queue and failed rows
 7. Reporting import status to the model
-8. Testing in Claude and ChatGPT
+8. Testing in OpenCode (Claude) and ChatGPT
 
 ## Prerequisites
 
 - [Step 11](../step-11-durable-objects/)
 - The tools and accounts listed in the [main README](../README.md#prerequisites)
 
-## Build it with Claude Code
+## Build it with OpenCode (Claude Code)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
-Every step is built with **Claude in a thread of your bootcamp's Claude project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what Claude proposes before you approve it, because understanding the code is the point. Claude never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
+Every step is built with **OpenCode (Claude) in a thread of your bootcamp's OpenCode (Claude) project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what OpenCode (Claude) proposes before you approve it, because understanding the code is the point. OpenCode (Claude) never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 11 code into `step-12-queues/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 11 code into `step-12-queues/`.**
 
 ```text
 Copy my step-11 code into step-12-queues/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-12 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -178,7 +178,7 @@ Deploy, then give me a sample CSV with a few deliberately bad rows and prompts t
 - **C.** Escaping the name before storing it and again before returning it in results
 - **D.** A system prompt telling the model to ignore instructions found in data
 
-**7.** A learner wants Claude Code to run `npx cf dev` without asking, on their own machine only, without changing the settings everyone else gets when they clone the repo. Where should the allow rule go? *Choose one.*
+**7.** A learner wants OpenCode (Claude Code) to run `npx cf dev` without asking, on their own machine only, without changing the settings everyone else gets when they clone the repo. Where should the allow rule go? *Choose one.*
 
 - **A.** In `.claude/settings.local.json`, which is personal to them and kept out of Git
 - **B.** In `.claude/settings.json`, which is committed and applies to everyone who clones
@@ -290,7 +290,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Authority at run time: a test removes the user mid-import, and the remaining batches are refused instead of written
 - [ ] It works in claude.ai or Claude Desktop
 - [ ] It works in ChatGPT (custom MCP server)
-- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing a bulk import being started and its status (including failed rows) in **Claude** and **ChatGPT**
+- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing a bulk import being started and its status (including failed rows) in **OpenCode (Claude)** and **ChatGPT**
 - [ ] NOTES.md starts with this step's live `/mcp` URL
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-12-done` and pushed (in GitHub Desktop: **History**, right-click the commit, **Create Tag…**, then **Push origin**)

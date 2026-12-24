@@ -25,7 +25,7 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 - **C.** State the format in the parameter's description with an example, and name it in the error
 - **D.** Add a second tool that accepts numbers with a hash sign and calls the first one
 
-**4.** After adding a feature, Claude Code reports "Done, all 42 tests pass." The team's rule is that a reviewer must be able to check every claim in a pull request without rerunning the work, and reviews happen the next morning. What should the developer ask Claude for before opening the pull request? *Choose one.*
+**4.** After adding a feature, OpenCode (Claude Code) reports "Done, all 42 tests pass." The team's rule is that a reviewer must be able to check every claim in a pull request without rerunning the work, and reviews happen the next morning. What should the developer ask OpenCode (Claude) for before opening the pull request? *Choose one.*
 
 - **A.** The names of the 42 tests it says passed, grouped by file
 - **B.** A plain-English summary of what changed and why it changed
@@ -95,7 +95,7 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 - **C.** False, but it needs only a role check, since the widget already runs inside the company
 - **D.** False: anyone who can call the server can call it, so check as for any tool
 
-**14.** A server works in Claude, but in ChatGPT the connector won't add: the error says this account can't add custom connectors. The server is at `/mcp` on a `workers.dev` address. What should the developer check first? *Choose one.*
+**14.** A server works in OpenCode (Claude), but in ChatGPT the connector won't add: the error says this account can't add custom connectors. The server is at `/mcp` on a `workers.dev` address. What should the developer check first? *Choose one.*
 
 - **A.** Whether ChatGPT's current docs need a setting turned on first, such as Plugins mode
 - **B.** Whether the URL ends in /mcp/ with a trailing slash, as some clients expect
@@ -119,25 +119,25 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 **17.** A developer's coding agent reads `AGENTS.md`. They add `CLAUDE.md` that imports it, plus one Claude-only rule. What does this give them? *Choose one.*
 
 - **A.** Two copies of every rule, which can drift apart over time as each file is edited
-- **B.** One shared rules file for all agents, with Claude's extra rule on top
+- **B.** One shared rules file for all agents, with OpenCode (Claude)'s extra rule on top
 - **C.** A conflict, because an agent reads one rules file and ignores the other
-- **D.** Rules that apply to Claude Code only, because it ignores `AGENTS.md`
+- **D.** Rules that apply to OpenCode (Claude Code) only, because it ignores `AGENTS.md`
 
-**18.** A team wants every developer's Claude Code to block `git push --force` on any repository, whatever a prompt says. Where should this live? *Choose one.*
+**18.** A team wants every developer's OpenCode (Claude Code) to block `git push --force` on any repository, whatever a prompt says. Where should this live? *Choose one.*
 
 - **A.** In a project settings.json deny rule, committed to each repository
 - **B.** In each developer's user settings, as a deny rule they add themselves
 - **C.** In a pre-push Git hook committed to each repository's .githooks
 - **D.** In a managed setting or hook that denies the command for everyone
 
-**19.** A developer asks Claude Code to "add caching to the summary tool". It adds a cache keyed by the query text. Before accepting the change, what should the developer check first? *Choose one.*
+**19.** A developer asks OpenCode (Claude Code) to "add caching to the summary tool". It adds a cache keyed by the query text. Before accepting the change, what should the developer check first? *Choose one.*
 
 - **A.** Whether the cache key includes the company, so no company gets another's answer
 - **B.** Whether the key normalises case and spacing, so similar queries share an entry
 - **C.** Whether the cache entries expire after a set time, so stale summaries are dropped
 - **D.** Whether the cache lives in KV rather than memory, so it is shared across copies
 
-**20.** A developer runs Claude Code headless in a nightly script to update dependencies. Which setup is safest? *Choose one.*
+**20.** A developer runs OpenCode (Claude Code) headless in a nightly script to update dependencies. Which setup is safest? *Choose one.*
 
 - **A.** Narrow permissions for the update commands, and a person reviews the output
 - **B.** The developer's full settings and login, so the script behaves as it does at the desk
@@ -165,9 +165,9 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 - **C.** Adding the current filters to the tool's structuredContent on its next call
 - **D.** Having the widget send the model a short update of its state when it changes
 
-**24.** One connector serves two clients: an enterprise whose staff use Claude and want a feature built on an MCP extension that Claude supports, and a small distributor whose staff use ChatGPT, which does not yet support that extension. The team has one developer and wants to keep a single codebase. What should the developer do? *Choose one.*
+**24.** One connector serves two clients: an enterprise whose staff use OpenCode (Claude) and want a feature built on an MCP extension that OpenCode (Claude) supports, and a small distributor whose staff use ChatGPT, which does not yet support that extension. The team has one developer and wants to keep a single codebase. What should the developer do? *Choose one.*
 
-- **A.** Build the extension, and ask the distributor's staff to move over to Claude
+- **A.** Build the extension, and ask the distributor's staff to move over to OpenCode (Claude)
 - **B.** Hold the extension back until both clients support it, to keep feature parity
 - **C.** Fork the server per client, each with its own tools and its own deploy pipeline
 - **D.** Build the extension, with a plain tool result as the fallback for ChatGPT users
@@ -200,12 +200,12 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 - **C.** The script can write rows for any company, with no database check
 - **D.** The script can't read the orders it wrote, so it fails silently
 
-**29.** A learner on Claude's Free plan connected the step 1 server as a custom connector last week. Today they try to add the step 2 server, a separate Worker at its own `/mcp` URL, and Claude will not add the second connector, although the first one still works. The learner does not want to pay for a plan yet. What should they do? *Choose one.*
+**29.** A learner on OpenCode (Claude)'s Free plan connected the step 1 server as a custom connector last week. Today they try to add the step 2 server, a separate Worker at its own `/mcp` URL, and OpenCode (Claude) will not add the second connector, although the first one still works. The learner does not want to pay for a plan yet. What should they do? *Choose one.*
 
 - **A.** Remove or replace the step 1 connector, since Free allows one custom connector
 - **B.** Rename the step 2 tools, since two connectors cannot share any of the same names
 - **C.** Move the step 2 Worker to Workers Paid, since the free plan cannot host two Workers
-- **D.** Point the step 2 connector at an `/sse` path, which the Free plan of Claude expects
+- **D.** Point the step 2 connector at an `/sse` path, which the Free plan of OpenCode (Claude) expects
 
 **30.** A team's rules file has grown to 900 lines, and the coding agent ignores rules near the end. What should they do? *Choose one.*
 
@@ -218,7 +218,7 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 
 - **A.** Use it, wrapped in a check that window.openai exists before calling it
 - **B.** Add a locale input to the tool, and let the model fill it in from the chat
-- **C.** Use it in ChatGPT only, and in Claude default the widget to English
+- **C.** Use it in ChatGPT only, and in OpenCode (Claude) default the widget to English
 - **D.** Use the standard MCP Apps API, with a fallback for any client-only call you keep
 
 **32.** A trace shows a tool call spent 40 ms in the Worker and 3.2 seconds in a Workers AI embedding call. The user complains the search is slow. What is the dominant cost to address? *Choose one.*
@@ -235,7 +235,7 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 - **C.** The server's SDK will skip input validation for any tool that is marked as read-only
 - **D.** The model will refuse to call it, because it can't write while read-only
 
-**34.** A team rewrote its tool descriptions to fix wrong tool choices. Claude and ChatGPT choose tools differently, and the team has one afternoon and no budget for user studies. The client wants a defensible answer: in each client, did tool choice get better or worse? *Choose one.*
+**34.** A team rewrote its tool descriptions to fix wrong tool choices. OpenCode (Claude) and ChatGPT choose tools differently, and the team has one afternoon and no budget for user studies. The client wants a defensible answer: in each client, did tool choice get better or worse? *Choose one.*
 
 - **A.** Run one fixed prompt set with expected tools in each client, before and after
 - **B.** Write new prompts aimed at the fixed cases, and run them once after the change
@@ -319,7 +319,7 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 - **C.** In Neon, queried on each call inside a transaction
 - **D.** In the Worker's memory, refreshed from Neon once each day
 
-**46.** A developer wants Claude Code to always run `npm run typecheck` after editing a TypeScript file, every time, without relying on it remembering. Which mechanism fits? *Choose one.*
+**46.** A developer wants OpenCode (Claude Code) to always run `npm run typecheck` after editing a TypeScript file, every time, without relying on it remembering. Which mechanism fits? *Choose one.*
 
 - **A.** A skill for TypeScript edits whose steps end with running the type check
 - **B.** A subagent that reviews each change and runs the type check when done
@@ -333,14 +333,14 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 - **C.** Run the tests in the Workers runtime with Cloudflare's Vitest plugin
 - **D.** Deploy to staging in CI, then run the tests against the live staging Worker
 
-**48.** A developer starts Claude Code in a new folder and gives a vague task. The agent installs three packages and rewrites the build script before the developer has seen a plan. Which setting would have prevented this? *Choose one.*
+**48.** A developer starts OpenCode (Claude Code) in a new folder and gives a vague task. The agent installs three packages and rewrites the build script before the developer has seen a plan. Which setting would have prevented this? *Choose one.*
 
 - **A.** A higher effort level, so the agent reasons for longer before it edits files
 - **B.** Plan mode for the first look, then approve edits once the plan is agreed
 - **C.** A CLAUDE.md line asking the agent to propose a plan before it edits
 - **D.** Run it in a sandbox container, so its edits can't touch the host machine
 
-**49.** To save context, a developer's main Claude Code session hands a secrets review to a subagent that has Read, Grep and Bash. The prompt says "Review these changed files for leaked secrets" and lists the five files the main session had read. The subagent reports no issues, but a key was committed in a test fixture. Its transcript shows it read every listed file, finished well within its limits, and never opened the fixture. What is the cause, and the fix? *Choose one.*
+**49.** To save context, a developer's main OpenCode (Claude Code) session hands a secrets review to a subagent that has Read, Grep and Bash. The prompt says "Review these changed files for leaked secrets" and lists the five files the main session had read. The subagent reports no issues, but a key was committed in a test fixture. Its transcript shows it read every listed file, finished well within its limits, and never opened the fixture. What is the cause, and the fix? *Choose one.*
 
 - **A.** It got a file list, not the change; give it the full diff or the branch itself to review
 - **B.** It ran on a smaller model; set it to the same model the main session uses for coding
@@ -410,7 +410,7 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 - **C.** Pinning exact versions in package.json, without committing the lockfile
 - **D.** Using the same Node and npm versions on both laptops via .nvmrc
 
-**59.** An orders widget appears in Claude, but in a client without MCP Apps support, the model says "I've shown you the table" and nothing appears. What should the tool's text content say? *Choose one.*
+**59.** An orders widget appears in OpenCode (Claude), but in a client without MCP Apps support, the model says "I've shown you the table" and nothing appears. What should the tool's text content say? *Choose one.*
 
 - **A.** A count of the orders found, telling the user to open the widget
 - **B.** A note that a widget shows the orders, for clients that show it

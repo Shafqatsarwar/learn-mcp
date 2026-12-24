@@ -22,8 +22,8 @@ Each level catches mistakes the others miss. A tool can pass every unit test and
 
 At level 3 an agent gets "hands and eyes": it opens a real browser, uses the app the way a person would, and reads what is on the screen, the console errors and the network calls. Any of these drive a browser; pick one and say why in `VERIFICATION.md`:
 
-- **Claude in Chrome** or the browser built into the Claude app, driving claude.ai with your connector, signed in as one of your test users.
-- **[Chrome DevTools for agents](https://github.com/ChromeDevTools/chrome-devtools-mcp)** (`chrome-devtools-mcp`), an MCP server that gives Claude a Chrome it can control and inspect through the [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/) (CDP).
+- **Claude in Chrome** or the browser built into the OpenCode (Claude) app, driving claude.ai with your connector, signed in as one of your test users.
+- **[Chrome DevTools for agents](https://github.com/ChromeDevTools/chrome-devtools-mcp)** (`chrome-devtools-mcp`), an MCP server that gives OpenCode (Claude) a Chrome it can control and inspect through the [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/) (CDP).
 - **[Playwright](https://playwright.dev/docs/intro)**, a script you keep and re-run, for example against the MCP Apps [basic-host](https://github.com/modelcontextprotocol/ext-apps/tree/main/examples/basic-host), the reference host from the MCP Apps SDK, pointed at your local server.
 
 Whichever you choose, the rules are the same. The browser signs in only as your **test users** in your **test companies**, never with real customer data. The agent never types a password or secret: you sign in yourself and let it carry on. It records what it saw (the figures in the widget, any console error, a screenshot) rather than a judgement like "looks good".

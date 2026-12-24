@@ -76,20 +76,20 @@ The step 5 sales server, production-ready: `list_orders` (filters and cursor pag
 5. Summary tools
 6. A transactional write tool
 7. Row-level security
-8. Testing in Claude and ChatGPT
+8. Testing in OpenCode (Claude) and ChatGPT
 
 ## Prerequisites
 
 - [Step 5](../step-05-relational-databases/)
 - The tools and accounts listed in the [main README](../README.md#prerequisites)
 
-## Build it with Claude Code
+## Build it with OpenCode (Claude Code)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
-Every step is built with **Claude in a thread of your bootcamp's Claude project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what Claude proposes before you approve it, because understanding the code is the point. Claude never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
+Every step is built with **OpenCode (Claude) in a thread of your bootcamp's OpenCode (Claude) project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what OpenCode (Claude) proposes before you approve it, because understanding the code is the point. OpenCode (Claude) never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 5 code into `step-06-neon-production/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 5 code into `step-06-neon-production/`.**
 
 ```text
 Copy my step-05 code into step-06-neon-production/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-06 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -162,7 +162,7 @@ Run the migrations against the production branch, deploy, and give me prompts to
 - **C.** The setting is read before the query runs, so the query must also filter on `org_id` by hand
 - **D.** Hyperdrive runs requests in parallel on a single connection, so the setting must be locked first
 
-**4.** A `list_orders` tool returns up to 5,000 rows at once. Claude truncates its answers and loses track of the user's question. Which change fits the model best? *Choose one.*
+**4.** A `list_orders` tool returns up to 5,000 rows at once. OpenCode (Claude) truncates its answers and loses track of the user's question. Which change fits the model best? *Choose one.*
 
 - **A.** Return all rows, but as CSV text instead of JSON, so the same data takes fewer characters
 - **B.** Return the first 5,000 rows, and the rest only when the user explicitly asks for everything
@@ -176,14 +176,14 @@ Run the migrations against the production branch, deploy, and give me prompts to
 - **C.** Delete orphaned headers with a nightly job that finds orders with no lines
 - **D.** Catch the line error, then delete the header in the same handler before returning the error
 
-**6.** The bootcamp has learners work on their local clone, where `cf`, the `.dev.vars` file and their Cloudflare login live. In a Claude project, how does a thread work on that folder? *Choose one.*
+**6.** The bootcamp has learners work on their local clone, where `cf`, the `.dev.vars` file and their Cloudflare login live. In an OpenCode (Claude) project, how does a thread work on that folder? *Choose one.*
 
-- **A.** It runs as a Claude Code session on the learner's computer, through Remote Control
+- **A.** It runs as an OpenCode (Claude Code) session on the learner's computer, through Remote Control
 - **B.** It clones the folder into a cloud container, then copies the edits back at the end
 - **C.** It reads the folder through the project's Context tab, which keeps it up to date
 - **D.** It runs in the cloud and asks the learner to paste each command's output into it
 
-**7.** A developer connects a Neon MCP server to Claude Code at user scope, with the project owner's connection string, so it works in every repository. What is the better setup for this bootcamp? *Choose one.*
+**7.** A developer connects a Neon MCP server to OpenCode (Claude Code) at user scope, with the project owner's connection string, so it works in every repository. What is the better setup for this bootcamp? *Choose one.*
 
 - **A.** User scope is right, because one server for every repository is simplest to keep up
 - **B.** Keep user scope, but tell the agent in each prompt which branch it is allowed to touch
@@ -294,7 +294,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Row-level security is forced on every business table, the connector role has no BYPASSRLS, and the data matrix and the query check pass and caught each planted bug
 - [ ] It works in claude.ai or Claude Desktop
 - [ ] It works in ChatGPT (custom MCP server)
-- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing paging through orders and creating an order in **Claude** and **ChatGPT**
+- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing paging through orders and creating an order in **OpenCode (Claude)** and **ChatGPT**
 - [ ] NOTES.md starts with this step's live `/mcp` URL
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-06-done` and pushed (in GitHub Desktop: **History**, right-click the commit, **Create Tag…**, then **Push origin**)

@@ -1,6 +1,6 @@
 # Step 00: Are You Ready? Readiness Check
 
-Before you build anything, check that you have the seven skills every later step assumes: Git and GitHub, the terminal, reading TypeScript, HTTP and JSON, SQL basics, keeping secrets safe, and working with Claude in a Claude project. This is a self-check, not a module. Each skill has a short test. If you pass a test, skip its reading. If you don't, it sends you to the exact sections of [The AI Agent Factory](https://agentfactory.panaversity.org/) that teach it, and to an outside reference only where the book doesn't cover the topic. Study them, then take the test again. You finish by setting up your fork and recording your results, so even this step ends with something you did, not just something you read.
+Before you build anything, check that you have the seven skills every later step assumes: Git and GitHub, the terminal, reading TypeScript, HTTP and JSON, SQL basics, keeping secrets safe, and working with OpenCode (Claude) in an OpenCode (Claude) project. This is a self-check, not a module. Each skill has a short test. If you pass a test, skip its reading. If you don't, it sends you to the exact sections of [The AI Agent Factory](https://agentfactory.panaversity.org/) that teach it, and to an outside reference only where the book doesn't cover the topic. Study them, then take the test again. You finish by setting up your fork and recording your results, so even this step ends with something you did, not just something you read.
 
 > 🏬 **Stockroom's ask:** Stockroom, the client you work for in this bootcamp (see [Your client: Stockroom](../README.md#your-client-stockroom)), gives every new engineer a day to set up and prove they can work in its repo before handing over the first ticket. This step is that day.
 
@@ -8,13 +8,13 @@ Before you build anything, check that you have the seven skills every later step
 
 ## How it works
 
-You don't need to be fluent in any of these skills. Claude writes most of the code. You need to **read** what it writes, **check** it, and **notice** when something is wrong.
+You don't need to be fluent in any of these skills. OpenCode (Claude) writes most of the code. You need to **read** what it writes, **check** it, and **notice** when something is wrong.
 
 Do these four things in order. If you already have the skills, it takes about an hour.
 
-1. **Set up.** Fork and clone the repo, then set up your Claude project ([Build it with Claude Code](#build-it-with-claude-code), instructions 1 and 2).
+1. **Set up.** Fork and clone the repo, then set up your OpenCode (Claude) project ([Build it with OpenCode (Claude Code)](#build-it-with-opencode-claude-code), instructions 1 and 2).
 2. **Take the seven checks below**, one at a time. Each one says what it tests, gives a short test, and tells you how to know if you passed.
-3. **Save your results.** Claude writes them into `NOTES.md`, and you commit, tag and push in GitHub Desktop (instructions 3 and 4).
+3. **Save your results.** OpenCode (Claude) writes them into `NOTES.md`, and you commit, tag and push in GitHub Desktop (instructions 3 and 4).
 4. **Close any gaps.** For each check you didn't pass, read the book sections listed under it, then take its test again.
 
 How long the reading takes if you don't pass a check:
@@ -27,7 +27,7 @@ How long the reading takes if you don't pass a check:
 | [4. HTTP, JSON and APIs](#4-http-json-and-apis) | 14.7 | 1 to 2 hours |
 | [5. SQL basics](#5-sql-basics) | 19.2, 19.3 | 2 to 3 hours |
 | [6. Keeping secrets safe](#6-keeping-secrets-safe) | 14.7, 17.8, field guide F0, F1, F6 | 1 to 2 hours |
-| [7. Working with Claude in a Claude project](#7-working-with-claude-in-a-claude-project) | 12.1, 12.3, 12.6, 12.8, 16.1 | 1 to 2 hours |
+| [7. Working with OpenCode (Claude) in an OpenCode (Claude) project](#7-working-with-opencode-claude-in-an-opencode-claude-project) | 12.1, 12.3, 12.6, 12.8, 16.1 | 1 to 2 hours |
 
 Didn't pass most of them? Work through chapters 12 to 15 of [The AI Agent Factory](https://agentfactory.panaversity.org/) first. Plan on two to three weeks of part-time study. Every later step will go faster for it.
 
@@ -35,9 +35,9 @@ Didn't pass most of them? Work through chapters 12 to 15 of [The AI Agent Factor
 
 ### 1. Git and GitHub
 
-**You're ready if you can** use [GitHub Desktop](https://desktop.github.com/download/) to fork a repo, clone your fork, read a diff before you accept it, commit a change, add a tag and push them. This bootcamp uses GitHub Desktop for your own Git work, beside Claude. Claude never commits or pushes here: that is your job, so a person reads every change before it reaches GitHub (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)).
+**You're ready if you can** use [GitHub Desktop](https://desktop.github.com/download/) to fork a repo, clone your fork, read a diff before you accept it, commit a change, add a tag and push them. This bootcamp uses GitHub Desktop for your own Git work, beside OpenCode (Claude). OpenCode (Claude) never commits or pushes here: that is your job, so a person reads every change before it reaches GitHub (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)).
 
-**Test.** Fork this repo and clone your fork in GitHub Desktop (build instruction 1). After Claude writes your `NOTES.md` (build instruction 3), do the rest yourself in GitHub Desktop (build instruction 4):
+**Test.** Fork this repo and clone your fork in GitHub Desktop (build instruction 1). After OpenCode (Claude) writes your `NOTES.md` (build instruction 3), do the rest yourself in GitHub Desktop (build instruction 4):
 
 1. In the **Changes** tab, read the diff of `NOTES.md` and say in one sentence what changed.
 2. Commit it to `main` with the summary `step-00: readiness check`.
@@ -61,13 +61,13 @@ You pass if you can find both on your fork's GitHub page: the commit in the comm
 
 **Test.** Open a terminal (Terminal on macOS, PowerShell on Windows) and move into your fork's folder with `cd`. (In GitHub Desktop, **Repository → Open in Terminal**, or **Open in Command Prompt** on Windows, opens one already in that folder, but try `cd` yourself first.) Then:
 
-1. Run `node --version`, `npm --version` and `git --version`. Each should print a version number (Claude uses `git` to read your changes, so install Git even though you use GitHub Desktop), and Node.js must be **the current Node 24 LTS, 24.22.1 or later** (the MCP Inspector refuses to start on older 24.x releases). If a command fails, read the error and say what is missing. The Cloudflare CLI, `cf`, is the one tool you won't run yourself: in this bootcamp Claude runs it for you ([Let Claude Run the Cloudflare CLI](../docs/cloudflare-cli-with-your-agent.md)). Check it once from your Claude project with: *"Run npx cf --version in my fork's folder, tell me what it printed, and explain what cf is for in this bootcamp."*
+1. Run `node --version`, `npm --version` and `git --version`. Each should print a version number (OpenCode (Claude) uses `git` to read your changes, so install Git even though you use GitHub Desktop), and Node.js must be **the current Node 24 LTS, 24.22.1 or later** (the MCP Inspector refuses to start on older 24.x releases). If a command fails, read the error and say what is missing. The Cloudflare CLI, `cf`, is the one tool you won't run yourself: in this bootcamp OpenCode (Claude) runs it for you ([Let OpenCode (Claude) Run the Cloudflare CLI](../docs/cloudflare-cli-with-your-agent.md)). Check it once from your OpenCode (Claude) project with: *"Run npx cf --version in my fork's folder, tell me what it printed, and explain what cf is for in this bootcamp."*
 2. Set an environment variable and read it back: `export STOCKROOM_ENV=dev` then `echo $STOCKROOM_ENV` on macOS or Linux, or `$env:STOCKROOM_ENV = "dev"` then `echo $env:STOCKROOM_ENV` in PowerShell. You should see `dev`. Then open a new terminal window and run the `echo` again. Say why it now prints nothing.
 
 **If not, study these book sections, then take the test again:**
 
 - [13.2 The workbench, "What will the agent ask me to approve?"](https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/the-workbench/#what-will-the-agent-ask-me-to-approve). What `node`, `npm` and `npx` do, and the commands the agent runs for you.
-- [12.2 The workspace](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/the-workspace/). Which folder Claude Code works in, and where its commands run.
+- [12.2 The workspace](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/the-workspace/). Which folder OpenCode (Claude Code) works in, and where its commands run.
 - [12.7 The same agent outside the app, "Where else can it run?"](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/outside-the-app/#where-else-can-it-run). The terminal as one of the places an agent runs.
 - [13.1 You read, the agent writes, "How do I set up to try this?"](https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/you-read-the-agent-writes/#how-do-i-set-up-to-try-this). Installing Git and Node.js, and asking the agent to check what you already have.
 - [14.7 JSON and REST APIs, "Where does the key go?"](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/json-and-rest-apis/#where-does-the-key-go). What an environment variable is.
@@ -136,7 +136,7 @@ Chapters 13 and 14 teach TypeScript and Python side by side. Follow the TypeScri
 
 **You're ready if you can** name the parts of an HTTP request and response (method, URL, headers, status code, body), read a JSON body, and explain what an `Authorization: Bearer` header is for.
 
-**Test.** Run `curl -i https://api.github.com/repos/panaversity/learn-mcp` in a terminal (or ask Claude to run it). On Windows, type `curl.exe` instead of `curl`, because in Windows PowerShell `curl` runs a different command. Point out the status code, the `content-type` header, and the value of `"default_branch"` in the JSON body. Then say what status code you would expect if the repo didn't exist.
+**Test.** Run `curl -i https://api.github.com/repos/panaversity/learn-mcp` in a terminal (or ask OpenCode (Claude) to run it). On Windows, type `curl.exe` instead of `curl`, because in Windows PowerShell `curl` runs a different command. Point out the status code, the `content-type` header, and the value of `"default_branch"` in the JSON body. Then say what status code you would expect if the repo didn't exist.
 
 <details>
 <summary>Check your answers</summary>
@@ -211,16 +211,16 @@ Locally from `.dev.vars` (ignored by git; commit `.dev.vars.example` with placeh
 
 **Outside the book** (it covers making new keys after a leak, in F0 and chapter 18, but not cleaning a key out of a public repo's history): [GitHub: Removing sensitive data from a repository](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
 
-### 7. Working with Claude in a Claude project
+### 7. Working with OpenCode (Claude) in an OpenCode (Claude) project
 
-**You're ready if you can** set up a Claude project with your local folder and your GitHub fork, start a thread in it, read a plan before approving it, approve or refuse a permission request, keep Claude from committing, and use a skill.
+**You're ready if you can** set up an OpenCode (Claude) project with your local folder and your GitHub fork, start a thread in it, read a plan before approving it, approve or refuse a permission request, keep OpenCode (Claude) from committing, and use a skill.
 
 **Test.** Build instruction 2 below. You pass if:
 
-- your project has your local `learn-mcp` folder, your GitHub fork, and instructions that tell Claude never to commit or push;
-- in a new thread, Claude proposes a plan before acting, and you approve or refuse each command it asks to run;
-- you start the `build-mcp-server` skill yourself (type `/` in the prompt box and pick it, or ask Claude to use it) and ask which deployment model fits a server that Claude and ChatGPT reach over the internet. It should answer (a remote server over HTTP) without editing any files;
-- you ask Claude which permissions, folders and accounts it can use in this thread, and its answer matches your settings (an instruction is not a permission, so you check what it can really reach; see [How we work](../README.md#how-we-work-local-first-human-in-the-loop), item 6);
+- your project has your local `learn-mcp` folder, your GitHub fork, and instructions that tell OpenCode (Claude) never to commit or push;
+- in a new thread, OpenCode (Claude) proposes a plan before acting, and you approve or refuse each command it asks to run;
+- you start the `build-mcp-server` skill yourself (type `/` in the prompt box and pick it, or ask OpenCode (Claude) to use it) and ask which deployment model fits a server that OpenCode (Claude) and ChatGPT reach over the internet. It should answer (a remote server over HTTP) without editing any files;
+- you ask OpenCode (Claude) which permissions, folders and accounts it can use in this thread, and its answer matches your settings (an instruction is not a permission, so you check what it can really reach; see [How we work](../README.md#how-we-work-local-first-human-in-the-loop), item 6);
 - at the end, GitHub Desktop shows no commit that you didn't make yourself.
 
 If projects aren't available on your account yet, take the same test in the **Code** tab of Claude Desktop, with your `learn-mcp` folder open and the same "never commit" rule in your first message.
@@ -230,12 +230,12 @@ If projects aren't available on your account yet, take the same test in the **Co
 - [12.1 From a chat to a coding agent](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/from-chat-to-coding-agent/). What changes when the AI can run commands and edit files.
 - [12.3 Permissions, and plan before you act, "How do I read a plan?"](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/#how-do-i-read-a-plan). Plan mode, and what to check before you approve.
 - [12.6 Many sessions at once, "Which kind of helper do I use?"](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/many-sessions/#which-kind-of-helper-do-i-use). What a thread is, and how it differs from a subagent or a side chat.
-- [12.8 How today's tools realize it, "The details, tool by tool"](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/both-ai-vendors/#the-details-tool-by-tool). Claude projects and their threads, and what a thread loads (`CLAUDE.md`, but not the repo's skills). Read the Claude Code part.
-- [12.8, "Practice: the workspace"](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/both-ai-vendors/#practice-the-workspace). Opening a folder in the Code tab of Claude Desktop, the fallback (follow the Claude Code part).
+- [12.8 How today's tools realize it, "The details, tool by tool"](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/both-ai-vendors/#the-details-tool-by-tool). OpenCode (Claude) projects and their threads, and what a thread loads (`CLAUDE.md`, but not the repo's skills). Read the OpenCode (Claude Code) part.
+- [12.8, "Practice: the workspace"](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/both-ai-vendors/#practice-the-workspace). Opening a folder in the Code tab of Claude Desktop, the fallback (follow the OpenCode (Claude Code) part).
 - [12.8, "Practice: permissions, and a plan"](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/both-ai-vendors/#practice-permissions-and-a-plan). Plan mode and permission requests.
 - [16.1 From a prompt you repeat to a skill, "Can I start a skill myself?"](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/from-a-prompt-to-a-skill/#can-i-start-a-skill-myself). What a skill is, and the two ways it starts: the agent picks it, or you type its name.
 
-**Outside the book** (it doesn't show the redesigned projects or the Claude app's skill settings): Anthropic's [Projects redesigned](https://claude.com/resources/articles/projects-redesigned), for what a project, its coordinator and its threads are, and [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude), for turning skills on and uploading your own under **Customize → Skills**.
+**Outside the book** (it doesn't show the redesigned projects or the OpenCode (Claude) app's skill settings): Anthropic's [Projects redesigned](https://claude.com/resources/articles/projects-redesigned), for what a project, its coordinator and its threads are, and [Use skills in OpenCode (Claude)](https://support.claude.com/en/articles/12512180-use-skills-in-claude), for turning skills on and uploading your own under **Customize → Skills**.
 
 ## Why this step matters
 
@@ -243,25 +243,25 @@ Every later step assumes these seven skills and moves fast. A learner who can't 
 
 ## What you will build
 
-Your fork of the bootcamp, cloned locally and added, with your GitHub fork, to a Claude project that tells Claude never to commit, and a `NOTES.md` in `step-00-readiness-check/` that records your tool versions and, for each of the seven checks, whether you passed it or what you read. Committed, tagged `step-00-done` and pushed to your fork with GitHub Desktop.
+Your fork of the bootcamp, cloned locally and added, with your GitHub fork, to an OpenCode (Claude) project that tells OpenCode (Claude) never to commit, and a `NOTES.md` in `step-00-readiness-check/` that records your tool versions and, for each of the seven checks, whether you passed it or what you read. Committed, tagged `step-00-done` and pushed to your fork with GitHub Desktop.
 
 ## Prerequisites
 
 - The tools and accounts listed in the [main README](../README.md#prerequisites), including [GitHub Desktop](https://desktop.github.com/download/), signed in to your GitHub account. You'll create the Cloudflare and Neon accounts in steps 1 and 5 if you don't have them yet.
 
-## Build it with Claude Code
+## Build it with OpenCode (Claude Code)
 
 > 🧭 **The [Panaversity AI Method](../docs/panaversity-ai-method.md).** This step is its step 2: you set up the environment you use for every step that follows.
 
 **1. Fork and clone the repo with GitHub Desktop.** Follow [Set up: fork, clone and sync](../README.md#set-up-fork-clone-and-sync) in the main README. That is the first part of check 1 (Git and GitHub).
 
-**2. Set up your Claude project and start a thread.** Follow [How we work](../README.md#how-we-work-local-first-human-in-the-loop), steps 2 and 3: create a project, add your local `learn-mcp` folder and your GitHub fork, write the project instructions (including "never commit or push"), and add the bootcamp's skills to your Claude account: install Anthropic's `mcp-server-dev` plugin under **Customize → Plugins**, or upload the skills under **Customize → Skills** (step-by-step in [Built-in skills](../README.md#built-in-skills)). Upload the bootcamp's own two skills the same way, from the zips in [`skills/`](../skills/): **work-checker**, which checks a step before you commit it, and **practice-questions**, which asks you each step's practice questions one at a time ([Your two bootcamp skills](../README.md#your-two-bootcamp-skills)). Then start a thread and paste this prompt. That is check 7 in practice.
+**2. Set up your OpenCode (Claude) project and start a thread.** Follow [How we work](../README.md#how-we-work-local-first-human-in-the-loop), steps 2 and 3: create a project, add your local `learn-mcp` folder and your GitHub fork, write the project instructions (including "never commit or push"), and add the bootcamp's skills to your OpenCode (Claude) account: install Anthropic's `mcp-server-dev` plugin under **Customize → Plugins**, or upload the skills under **Customize → Skills** (step-by-step in [Built-in skills](../README.md#built-in-skills)). Upload the bootcamp's own two skills the same way, from the zips in [`skills/`](../skills/): **work-checker**, which checks a step before you commit it, and **practice-questions**, which asks you each step's practice questions one at a time ([Your two bootcamp skills](../README.md#your-two-bootcamp-skills)). Then start a thread and paste this prompt. That is check 7 in practice.
 
 ```text
 I'm starting the CCDV-F Bootcamp. Before we change anything, check my setup: run node --version, npm --version, git --version and npx cf --version, and tell me if any of them is missing, or if Node.js is older than 24.22.1. Then tell me which of the bootcamp's skills (build-mcp-server, build-mcp-app, build-mcpb, work-checker, practice-questions) you can use here and what each one is for, in one sentence each, and run the self-tests of work-checker and practice-questions. Don't edit any files yet, and never commit or push.
 ```
 
-> 💡 **Tip: keep your computer awake.** When Claude works in your local folder, it works on your computer, so a long run or a scheduled task stops if the computer goes to sleep. In Claude Desktop, open **Settings → Desktop app** and turn on **Keep computer awake**. Two limits: closing a laptop's lid still puts it to sleep, and cloud sessions don't need this setting. For a job that must keep running with the lid closed, use a cloud session on your GitHub fork instead ([How we work](../README.md#how-we-work-local-first-human-in-the-loop), step 5).
+> 💡 **Tip: keep your computer awake.** When OpenCode (Claude) works in your local folder, it works on your computer, so a long run or a scheduled task stops if the computer goes to sleep. In Claude Desktop, open **Settings → Desktop app** and turn on **Keep computer awake**. Two limits: closing a laptop's lid still puts it to sleep, and cloud sessions don't need this setting. For a job that must keep running with the lid closed, use a cloud session on your GitHub fork instead ([How we work](../README.md#how-we-work-local-first-human-in-the-loop), step 5).
 
 **3. Record your results.**
 
@@ -269,7 +269,7 @@ I'm starting the CCDV-F Bootcamp. Before we change anything, check my setup: run
 Create step-00-readiness-check/NOTES.md (leave README.md alone, because it belongs to the bootcamp). Add my tool versions from the last check, then a table with one row for each of the seven checks in step-00-readiness-check/README.md, with columns "Check", "Passed?" and "What I read". I'll tell you my answers for each row. Don't commit or push: I'll do that myself in GitHub Desktop.
 ```
 
-**4. Commit, tag and push in GitHub Desktop.** Do this yourself, not through Claude: it is the rest of check 1. In the **Changes** tab, read the diff of `NOTES.md`, then commit to `main` with the summary `step-00: readiness check`. In the **History** tab, right-click the commit and choose **Create Tag…** to add `step-00-done`. Then click **Push origin**.
+**4. Commit, tag and push in GitHub Desktop.** Do this yourself, not through OpenCode (Claude): it is the rest of check 1. In the **Changes** tab, read the diff of `NOTES.md`, then commit to `main` with the summary `step-00: readiness check`. In the **History** tab, right-click the commit and choose **Create Tag…** to add `step-00-done`. Then click **Push origin**.
 
 **5. Close the gaps.** For any check you didn't pass, read the linked lessons, try its test again, update the row in `NOTES.md`, and commit and push the change in GitHub Desktop. Then go to Step 01.
 
@@ -277,9 +277,9 @@ Create step-00-readiness-check/NOTES.md (leave README.md alone, because it belon
 
 Step 00 isn't graded and needs no screenshots. Before you start Step 01, make sure that:
 
-- [ ] Your fork exists, is cloned with GitHub Desktop, and is added, with your GitHub fork, to a Claude project whose instructions say never to commit or push
+- [ ] Your fork exists, is cloned with GitHub Desktop, and is added, with your GitHub fork, to an OpenCode (Claude) project whose instructions say never to commit or push
 - [ ] `node` (version 24 or later), `npm`, `git` and `npx cf` all print a version
-- [ ] The work-checker and practice-questions skills are on your Claude account, and both self-tests pass
+- [ ] The work-checker and practice-questions skills are on your OpenCode (Claude) account, and both self-tests pass
 - [ ] You passed all seven checks, or read the lessons for the ones you didn't and passed them on a second try
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] `step-00-readiness-check/NOTES.md` is committed in GitHub Desktop and pushed to your fork, with the tag `step-00-done`

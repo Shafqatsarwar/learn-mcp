@@ -1,6 +1,6 @@
 # Build and Sell MCP Apps: Student Guide
 
-This guide is for students who take the bootcamp [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](../README.md) in a class with an instructor. It is the page for **the start of the semester**: it sets you up and explains how the bootcamp and the classes work. Every week after that, you work from the weekly page, [Your class, week by week](classes/README.md), and the class's own workspace. Two pages, two jobs: this guide once at the start, the weekly page every week. You learn by building: in every class you add something real to one remote MCP server for Stockroom, the bootcamp's client, deploy it, and prove it works in Claude and ChatGPT.
+This guide is for students who take the bootcamp [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](../README.md) in a class with an instructor. It is the page for **the start of the semester**: it sets you up and explains how the bootcamp and the classes work. Every week after that, you work from the weekly page, [Your class, week by week](classes/README.md), and the class's own workspace. Two pages, two jobs: this guide once at the start, the weekly page every week. You learn by building: in every class you add something real to one remote MCP server for Stockroom, the bootcamp's client, deploy it, and prove it works in OpenCode (Claude) and ChatGPT.
 
 ## Competence first; the certificate follows
 
@@ -19,7 +19,7 @@ The 15 classes take you through the README's four completion levels, so you can 
 
 | Level | Reached after | What you can show |
 | --- | --- | --- |
-| 1. Foundation | Class 3 (steps 1 to 4) | A signed-in remote MCP server with companies and roles, working in Claude and ChatGPT |
+| 1. Foundation | Class 3 (steps 1 to 4) | A signed-in remote MCP server with companies and roles, working in OpenCode (Claude) and ChatGPT |
 | 2. Professional | Class 8 (steps 1 to 10) | A multi-tenant server with forced row-level security, cited search, MCP Apps widgets and skills |
 | 3. Advanced | Class 14 (steps 1 to 21) | A tested, deployed, chargeable MCP app and a complete capstone for a client |
 | 4. Exam ready | Class 15 (steps 1 to 24) | All of Advanced, plus a measured score in every exam domain and the readiness gate met. With an honest plan to meet the gate but not yet met, the steps pass and you have **finished exam prep**: you are exam ready on the day the gate is met |
@@ -54,12 +54,12 @@ The 15 classes take you through the README's four completion levels, so you can 
 Read this section once, before class 1. After that, your weekly page is [Your class, week by week](classes/README.md).
 
 1. **Before class 1:** work through the checklist in [What you need](#what-you-need): a laptop you can install developer tools on, the accounts, and a decision about Claude Pro. Without Pro, read [The free route, step by step](#the-free-route-step-by-step). Then try [Step 00's seven checks](../step-00-readiness-check) on your own: each has a short test, and the ones you pass need no reading.
-2. **Add the two bootcamp skills to your Claude account** in class 1 ([Step 00, instruction 2](../step-00-readiness-check/README.md#build-it-with-claude-code)): **work-checker** checks a step before you commit it, and **practice-questions** asks you practice questions one at a time, after you answer on your own ([Your two bootcamp skills](../README.md#your-two-bootcamp-skills)).
+2. **Add the two bootcamp skills to your OpenCode (Claude) account** in class 1 ([Step 00, instruction 2](../step-00-readiness-check/README.md#build-it-with-claude-code)): **work-checker** checks a step before you commit it, and **practice-questions** asks you practice questions one at a time, after you answer on your own ([Your two bootcamp skills](../README.md#your-two-bootcamp-skills)).
 3. **Read [How every class works](#how-every-class-works)**, the one section that explains the rhythm of every class, and [Grading and submission](#grading-and-submission): in a class you submit after each milestone.
 4. **Every week, open [Your class, week by week](classes/README.md)** and the class's workspace. Before class, do the workspace's reading (if you are short of time, the lesson marked **If you read only one** first). In class, work down the workspace. After class, do its **Home work** section.
-5. **When you are stuck,** follow the steps in [If you get stuck or fall behind](#if-you-get-stuck-or-fall-behind): ask Claude in your thread, then your study buddy, then the instructor.
+5. **When you are stuck,** follow the steps in [If you get stuck or fall behind](#if-you-get-stuck-or-fall-behind): ask OpenCode (Claude) in your thread, then your study buddy, then the instructor.
 
-**Every class, in one line:** read at home, then in class work down the class's workspace: plan the step with Claude, build it, check it in the MCP Inspector and in Claude, let a classmate try to break it, check it with the work-checker skill, and commit and push before you leave. At home, finish the step, test it in ChatGPT, answer the practice questions on your own first (then with the practice-questions skill), and write your reflection in `NOTES.md`.
+**Every class, in one line:** read at home, then in class work down the class's workspace: plan the step with OpenCode (Claude), build it, check it in the MCP Inspector and in OpenCode (Claude), let a classmate try to break it, check it with the work-checker skill, and commit and push before you leave. At home, finish the step, test it in ChatGPT, answer the practice questions on your own first (then with the practice-questions skill), and write your reflection in `NOTES.md`.
 
 **Contents**
 
@@ -95,18 +95,18 @@ Clients don't pay for software. They pay for work that is done, and done right. 
 
 > **AI Workers are the means. Trusted outcomes are the value. Human accountability is the foundation.**
 
-In this bootcamp you build the rails that outcomes run on: a headless MCP server that Claude and ChatGPT use for the user, with an MCP App screen only where a person needs to see or decide something. Stockroom sells sales questions answered and orders handled, not another tool to click through. Programming isn't over: Claude writes most of the code, and you specify it, shape its architecture and check it.
+In this bootcamp you build the rails that outcomes run on: a headless MCP server that OpenCode (Claude) and ChatGPT use for the user, with an MCP App screen only where a person needs to see or decide something. Stockroom sells sales questions answered and orders handled, not another tool to click through. Programming isn't over: OpenCode (Claude) writes most of the code, and you specify it, shape its architecture and check it.
 
 ## What a bootcamp is
 
 A bootcamp is a hands-on training program in which you learn a practical skill by doing real work, step by step, instead of listening to lectures. A course teaches you *about* a subject; a bootcamp makes you *able to do* it, and asks you to prove it with work you built.
 
-This bootcamp, **Build and Sell MCP Apps**, teaches developers to build **remote MCP servers**: programs on the internet that give AI apps such as Claude and ChatGPT tools, data, screens and know-how, for many client companies at once. Here is how it works:
+This bootcamp, **Build and Sell MCP Apps**, teaches developers to build **remote MCP servers**: programs on the internet that give AI apps such as OpenCode (Claude) and ChatGPT tools, data, screens and know-how, for many client companies at once. Here is how it works:
 
-- **Steps, not lectures.** It has 25 steps: Step 00 (a readiness check), steps 1 to 21 (the build) and steps 22 to 24 (exam preparation). Each step is one folder in the bootcamp's GitHub repository, with what to read, what to build, the prompts to give Claude, practice questions and a submission checklist.
+- **Steps, not lectures.** It has 25 steps: Step 00 (a readiness check), steps 1 to 21 (the build) and steps 22 to 24 (exam preparation). Each step is one folder in the bootcamp's GitHub repository, with what to read, what to build, the prompts to give OpenCode (Claude), practice questions and a submission checklist.
 - **One server that grows.** Every step from 1 to 21 adds to the same server: it starts as one tool, becomes account notes, grows into each company's sales data on Neon, and ends as a dashboard that Stockroom charges for. Each step deploys as its own Worker, so earlier steps stay live while they are graded.
 - **A client to work for.** Every step is a job for Stockroom, a made-up startup, and you are its Forward Deployed Engineer (FDE).
-- **Your own copy.** You make your own copy of the bootcamp on GitHub, called a *fork*, and commit your code to it. There is no starter or solution code: you write every line with Claude. The fork becomes a portfolio you can show clients and employers.
+- **Your own copy.** You make your own copy of the bootcamp on GitHub, called a *fork*, and commit your code to it. There is no starter or solution code: you write every line with OpenCode (Claude). The fork becomes a portfolio you can show clients and employers.
 - **A book beside it.** The bootcamp is the hands-on companion to chapters 12 to 20 of [The AI Agent Factory](https://agentfactory.panaversity.org/). The book explains; the bootcamp is where you build.
 - **Proof, not attendance.** Each step is graded on the code you commit, the server you deployed and screenshots from both clients. You record short defences of your code at six milestones, build a capstone, and prepare for **PCDV-F** (Panaversity) and Anthropic's **CCDV-F**.
 
@@ -128,11 +128,11 @@ You can't learn to drive by reading about driving; you learn by driving. Buildin
 
 So this class is built on doing:
 
-- **Every class ships something.** You add a real feature to your server in every class, deploy it and see it work in Claude. Nobody leaves with only notes.
+- **Every class ships something.** You add a real feature to your server in every class, deploy it and see it work in OpenCode (Claude). Nobody leaves with only notes.
 - **The book prepares; the class builds.** The book's lessons are read at home. Class time goes to building, with the instructor beside you.
-- **Checking is the skill we teach.** Claude can write code that looks right and say it works when it doesn't. The instructor's job in class is to teach you how to check it: read the plan before you approve it, call the server in the MCP Inspector, run the tests, and try to reach another company's data.
+- **Checking is the skill we teach.** OpenCode (Claude) can write code that looks right and say it works when it doesn't. The instructor's job in class is to teach you how to check it: read the plan before you approve it, call the server in the MCP Inspector, run the tests, and try to reach another company's data.
 - **Mistakes are part of the lesson.** You plant bugs on purpose (step 6), build a bad version of your tools to watch the model pick wrong (step 2), break an architecture rule to see the check stop it (step 17), and diagnose faults on your own server without AI (step 23).
-- **You make the decisions.** Claude proposes; you decide, and you must be able to explain why. Each milestone ends with a recorded defence of your own code.
+- **You make the decisions.** OpenCode (Claude) proposes; you decide, and you must be able to explain why. Each milestone ends with a recorded defence of your own code.
 - **Help fades as skill grows.** You first watch the instructor run the prompts, then run them yourself, then challenge and adapt them, and finish working from a brief on your own. The aim is a self-directed learner who can build the next server for a client without a bootcamp.
 
 ## Your client: Stockroom
@@ -158,12 +158,12 @@ Each step opens with **🏬 Stockroom's ask**: what the client needs from the st
 
 ## How you work: your own fork, on your own computer
 
-You work in your own copy of the bootcamp, on your own computer, with two apps side by side: **Claude Desktop**, where Claude writes and runs the code in a Claude project, and **GitHub Desktop**, where you read every change and keep it. Claude never commits or pushes; you do. Class 1 sets this up together, following [Step 00](../step-00-readiness-check) and the README's [How we work](../README.md#how-we-work-local-first-human-in-the-loop).
+You work in your own copy of the bootcamp, on your own computer, with two apps side by side: **Claude Desktop**, where OpenCode (Claude) writes and runs the code in an OpenCode (Claude) project, and **GitHub Desktop**, where you read every change and keep it. OpenCode (Claude) never commits or pushes; you do. Class 1 sets this up together, following [Step 00](../step-00-readiness-check) and the README's [How we work](../README.md#how-we-work-local-first-human-in-the-loop).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/class-fork-and-step-loop-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/class-fork-and-step-loop-light.png">
-  <img src="../assets/class-fork-and-step-loop-light.png" alt="Set up once, in class 1: the bootcamp, your fork on GitHub, your folder on your computer, and a Claude project on that folder. Then, for every step: sync, copy the previous step and plan with Claude, build and check it in the MCP Inspector and the tests, deploy and test it in Claude and ChatGPT, read the diff and commit and push it yourself in GitHub Desktop, and tag the step." width="100%">
+  <img src="../assets/class-fork-and-step-loop-light.png" alt="Set up once, in class 1: the bootcamp, your fork on GitHub, your folder on your computer, and an OpenCode (Claude) project on that folder. Then, for every step: sync, copy the previous step and plan with OpenCode (Claude), build and check it in the MCP Inspector and the tests, deploy and test it in OpenCode (Claude) and ChatGPT, read the diff and commit and push it yourself in GitHub Desktop, and tag the step." width="100%">
 </picture>
 
 The top row is set up once, in class 1. The bottom row repeats for every step, and the commit is always your own.
@@ -172,17 +172,17 @@ The top row is set up once, in class 1. The bottom row repeats for every step, a
 
 1. **Fork the bootcamp.** Signed in to GitHub, open [panaversity/learn-mcp](https://github.com/panaversity/learn-mcp), click **Fork**, keep your own account as the owner and the name `learn-mcp`, and click **Create fork**.
 2. **Clone your fork to your computer.** In GitHub Desktop, choose **File → Clone Repository**, pick `<your-username>/learn-mcp` (yours, not panaversity's), and click **Clone**. If asked how you'll use the fork, choose **For my own purposes**.
-3. **Create a Claude project on that folder.** In Claude Desktop, create a project, add your local `learn-mcp` folder (the repo root) and your GitHub fork, and write the project instructions: *Work in my local clone of learn-mcp. Read AGENTS.md first. Never commit or push: I review, commit and push in GitHub Desktop.*
-4. **Add the bootcamp's skills to your Claude account,** because project threads don't load a repo's skills: install Anthropic's `mcp-server-dev` plugin under **Customize → Plugins**, or upload the skills under **Customize → Skills** ([Built-in skills](../README.md#built-in-skills)).
-5. **Give Claude the least access it needs.** Let routine commands (`npm install`, `npm test`, `npm run dev`) run, and approve anything else yourself. Always refuse a `git push`, and any `cf deploy` or `cf workers secrets` command (or the older `wrangler deploy`) the step's prompt didn't ask for. Use Cloudflare, Neon and Stripe accounts made for the bootcamp.
+3. **Create an OpenCode (Claude) project on that folder.** In Claude Desktop, create a project, add your local `learn-mcp` folder (the repo root) and your GitHub fork, and write the project instructions: *Work in my local clone of learn-mcp. Read AGENTS.md first. Never commit or push: I review, commit and push in GitHub Desktop.*
+4. **Add the bootcamp's skills to your OpenCode (Claude) account,** because project threads don't load a repo's skills: install Anthropic's `mcp-server-dev` plugin under **Customize → Plugins**, or upload the skills under **Customize → Skills** ([Built-in skills](../README.md#built-in-skills)).
+5. **Give OpenCode (Claude) the least access it needs.** Let routine commands (`npm install`, `npm test`, `npm run dev`) run, and approve anything else yourself. Always refuse a `git push`, and any `cf deploy` or `cf workers secrets` command (or the older `wrangler deploy`) the step's prompt didn't ask for. Use Cloudflare, Neon and Stripe accounts made for the bootcamp.
 
 **Then, for every step:**
 
 1. **Sync.** On your fork's GitHub page click **Sync fork → Update branch**, then **Fetch origin** and **Pull origin** in GitHub Desktop.
-2. **Start a new thread** for the step in your Claude project. From step 2, the first prompt copies the previous step's code into the new folder, with its own Worker name, KV namespace, D1 database, Neon branch and Hyperdrive config, as [Copying a step](../AGENTS.md#copying-a-step) says. Read Claude's plan before you let it start.
-3. **Build it, prompt by prompt.** Paste the step's prompts in order, and read what Claude proposes before you approve it.
-4. **Check it yourself.** Run the typecheck and the tests, call the server in the MCP Inspector, and from step 7 run the cross-tenant suite. Claude saying "it works" is not a check.
-5. **Deploy and test in both clients.** Deploy as `learn-mcp-step-NN`, connect it in Claude and ChatGPT, and save `claude.png` and `chatgpt.png` in the step folder. Put the live `/mcp` URL at the top of `NOTES.md`.
+2. **Start a new thread** for the step in your OpenCode (Claude) project. From step 2, the first prompt copies the previous step's code into the new folder, with its own Worker name, KV namespace, D1 database, Neon branch and Hyperdrive config, as [Copying a step](../AGENTS.md#copying-a-step) says. Read OpenCode (Claude)'s plan before you let it start.
+3. **Build it, prompt by prompt.** Paste the step's prompts in order, and read what OpenCode (Claude) proposes before you approve it.
+4. **Check it yourself.** Run the typecheck and the tests, call the server in the MCP Inspector, and from step 7 run the cross-tenant suite. OpenCode (Claude) saying "it works" is not a check.
+5. **Deploy and test in both clients.** Deploy as `learn-mcp-step-NN`, connect it in OpenCode (Claude) and ChatGPT, and save `claude.png` and `chatgpt.png` in the step folder. Put the live `/mcp` URL at the top of `NOTES.md`.
 6. **Read the diff, commit, tag and push.** In GitHub Desktop read every changed file, commit, then in **History** right-click the commit, choose **Create Tag…**, name it `step-NN-done`, and click **Push origin**.
 
 Your work stays in your own fork. Never open a pull request to the bootcamp's repository; you submit through the form in [SUBMITTING.md](../SUBMITTING.md#8-submit-your-work).
@@ -192,7 +192,7 @@ Your work stays in your own fork. Never open a pull request to the bootcamp's re
 - **Each class has a workspace.** [Your class, week by week](classes/README.md) links all fifteen. A workspace is one page you work down: the reading, the job, the new words, a time plan for the 3 hours, today's instructions and prompts copied word for word from the steps, the boxes to tick before you leave, and the home work with its exact prompts. The step READMEs stay the reference.
 - **Read the book at home, before class.** Each workspace starts with **Before class: read in the book**: the one lesson to read if you read only one, then the steps' other Learn first lessons.
 - **Class opens with a recall and a short concept talk.** The instructor asks what you remember from last class, then spends 10 to 15 minutes on the new words and big ideas, with a Stockroom example. If you didn't read, a few **book catch-up** slides give you the minimum, but they are not enough to build the step well: read before you come.
-- **In class, you build.** You plan the step with Claude in your own thread, read the plan, build it, and check it in the MCP Inspector and in Claude. The instructor shows how to check: read the schema and the SQL yourself, call the server directly, plant a bug and see a test catch it, and act as another company.
+- **In class, you build.** You plan the step with OpenCode (Claude) in your own thread, read the plan, build it, and check it in the MCP Inspector and in OpenCode (Claude). The instructor shows how to check: read the schema and the SQL yourself, call the server directly, plant a bug and see a test catch it, and act as another company.
 - **Peer check: try to break a classmate's server.** You swap seats: call your classmate's deployed server in the Inspector, try a wrong input, try to reach another company's data, and read their diff. Tell them what you found before they commit.
 - **Every class ends with a check and a commit.** Before you leave, ask the work-checker skill in the step's thread to check the step (`Use the work-checker skill to check my step NN before I commit.`), read its four-part summary, then commit and push in GitHub Desktop. If you need more time, agree a completion plan with your instructor. Each finished step is tagged `step-NN-done`.
 - **The rest is done at home,** from the workspace's **Home work** section: what the class didn't finish, the ChatGPT test and screenshots, the step's practice questions, the reflection in `NOTES.md`, a check of the finished step before you tag it, and the reading for the next class. Class time isn't spent on practice questions.
@@ -203,12 +203,12 @@ Your work stays in your own fork. Never open a pull request to the bootcamp's re
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/class-rhythm-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/class-rhythm-light.png">
-  <img src="../assets/class-rhythm-light.png" alt="One class: read the Learn first lessons at home; in class, plan the step with Claude, build it, check it in the MCP Inspector and in Claude, and let a classmate try to break it; the class ends with a check, a commit and a push, or an agreed completion plan; after class, finish the step, test it in ChatGPT, answer the practice questions (on your own first, then with the skill) and write the reflection. The instructor's help fades: shown prompts in classes 1 to 4, your own runs in 5 to 10, adapted prompts in 11 to 13, on your own in 14 and 15." width="100%">
+  <img src="../assets/class-rhythm-light.png" alt="One class: read the Learn first lessons at home; in class, plan the step with OpenCode (Claude), build it, check it in the MCP Inspector and in OpenCode (Claude), and let a classmate try to break it; the class ends with a check, a commit and a push, or an agreed completion plan; after class, finish the step, test it in ChatGPT, answer the practice questions (on your own first, then with the skill) and write the reflection. The instructor's help fades: shown prompts in classes 1 to 4, your own runs in 5 to 10, adapted prompts in 11 to 13, on your own in 14 and 15." width="100%">
 </picture>
 
-**ChatGPT is required, and usually done at home.** Unlike the first bootcamp, working in ChatGPT is worth 2 of each step's 10 points, because client apps must work in both. Class time tests in Claude; you connect the same server in ChatGPT at home. For an extension a client doesn't support yet, record the support status in `NOTES.md` and show the fallback working.
+**ChatGPT is required, and usually done at home.** Unlike the first bootcamp, working in ChatGPT is worth 2 of each step's 10 points, because client apps must work in both. Class time tests in OpenCode (Claude); you connect the same server in ChatGPT at home. For an extension a client doesn't support yet, record the support status in `NOTES.md` and show the fallback working.
 
-**Work in each class.** Each class is 3 hours; most of the work is at home. These are the bootcamp's own estimates for a learner working with Claude Code, including the reading, in class and at home together. Nobody has measured them in class yet, so record your own hours in `NOTES.md`.
+**Work in each class.** Each class is 3 hours; most of the work is at home. These are the bootcamp's own estimates for a learner working with OpenCode (Claude Code), including the reading, in class and at home together. Nobody has measured them in class yet, so record your own hours in `NOTES.md`.
 
 | Class | Steps | Total work | Submit after it |
 | --- | --- | --- | --- |
@@ -266,24 +266,24 @@ Two honest caveats belong under the table: time saved is not cash saved unless t
 
 ### Claude Pro, or the free route
 
-The bootcamp is built for **Claude Pro or higher**, because Claude Code in a Claude project, working on your own folder, needs a paid plan. Everything else fits free plans: Cloudflare, Neon, GitHub, Stripe in test mode, and the free plans of claude.ai and ChatGPT for testing (check first that your ChatGPT plan can add a custom MCP server). Two small costs are optional: step 17's automated eval calls the Claude API, and step 23's guide gap costs a few cents. A custom domain in step 18 costs money but isn't required. The README's [What it costs](../README.md#what-it-costs) and [Costs and cleanup](costs-and-cleanup.md) list every service.
+The bootcamp is built for **Claude Pro or higher**, because OpenCode (Claude Code) in an OpenCode (Claude) project, working on your own folder, needs a paid plan. Everything else fits free plans: Cloudflare, Neon, GitHub, Stripe in test mode, and the free plans of claude.ai and ChatGPT for testing (check first that your ChatGPT plan can add a custom MCP server). Two small costs are optional: step 17's automated eval calls the Claude API, and step 23's guide gap costs a few cents. A custom domain in step 18 costs money but isn't required. The README's [What it costs](../README.md#what-it-costs) and [Costs and cleanup](costs-and-cleanup.md) list every service.
 
 ### The free route, step by step
 
 If you can't pay for Claude Pro, you can still do every class for $0 of new spending. The first student to complete this bootcamp did exactly that, and wrote down how: **[The Quratulain Zero-Cost AI Workflow](quratulain-zero-cost-ai-workflow.md)**. Read it before class 1. In short:
 
-1. **Use a free AI agent instead of Claude Code.** [OpenCode](https://opencode.ai/docs/) with its free models, or Codex on ChatGPT's free plan, working in your local clone. Set it to ask before running commands and editing files, and give it the same rule: never commit or push. You still fork, clone and use GitHub Desktop exactly as everyone else does.
+1. **Use a free AI agent instead of OpenCode (Claude Code).** [OpenCode](https://opencode.ai/docs/) with its free models, or Codex on ChatGPT's free plan, working in your local clone. Set it to ask before running commands and editing files, and give it the same rule: never commit or push. You still fork, clone and use GitHub Desktop exactly as everyone else does.
 2. **Never take the free model's word for it.** Free models make more mistakes and often say "done" when it isn't. Your proof is the typecheck, the tests, the MCP Inspector and the cross-tenant suite, never the model's report.
 3. **Work in small pieces.** One tool, one widget or one migration per prompt, with a typecheck and a test after each. Keep `NOTES.md` current, because it is how you rebuild context in a new session.
-4. **Test in the free plans of claude.ai and ChatGPT.** If your ChatGPT plan can't add a custom MCP server, don't buy one for this: during class, your instructor connects your server in the class's ChatGPT account, which only the instructor signs in to, and tests it with test data. Take `chatgpt.png` there and say so in `NOTES.md`. Claude's Free plan allows only one custom connector, so remove the previous step's connector before you add the next.
+4. **Test in the free plans of claude.ai and ChatGPT.** If your ChatGPT plan can't add a custom MCP server, don't buy one for this: during class, your instructor connects your server in the class's ChatGPT account, which only the instructor signs in to, and tests it with test data. Take `chatgpt.png` there and say so in `NOTES.md`. OpenCode (Claude)'s Free plan allows only one custom connector, so remove the previous step's connector before you add the next.
 5. **Stay inside the free limits.** Delete a graded step's D1 database and Neon branch when you need room (10 of each), and use a stand-in embedder in CI so step 8's searches don't spend the Workers AI daily allowance.
 6. **Write down what you couldn't do for free,** and the substitute you used, in that step's `NOTES.md`. Graders accept an honest substitute; they fail a pretend one.
 
 **What you do differently in each class.** Classes not listed need nothing beyond the points above.
 
-| Class | Paid or limited, beyond Claude Code | What you do on the free route |
+| Class | Paid or limited, beyond OpenCode (Claude Code) | What you do on the free route |
 | --- | --- | --- |
-| 1 | Claude Code in a Claude project (Claude Pro or higher); a ChatGPT plan that can add a custom MCP server | Set up OpenCode (or Codex on ChatGPT's free plan) instead of the Claude project, as the Quratulain Zero-Cost AI Workflow describes, and test in the free plans of claude.ai and ChatGPT. |
+| 1 | OpenCode (Claude Code) in an OpenCode (Claude) project (Claude Pro or higher); a ChatGPT plan that can add a custom MCP server | Set up OpenCode (or Codex on ChatGPT's free plan) instead of the OpenCode (Claude) project, as the Quratulain Zero-Cost AI Workflow describes, and test in the free plans of claude.ai and ChatGPT. |
 | 2 | Workers KV is on Cloudflare's free plan | Your free agent and the free plans of claude.ai and ChatGPT. On free claude.ai, remove step 01's connector before you add step 02's. |
 | 3 | D1 is on Cloudflare's free plan (10 databases per account; delete a graded step's database when you need room). The optional single sign-on needs a free test identity provider, such as an Okta developer account | This is the hardest step for free models; split it into the four parts the Quratulain Zero-Cost AI Workflow names, and finish each before the next. |
 | 4 | Neon's Free plan (10 branches per project: delete a graded step's branch when you need room) and D1 on Cloudflare's free plan | Draw the ER diagram in `NOTES.md` before any SQL, and check every key the free model writes. |
@@ -292,7 +292,7 @@ If you can't pay for Claude Pro, you can still do every class for $0 of new spen
 | 7 | Workers AI's daily free allowance covers small documents | Run the question set in CI with a deterministic stand-in embedder, and save the free allowance for real runs. |
 | 8 | Nothing | One prompt per widget, with the host theme through CSS variables and no external requests; test skills in the MCP Inspector (`skills/list`, `skills/get`) where a client doesn't support the extension yet. |
 | 9 | Durable Objects and Queues are included in Cloudflare's free plan | Prove idempotency with a test that delivers the same batch twice. |
-| 10 | Workflows are included in Cloudflare's free plan, and a waiting run uses no CPU. Tasks is generally available in Claude for Pro and higher plans; check the client support matrix for ChatGPT, and for Events in both | Test task and event delivery in the MCP Inspector where your client doesn't support the extension, and the fallback tools in both clients. |
+| 10 | Workflows are included in Cloudflare's free plan, and a waiting run uses no CPU. Tasks is generally available in OpenCode (Claude) for Pro and higher plans; check the client support matrix for ChatGPT, and for Events in both | Test task and event delivery in the MCP Inspector where your client doesn't support the extension, and the fallback tools in both clients. |
 | 11 | Nothing | Keep the sealed confirmation in every later step, because a free model refactoring may "simplify" it away. |
 | 12 | The automated eval calls the Claude API, which costs a little per run. A custom domain must be bought from a registrar | With no API credits, run all 30 eval prompts by hand in both clients, record first-pass and final results, still write the `npm run evals` script, and give the reason in `NOTES.md`. The checklist doesn't require a custom domain, so you may keep the `workers.dev` URL and say so in `NOTES.md`. |
 | 13 | Stripe in test mode is free; never use live keys. You don't have to submit to the directories | Prove the usage limit with a local test of concurrent calls (for example 20 calls at once against a limit of 10). |
@@ -307,7 +307,7 @@ The exams this bootcamp prepares for are 70 multiple-choice questions in 120 min
 
 An example, from Step 02's practice questions:
 
-> A notes server has a `delete_note` tool. Claude shows no confirmation before calling it, and a user deletes the wrong note. The tool works as written. Which change helps the host protect users from this mistake? *Choose one.*
+> A notes server has a `delete_note` tool. OpenCode (Claude) shows no confirmation before calling it, and a user deletes the wrong note. The tool works as written. Which change helps the host protect users from this mistake? *Choose one.*
 >
 > - **A.** Rename the tool to `remove_note`, because hosts look for the word "delete" to decide what to block
 > - **B.** Set the annotations `destructiveHint: true` and `readOnlyHint: false`, so the host can ask before calling it
@@ -348,7 +348,7 @@ The Connector Exam spreads its 70 questions over the CCDV-F 1.1 guide's eight do
   <img src="../assets/class-milestones-light.png" alt="The 15 classes in seven milestones: classes 1 to 3, 4 to 7, 8, 9 and 10, 11 and 12, 13 and 14, then 15. Classes 3, 7, 8, 10, 12 and 14 end with a project defence. Class 15 is exam preparation, over at least two weeks." width="100%">
 </picture>
 
-Each class below is a short entry: its steps, its job, what happens in class and at home, and when you submit. Everything you need for the class itself (the reading, the new words, the time plan, today's prompts word for word and the home work) is in its **workspace**, linked from each entry and from [Your class, week by week](classes/README.md). Every class uses Claude Pro (Claude Code in your project), or the free route.
+Each class below is a short entry: its steps, its job, what happens in class and at home, and when you submit. Everything you need for the class itself (the reading, the new words, the time plan, today's prompts word for word and the home work) is in its **workspace**, linked from each entry and from [Your class, week by week](classes/README.md). Every class uses Claude Pro (OpenCode (Claude Code) in your project), or the free route.
 
 ## Milestone 1: A remote MCP server
 
@@ -358,13 +358,13 @@ Each class below is a short entry: its steps, its job, what happens in class and
 
 **Workspace:** [Class 1 workspace](classes/class-01.md): the reading, the time plan, today's prompts and the home work.
 
-**The job:** The class starts with the tools everything else runs on. You install them, create the accounts, fork the bootcamp, clone your fork with GitHub Desktop, and create the Claude project that every later step works in, with the rule that Claude never commits or pushes. The checking you learn: the Inspector shows what your server really returns, whatever Claude says it does, and nothing reaches GitHub until you have read the diff.
+**The job:** The class starts with the tools everything else runs on. You install them, create the accounts, fork the bootcamp, clone your fork with GitHub Desktop, and create the OpenCode (Claude) project that every later step works in, with the rule that OpenCode (Claude) never commits or pushes. The checking you learn: the Inspector shows what your server really returns, whatever OpenCode (Claude) says it does, and nothing reaches GitHub until you have read the diff.
 
-**In class:** Step 00: instructions 1 and 2 (set up, and the two skills). Step 01: instructions 1 to 7, as far as connecting in Claude.
+**In class:** Step 00: instructions 1 and 2 (set up, and the two skills). Step 01: instructions 1 to 7, as far as connecting in OpenCode (Claude).
 
 **At home:** Step 00: the seven checks, instructions 3 to 5. Step 01: the ChatGPT half of instruction 7, the screenshots, instruction 8.
 
-**Claude plan:** Claude Pro or higher, for Claude Code in a Claude project. Free accounts at Cloudflare and Neon (Neon is first used in class 4). Check that your ChatGPT plan can add a custom MCP server. **Free route:** set up OpenCode (or Codex on ChatGPT's free plan) instead of the Claude project, as the Quratulain Zero-Cost AI Workflow describes, and test in the free plans of claude.ai and ChatGPT.
+**OpenCode (Claude) plan:** Claude Pro or higher, for OpenCode (Claude Code) in an OpenCode (Claude) project. Free accounts at Cloudflare and Neon (Neon is first used in class 4). Check that your ChatGPT plan can add a custom MCP server. **Free route:** set up OpenCode (or Codex on ChatGPT's free plan) instead of the OpenCode (Claude) project, as the Quratulain Zero-Cost AI Workflow describes, and test in the free plans of claude.ai and ChatGPT.
 
 ### Class 2: Tools the model calls correctly
 
@@ -372,13 +372,13 @@ Each class below is a short entry: its steps, its job, what happens in class and
 
 **Workspace:** [Class 2 workspace](classes/class-02.md): the reading, the time plan, today's prompts and the home work.
 
-**The job:** Stockroom's first feature is account notes for sales reps, and a wrong tool call in front of a customer's staff costs trust. You copy step 1 as the bootcamp's copying rules say, build the notes toolset in Workers KV, and add structured output, annotations and useful errors. The checking you learn: read every schema and description yourself, and judge a tool by what the model actually calls in Claude and ChatGPT, not by what the code looks like.
+**The job:** Stockroom's first feature is account notes for sales reps, and a wrong tool call in front of a customer's staff costs trust. You copy step 1 as the bootcamp's copying rules say, build the notes toolset in Workers KV, and add structured output, annotations and useful errors. The checking you learn: read every schema and description yourself, and judge a tool by what the model actually calls in OpenCode (Claude) and ChatGPT, not by what the code looks like.
 
-**In class:** Step 02: instructions 1 to 7, with the selection test in Claude. Step 03: instructions 1 and 2.
+**In class:** Step 02: instructions 1 to 7, with the selection test in OpenCode (Claude). Step 03: instructions 1 and 2.
 
 **At home:** Step 02: the ChatGPT test. Step 03: instructions 3 to 6.
 
-**Claude plan:** Claude Pro (Claude Code). Workers KV is on Cloudflare's free plan. **Free route:** your free agent and the free plans of claude.ai and ChatGPT. On free claude.ai, remove step 01's connector before you add step 02's.
+**OpenCode (Claude) plan:** Claude Pro (OpenCode). Workers KV is on Cloudflare's free plan. **Free route:** your free agent and the free plans of claude.ai and ChatGPT. On free claude.ai, remove step 01's connector before you add step 02's.
 
 ### Class 3: Sign-in, companies and roles
 
@@ -388,13 +388,13 @@ Each class below is a short entry: its steps, its job, what happens in class and
 
 **The job:** Stockroom sells to companies, so their staff must sign in and see only their own notes, and admins need more rights than members. You add Better Auth with D1, protect the MCP endpoint, give every user a company and a role, and make the notes per user and per company. The checking you learn: sign in as two different people and prove that neither sees the other's notes, and find where the company comes from in the code.
 
-**In class:** Instructions 1 to 7, as far as signing in from Claude; an AI-free challenge and a defence rehearsal.
+**In class:** Instructions 1 to 7, as far as signing in from OpenCode (Claude); an AI-free challenge and a defence rehearsal.
 
 **At home:** Signing in from ChatGPT, instructions 8 and 9, a second AI's review, **defence 1**.
 
 **Submit after this class:** Milestone 1, through the [form](https://forms.gle/u1m8F7UjDJxk3J9M6) (in a class only; on your own or in the hackathon you submit once, at the end).
 
-**Claude plan:** Claude Pro (Claude Code). D1 is on Cloudflare's free plan (10 databases per account; delete a graded step's database when you need room). The optional single sign-on needs a free test identity provider, such as an Okta developer account. **Free route:** this is the hardest step for free models; split it into the four parts the Quratulain Zero-Cost AI Workflow names, and finish each before the next.
+**OpenCode (Claude) plan:** Claude Pro (OpenCode). D1 is on Cloudflare's free plan (10 databases per account; delete a graded step's database when you need room). The optional single sign-on needs a free test identity provider, such as an Okta developer account. **Free route:** this is the hardest step for free models; split it into the four parts the Quratulain Zero-Cost AI Workflow names, and finish each before the next.
 
 
 ## Milestone 2: Multi-tenant business data and retrieval
@@ -411,7 +411,7 @@ Each class below is a short entry: its steps, its job, what happens in class and
 
 **At home:** Instructions 6 and 7, the walkthrough and the ER diagram.
 
-**Claude plan:** Claude Pro (Claude Code). Neon's Free plan (10 branches per project: delete a graded step's branch when you need room) and D1 on Cloudflare's free plan. **Free route:** draw the ER diagram in `NOTES.md` before any SQL, and check every key the free model writes.
+**OpenCode (Claude) plan:** Claude Pro (OpenCode). Neon's Free plan (10 branches per project: delete a graded step's branch when you need room) and D1 on Cloudflare's free plan. **Free route:** draw the ER diagram in `NOTES.md` before any SQL, and check every key the free model writes.
 
 ### Class 5: Production data and row-level security
 
@@ -425,7 +425,7 @@ Each class below is a short entry: its steps, its job, what happens in class and
 
 **At home:** The rest of instruction 6, and instruction 7.
 
-**Claude plan:** Claude Pro (Claude Code). Neon's Free plan and Hyperdrive on Cloudflare's free plan. **Free route:** plant and remove the three bugs exactly as the step says, and write the proof in `NOTES.md`; it is the evidence that your free model's code is safe.
+**OpenCode (Claude) plan:** Claude Pro (OpenCode). Neon's Free plan and Hyperdrive on Cloudflare's free plan. **Free route:** plant and remove the three bugs exactly as the step says, and write the proof in `NOTES.md`; it is the evidence that your free model's code is safe.
 
 ### Class 6: Many companies, one server
 
@@ -439,7 +439,7 @@ Each class below is a short entry: its steps, its job, what happens in class and
 
 **At home:** Instructions 5 to 8.
 
-**Claude plan:** Claude Pro (Claude Code). A second Neon database for the dedicated company fits Neon's Free plan. **Free route:** test that company A's tools against company B's data return the same "not found" as a missing row.
+**OpenCode (Claude) plan:** Claude Pro (OpenCode). A second Neon database for the dedicated company fits Neon's Free plan. **Free route:** test that company A's tools against company B's data return the same "not found" as a missing row.
 
 ### Class 7: Search by meaning that cites or abstains
 
@@ -455,7 +455,7 @@ Each class below is a short entry: its steps, its job, what happens in class and
 
 **Submit after this class:** Milestone 2, through the [form](https://forms.gle/u1m8F7UjDJxk3J9M6) (in a class only; on your own or in the hackathon you submit once, at the end).
 
-**Claude plan:** Claude Pro (Claude Code). Workers AI's daily free allowance covers small documents. **Free route:** run the question set in CI with a deterministic stand-in embedder, and save the free allowance for real runs.
+**OpenCode (Claude) plan:** Claude Pro (OpenCode). Workers AI's daily free allowance covers small documents. **Free route:** run the question set in CI with a deterministic stand-in embedder, and save the free allowance for real runs.
 
 
 ## Milestone 3: Screens and know-how
@@ -466,7 +466,7 @@ Each class below is a short entry: its steps, its job, what happens in class and
 
 **Workspace:** [Class 8 workspace](classes/class-08.md): the reading, the time plan, today's prompts and the home work.
 
-**The job:** Stockroom's customers find long text tables hard to read in a chat, and every customer sells a little differently. In step 09 your tools return real screens: React widgets that render inside Claude and ChatGPT, with the model choosing which one fits. The checking you learn: test every widget in both clients, and prove a company's playbook is never listed to another company.
+**The job:** Stockroom's customers find long text tables hard to read in a chat, and every customer sells a little differently. In step 09 your tools return real screens: React widgets that render inside OpenCode (Claude) and ChatGPT, with the model choosing which one fits. The checking you learn: test every widget in both clients, and prove a company's playbook is never listed to another company.
 
 **In class:** Step 09: instructions 1 to 6. Step 10: instructions 1 and 2; an AI-free challenge and a defence rehearsal.
 
@@ -474,7 +474,7 @@ Each class below is a short entry: its steps, its job, what happens in class and
 
 **Submit after this class:** Milestone 3, through the [form](https://forms.gle/u1m8F7UjDJxk3J9M6) (in a class only; on your own or in the hackathon you submit once, at the end).
 
-**Claude plan:** Claude Pro (Claude Code). **Free route:** one prompt per widget, with the host theme through CSS variables and no external requests; test skills in the MCP Inspector (`skills/list`, `skills/get`) where a client doesn't support the extension yet.
+**OpenCode (Claude) plan:** Claude Pro (OpenCode). **Free route:** one prompt per widget, with the host theme through CSS variables and no external requests; test skills in the MCP Inspector (`skills/list`, `skills/get`) where a client doesn't support the extension yet.
 
 
 ## Milestone 4: State and long work
@@ -491,7 +491,7 @@ Each class below is a short entry: its steps, its job, what happens in class and
 
 **At home:** Step 11: instructions 6 and 7. Step 12: instructions 5 to 7.
 
-**Claude plan:** Claude Pro (Claude Code). Durable Objects and Queues are included in Cloudflare's free plan. **Free route:** prove idempotency with a test that delivers the same batch twice.
+**OpenCode (Claude) plan:** Claude Pro (OpenCode). Durable Objects and Queues are included in Cloudflare's free plan. **Free route:** prove idempotency with a test that delivers the same batch twice.
 
 ### Class 10: Durable jobs, Tasks and Events
 
@@ -507,7 +507,7 @@ Each class below is a short entry: its steps, its job, what happens in class and
 
 **Submit after this class:** Milestone 4, through the [form](https://forms.gle/u1m8F7UjDJxk3J9M6) (in a class only; on your own or in the hackathon you submit once, at the end).
 
-**Claude plan:** Claude Pro (Claude Code). Workflows are included in Cloudflare's free plan, and a waiting run uses no CPU. Tasks is generally available in Claude for Pro and higher plans; check the client support matrix for ChatGPT, and for Events in both. **Free route:** test task and event delivery in the MCP Inspector where your client doesn't support the extension, and the fallback tools in both clients.
+**OpenCode (Claude) plan:** Claude Pro (OpenCode). Workflows are included in Cloudflare's free plan, and a waiting run uses no CPU. Tasks is generally available in OpenCode (Claude) for Pro and higher plans; check the client support matrix for ChatGPT, and for Events in both. **Free route:** test task and event delivery in the MCP Inspector where your client doesn't support the extension, and the fallback tools in both clients.
 
 
 ## Milestone 5: Production
@@ -524,7 +524,7 @@ Each class below is a short entry: its steps, its job, what happens in class and
 
 **At home:** Instructions 5 to 7.
 
-**Claude plan:** Claude Pro (Claude Code). **Free route:** keep the sealed confirmation in every later step, because a free model refactoring may "simplify" it away.
+**OpenCode (Claude) plan:** Claude Pro (OpenCode). **Free route:** keep the sealed confirmation in every later step, because a free model refactoring may "simplify" it away.
 
 ### Class 12: Test, evaluate, observe and release
 
@@ -540,7 +540,7 @@ Each class below is a short entry: its steps, its job, what happens in class and
 
 **Submit after this class:** Milestone 5, through the [form](https://forms.gle/u1m8F7UjDJxk3J9M6) (in a class only; on your own or in the hackathon you submit once, at the end).
 
-**Claude plan:** Claude Pro (Claude Code). The automated eval calls the Claude API, which costs a little per run. A custom domain must be bought from a registrar. **Free route:** with no API credits, run all 30 eval prompts by hand in both clients, record first-pass and final results, still write the `npm run evals` script, and give the reason in `NOTES.md`. The checklist doesn't require a custom domain, so you may keep the `workers.dev` URL and say so in `NOTES.md`.
+**OpenCode (Claude) plan:** Claude Pro (OpenCode). The automated eval calls the Claude API, which costs a little per run. A custom domain must be bought from a registrar. **Free route:** with no API credits, run all 30 eval prompts by hand in both clients, record first-pass and final results, still write the `npm run evals` script, and give the reason in `NOTES.md`. The checklist doesn't require a custom domain, so you may keep the `workers.dev` URL and say so in `NOTES.md`.
 
 
 ## Milestone 6: A product
@@ -557,7 +557,7 @@ Each class below is a short entry: its steps, its job, what happens in class and
 
 **At home:** Step 19: instructions 5 and 6. Step 20: the business-value sheet and instructions 4 to 7; then, if there is time, read step 21's brief and choose your client (it can wait for class 14).
 
-**Claude plan:** Claude Pro (Claude Code). Stripe in test mode is free; never use live keys. You don't have to submit to the directories. **Free route:** prove the usage limit with a local test of concurrent calls (for example 20 calls at once against a limit of 10).
+**OpenCode (Claude) plan:** Claude Pro (OpenCode). Stripe in test mode is free; never use live keys. You don't have to submit to the directories. **Free route:** prove the usage limit with a local test of concurrent calls (for example 20 calls at once against a limit of 10).
 
 ### Class 14: Capstone: a complete MCP app for a client
 
@@ -565,7 +565,7 @@ Each class below is a short entry: its steps, its job, what happens in class and
 
 **Workspace:** [Class 14 workspace](classes/class-14.md): the reading, the time plan, today's prompts and the home work.
 
-**The job:** This time you don't extend the sales server. You start Stockroom's next product, an AI-native inventory and purchasing app, from a brief instead of ready-made prompts, or you bring a client of your own. The checking you learn: the client's acceptance tests and the cross-tenant suite decide when it is done, not Claude.
+**The job:** This time you don't extend the sales server. You start Stockroom's next product, an AI-native inventory and purchasing app, from a brief instead of ready-made prompts, or you bring a client of your own. The checking you learn: the client's acceptance tests and the cross-tenant suite decide when it is done, not OpenCode (Claude).
 
 **In class:** Instructions 1 to 4 started: the design challenged in groups, and an AI-free challenge.
 
@@ -573,7 +573,7 @@ Each class below is a short entry: its steps, its job, what happens in class and
 
 **Submit after this class:** Milestone 6, through the [form](https://forms.gle/u1m8F7UjDJxk3J9M6) (in a class only; on your own or in the hackathon you submit once, at the end).
 
-**Claude plan:** Claude Pro (Claude Code), plus whatever your extras need (most fit the free plans). **Free route:** name every paid feature you leave out and its free substitute in `NOTES.md`, as Quratulain did when she replaced a live broker connection with a CSV import.
+**OpenCode (Claude) plan:** Claude Pro (OpenCode), plus whatever your extras need (most fit the free plans). **Free route:** name every paid feature you leave out and its free substitute in `NOTES.md`, as Quratulain did when she replaced a live broker connection with a CSV import.
 
 
 ## Milestone 7: Exam ready
@@ -592,7 +592,7 @@ Each class below is a short entry: its steps, its job, what happens in class and
 
 **Submit after this class:** Milestone 7 (exam ready), through the [form](https://forms.gle/u1m8F7UjDJxk3J9M6) (in a class only; on your own or in the hackathon you submit once, at the end).
 
-**Claude plan:** Claude Pro (Claude Code) for the scorer and the drills. The guide gap in step 23 needs a Claude API key and costs a few cents. **Free route:** build the scorer and run the drills with your free agent; write the guide gap's code, mark it *not run*, and explain from the docs what the output would show.
+**OpenCode (Claude) plan:** Claude Pro (OpenCode) for the scorer and the drills. The guide gap in step 23 needs a Claude API key and costs a few cents. **Free route:** build the scorer and run the drills with your free agent; write the guide gap's code, mark it *not run*, and explain from the docs what the output would show.
 
 # Part 3: Grading, help and rules
 
@@ -602,7 +602,7 @@ Each step from 1 to 20 is graded out of 10 and passes at 7 (the capstone, step 2
 
 | Criterion | Points | What the grader checks |
 | --- | --- | --- |
-| Works in Claude | 2 | The step's tools (and widgets, from step 9) work in claude.ai or Claude Desktop, as `claude.png` shows |
+| Works in OpenCode (Claude) | 2 | The step's tools (and widgets, from step 9) work in claude.ai or Claude Desktop, as `claude.png` shows |
 | Works in ChatGPT | 2 | The same in ChatGPT as a custom MCP server, as `chatgpt.png` shows; for an unsupported extension, the support status is recorded and the fallback works |
 | Builds what the step asks | 2 | Everything in the step's What you will build and Submission checklist is there, inside the remote MCP server |
 | Design and code quality | 1 | Clear tool names, descriptions and schemas, correct annotations, recoverable errors, no state in the Worker's memory, readable code |
@@ -612,10 +612,10 @@ Each step from 1 to 20 is graded out of 10 and passes at 7 (the capstone, step 2
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/class-step-score-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/class-step-score-light.png">
-  <img src="../assets/class-step-score-light.png" alt="A step is graded out of 10 and passes at 7: Works in Claude 2 points, Works in ChatGPT 2, Builds what the step asks 2, Design and code quality 1, Security and tenant isolation 2, NOTES.md 1." width="100%">
+  <img src="../assets/class-step-score-light.png" alt="A step is graded out of 10 and passes at 7: Works in OpenCode (Claude) 2 points, Works in ChatGPT 2, Builds what the step asks 2, Design and code quality 1, Security and tenant isolation 2, NOTES.md 1." width="100%">
 </picture>
 
-**Project defences (classes 3, 7, 8, 10, 12 and 14).** Steps 4, 8, 10, 15, 18 and 21 end a milestone, and each needs a recorded defence: a screen recording, with your voice, of up to five minutes (ten for the capstone). Show it working, follow one tool end to end through auth and tenant context to the data, explain one tenant-isolation decision and the test that proves it, and one change you made to what Claude proposed. Talk, don't read: a script written by an AI and read aloud doesn't count. The defence is pass or fail, and a failed defence can be re-recorded once ([SUBMITTING.md, section 10](../SUBMITTING.md#10-defend-your-project)).
+**Project defences (classes 3, 7, 8, 10, 12 and 14).** Steps 4, 8, 10, 15, 18 and 21 end a milestone, and each needs a recorded defence: a screen recording, with your voice, of up to five minutes (ten for the capstone). Show it working, follow one tool end to end through auth and tenant context to the data, explain one tenant-isolation decision and the test that proves it, and one change you made to what OpenCode (Claude) proposed. Talk, don't read: a script written by an AI and read aloud doesn't count. The defence is pass or fail, and a failed defence can be re-recorded once ([SUBMITTING.md, section 10](../SUBMITTING.md#10-defend-your-project)).
 
 **Automatic fail for a step:** any way for one company to reach another company's data (or, from step 20, its plan or usage), a committed secret that wasn't rotated, a server that can't be reached at the URL you gave, or code copied from another student.
 
@@ -633,14 +633,14 @@ Each step from 1 to 20 is graded out of 10 and passes at 7 (the capstone, step 2
 
 ## If you get stuck or fall behind
 
-- **Three before me:** ask Claude in your thread, then your study buddy, then the instructor.
+- **Three before me:** ask OpenCode (Claude) in your thread, then your study buddy, then the instructor.
 - **Study buddies.** You have a buddy for the whole milestone. You try to break each other's servers in class, and message each other first when stuck at home.
 - **Catch-up sessions** follow classes 3, 7, 8, 10, 12 and 14: open help time with no new material, for finishing steps, fixing a failed check or rehearsing a defence.
-- **Before each new milestone,** check you can do four things on your last step: plan it with Claude and change the plan where it's wrong, prove it works with the Inspector and the tests, show that one company can't reach another's data, and commit and push the checked work yourself. If you can't yet, do one more guided step at the catch-up session.
+- **Before each new milestone,** check you can do four things on your last step: plan it with OpenCode (Claude) and change the plan where it's wrong, prove it works with the Inspector and the tests, show that one company can't reach another's data, and commit and push the checked work yourself. If you can't yet, do one more guided step at the catch-up session.
 
 Finish an unfinished step before the next class: each step starts from a copy of the last one, so a broken step breaks the next. If you are two steps behind, come to the catch-up session after the milestone and agree a plan with the instructor. Don't skip the checks to catch up: a late, tested step is worth more than an on-time, untested one.
 
-**How to ask Claude for help.** When you are stuck, paste this into your thread and fill in the brackets. It asks Claude to teach you, not to do the work for you:
+**How to ask OpenCode (Claude) for help.** When you are stuck, paste this into your thread and fill in the brackets. It asks OpenCode (Claude) to teach you, not to do the work for you:
 
 ```text
 I am working through the Build and Sell MCP Apps bootcamp.
@@ -653,11 +653,11 @@ What happened: [the error message, the test output, or what the Inspector return
 Help me understand the problem and guide me through fixing it, one step at a time. Explain the cause before you change any code, and don't change files I didn't ask about. Don't commit or push.
 ```
 
-**Go straight to your instructor, not Claude,** if you think a key, token or connection string has been exposed, if your accounts or setup still fail after a second try, or if something touches grading or the exam rules. A prompt or link in the bootcamp that doesn't work goes in an [issue](https://github.com/panaversity/learn-mcp/issues), with no secrets in it.
+**Go straight to your instructor, not OpenCode (Claude),** if you think a key, token or connection string has been exposed, if your accounts or setup still fail after a second try, or if something touches grading or the exam rules. A prompt or link in the bootcamp that doesn't work goes in an [issue](https://github.com/panaversity/learn-mcp/issues), with no secrets in it.
 
 ## Rules
 
-- **You keep the code, not Claude.** Claude never commits or pushes; you read every change and commit it yourself.
+- **You keep the code, not OpenCode (Claude).** OpenCode (Claude) never commits or pushes; you read every change and commit it yourself.
 - **No secrets in git.** Keys go in `.dev.vars` (never committed) and Worker secrets (`cf workers secrets update`). If you commit one, rotate it first, then clean it up.
 - **Bootcamp accounts only.** Use Cloudflare, Neon and Stripe (test mode) accounts made for the bootcamp, never a client's or an employer's.
 - **Never paste a sample exam or mock question into an AI.** Sit the mocks on paper or in the practice-questions skill's timed mode.
@@ -665,7 +665,7 @@ Help me understand the problem and guide me through fixing it, one step at a tim
 
 ## What you need
 
-A Mac, Windows or Linux laptop you can install developer tools on, with its charger; an email address; and accounts at GitHub, Claude (Pro, or the free route), Cloudflare, Neon and ChatGPT. You should already know how to work with AI agents and check their work (the book's PCAO-F material, or the first bootcamp).
+A Mac, Windows or Linux laptop you can install developer tools on, with its charger; an email address; and accounts at GitHub, OpenCode (Claude) (Pro, or the free route), Cloudflare, Neon and ChatGPT. You should already know how to work with AI agents and check their work (the book's PCAO-F material, or the first bootcamp).
 
 **Before class 1:**
 

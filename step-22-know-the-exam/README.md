@@ -16,7 +16,7 @@ Read these before you start:
 
 - [The FDE 2027 Master Plan: Exam 3, PCDV-F Connectors](https://agentfactory.panaversity.org/fde-2027-master-plan/#exam-3-pcdv-f-connectors). What the Connector Exam tests (chapters 12 to 20), who can take it, and what comes after it. Read [Exam 4, PCDV-F Full](https://agentfactory.panaversity.org/fde-2027-master-plan/#exam-4-pcdv-f-full) too: it adds chapters 21 to 31, which [Part II](https://github.com/panaversity/learn-self-improving-workers) of this bootcamp covers, and it is the one that prepares you for CCDV-F.
 - [Developer foundations exams](https://agentfactory.panaversity.org/appendices/exams/developer-foundations/), the book's page for the PCDV-F sample exams, and on it the [PCDV-F Connector sample exam](https://agentfactory.panaversity.org/appendices/exams/developer-foundations/connector-sample-exam/). 70 questions on chapters 12 to 20 in 120 minutes, in the CCDV-F guide's eight domains, with a score for each domain and the book lesson behind every question you miss. You sit it for the first time here.
-- [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/) and [12.5 Context, sessions and choosing the effort](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/context-sessions-effort/). Domain 3 (Claude Code) asks about these more than this bootcamp's steps do.
+- [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/) and [12.5 Context, sessions and choosing the effort](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/context-sessions-effort/). Domain 3 (OpenCode (Claude Code)) asks about these more than this bootcamp's steps do.
 - [16.2 Choosing the right piece](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/choosing-the-right-piece/). Skill, plugin, hook, subagent or command: the choice the guide's objective 3.2 tests.
 
 **Official docs.** Keep these open while you work:
@@ -80,13 +80,13 @@ All in `step-22-know-the-exam/`:
 - [Step 21](../step-21-capstone-mcp-app/), or at least steps 1 to 18 (the exam covers every chapter the steps draw on)
 - The tools in the [main README](../README.md#prerequisites); a free account on the book's site, so your sample exam attempts are saved
 
-## Build it with Claude Code
+## Build it with OpenCode (Claude Code)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then check and commit as each instruction says.
 
-Claude helps you prepare and builds the scorer with you, but it never sees a sample exam or a mock question. During the sitting, close every AI app, and never copy a sample exam question into an AI chat, now or later: record only the book lesson and the domain. Where an instruction says **without AI**, do it on your own.
+OpenCode (Claude) helps you prepare and builds the scorer with you, but it never sees a sample exam or a mock question. During the sitting, close every AI app, and never copy a sample exam question into an AI chat, now or later: record only the book lesson and the domain. Where an instruction says **without AI**, do it on your own.
 
-**1. Sync your fork in GitHub Desktop, pull, and start a new thread for this step in your bootcamp's Claude project.**
+**1. Sync your fork in GitHub Desktop, pull, and start a new thread for this step in your bootcamp's OpenCode (Claude) project.**
 
 ```text
 Create step-22-know-the-exam/work/ and an empty NOTES.md in step-22-know-the-exam/. This step adds no code to my MCP server and deploys nothing. Don't copy any earlier step. Don't edit any README.md.
@@ -118,7 +118,7 @@ Then run `npm test` and `npm run score` yourself. Mark one step by hand and chec
 
 **5. Answer and score the practice questions.** Every step from 1 to 21 ends with fifteen practice questions. If you wrote your answers in a step's `NOTES.md` when you did it, copy them into `work/practice-answers.md`. For every step you haven't answered, answer now, **without AI and without opening the answers**, in sittings of two steps (thirty questions, about an hour), and write the line before you open anything. Then run the scorer. In `NOTES.md`, write your three lowest domains and the objectives behind most of your misses.
 
-**6. Check the practice the guide asks for.** The guide's section 6, "How to Prepare", asks you to build a tool-using Claude agent or workflow with custom tools or an MCP server, structured outputs, prompt caching, an evaluation against a golden set and deterministic guardrails, and to practise eight Foundations competencies. Make `work/practice-as-the-guide-asks.md`, **without AI**: one row for each element and each competency, the step and file where you did it (your MCP server, step 17's eval script, step 16's guardrails), whether you did it **live** or only **read** about it, and, for each gap, the Part II step or book chapter that covers it. Expect gaps: the Agent SDK, prompt caching, streaming and LLM-as-judge calibration are mostly Part II. Step 23 closes one gap by building it.
+**6. Check the practice the guide asks for.** The guide's section 6, "How to Prepare", asks you to build a tool-using OpenCode (Claude) agent or workflow with custom tools or an MCP server, structured outputs, prompt caching, an evaluation against a golden set and deterministic guardrails, and to practise eight Foundations competencies. Make `work/practice-as-the-guide-asks.md`, **without AI**: one row for each element and each competency, the step and file where you did it (your MCP server, step 17's eval script, step 16's guardrails), whether you did it **live** or only **read** about it, and, for each gap, the Part II step or book chapter that covers it. Expect gaps: the Agent SDK, prompt caching, streaming and LLM-as-judge calibration are mostly Part II. Step 23 closes one gap by building it.
 
 **7. Learn how the questions think.** Read the guide's three sample questions and their answers. Then, **without AI**, write `work/patterns.md`: for each of the five patterns below, one sentence on what it means and one moment from your own bootcamp work where you did it, with the step and file.
 
@@ -147,14 +147,14 @@ Under that heading, in your own words, name your **two weakest domains** and say
 
 > 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. Add your score to `step-22-know-the-exam/work/practice-scores.md` with the others. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 22` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
 
-**1.** A team's `AGENTS.md` says "Never edit files in `data/`." Late in a long session, Claude Code edits one anyway. The team wants this rule to hold every time. What should they add? *Choose one.*
+**1.** A team's `AGENTS.md` says "Never edit files in `data/`." Late in a long session, OpenCode (Claude Code) edits one anyway. The team wants this rule to hold every time. What should they add? *Choose one.*
 
 - **A.** A second copy of the rule in `CLAUDE.md`, so the agent reads it twice at the start of each session
 - **B.** The rule again in capital letters at the top of `AGENTS.md`, with an example of a forbidden edit
 - **C.** A `PostToolUse` hook that warns in the chat after any edit to `data/`
 - **D.** A permission setting that denies edits to `data/`, keeping the line in `AGENTS.md` to explain why
 
-**2.** Two hours into a session, Claude Code repeats a mistake you corrected at the start and edits a file as if an old version were current. What is the best move? *Choose one.*
+**2.** Two hours into a session, OpenCode (Claude Code) repeats a mistake you corrected at the start and edits a file as if an old version were current. What is the best move? *Choose one.*
 
 - **A.** Correct it again, and add the fix to `CLAUDE.md` so it doesn't slip in this session
 - **B.** Write down the goal, decisions and next step, then start a fresh session from that handover
@@ -175,7 +175,7 @@ Under that heading, in your own words, name your **two weakest domains** and say
 - **C.** The threads used different models, so each one formatted the file in its own way
 - **D.** The coordinator gave each thread too short a brief, so each one guessed which file to use
 
-**5.** A team wants Claude Code to review every pull request in CI, with nobody watching while it runs. What should they decide before the first run? *Choose one.*
+**5.** A team wants OpenCode (Claude Code) to review every pull request in CI, with nobody watching while it runs. What should they decide before the first run? *Choose one.*
 
 - **A.** A longer prompt describing the repo's conventions, so the review matches the team's style
 - **B.** To give it the developer's personal settings, so it behaves exactly as it does on a laptop
@@ -210,7 +210,7 @@ Under that heading, in your own words, name your **two weakest domains** and say
 - **C.** Have the agent read every file and report what runs, then check the hooks and scripts themselves
 - **D.** Trust the description, because plugins are checked by the catalog before they're listed
 
-**10.** A learner asks Claude Code to commit and push its own changes at the end of each task, to save time. Why does the bootcamp keep these steps with the learner? *Choose one.*
+**10.** A learner asks OpenCode (Claude Code) to commit and push its own changes at the end of each task, to save time. Why does the bootcamp keep these steps with the learner? *Choose one.*
 
 - **A.** Because commit messages written by an agent don't follow the repo's style
 - **B.** Because pushing is hard to undo, so a person reviews the diff first

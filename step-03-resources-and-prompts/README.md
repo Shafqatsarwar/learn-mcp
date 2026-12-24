@@ -23,7 +23,7 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 
 ## Why this step matters
 
-Putting everything behind tools works, but it isn't always the best design. Reference data the user wants to attach (a policy, a note, a price list) reads better as a resource, and a task users repeat ("prepare a weekly summary") can be a prompt they pick, although for most procedures a skill (step 10) now does that job better. Knowing all three primitives lets you design servers that feel natural in Claude and ChatGPT, and later steps reuse resources for widgets (`ui://`) and skills (`skill://`).
+Putting everything behind tools works, but it isn't always the best design. Reference data the user wants to attach (a policy, a note, a price list) reads better as a resource, and a task users repeat ("prepare a weekly summary") can be a prompt they pick, although for most procedures a skill (step 10) now does that job better. Knowing all three primitives lets you design servers that feel natural in OpenCode (Claude) and ChatGPT, and later steps reuse resources for widgets (`ui://`) and skills (`skill://`).
 
 ## Why this technology in an MCP server: resources and prompts
 
@@ -41,7 +41,7 @@ Putting everything behind tools works, but it isn't always the best design. Refe
 - Add one prompt with an argument (`summarize_notes`), and explain why skills have largely taken over the job prompts were meant for
 - Notify clients when the resource list changes
 - Decide whether a feature should be a tool, a resource or a prompt
-- See how Claude and ChatGPT show resources and prompts today
+- See how OpenCode (Claude) and ChatGPT show resources and prompts today
 
 ## What you will build
 
@@ -63,20 +63,20 @@ The step 2 notes server, now also listing each note as a resource (`note://{id}`
 3. One prompt, and why skills have taken over
 4. Telling clients when lists change
 5. Tool, resource or prompt?
-6. Testing in Claude and ChatGPT
+6. Testing in OpenCode (Claude) and ChatGPT
 
 ## Prerequisites
 
 - [Step 2](../step-02-tool-design/)
 - The tools and accounts listed in the [main README](../README.md#prerequisites)
 
-## Build it with Claude Code
+## Build it with OpenCode (Claude Code)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
-Every step is built with **Claude in a thread of your bootcamp's Claude project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what Claude proposes before you approve it, because understanding the code is the point. Claude never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
+Every step is built with **OpenCode (Claude) in a thread of your bootcamp's OpenCode (Claude) project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what OpenCode (Claude) proposes before you approve it, because understanding the code is the point. OpenCode (Claude) never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 2 code into `step-03-resources-and-prompts/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 2 code into `step-03-resources-and-prompts/`.**
 
 ```text
 Copy my step-02 code into step-03-resources-and-prompts/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-03 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -164,7 +164,7 @@ Deploy, then tell me how to attach a note as a resource and run the prompt in cl
 - **C.** Ask the model to confirm that the user is allowed to read the note before the server returns its text
 - **D.** Return the note only if the request comes from the same client that created it, by checking the user agent
 
-**7.** A developer tests prompts and resources in Claude and ChatGPT. Resources show up in one client's attach menu but not in the other. What should the developer conclude? *Choose one.*
+**7.** A developer tests prompts and resources in OpenCode (Claude) and ChatGPT. Resources show up in one client's attach menu but not in the other. What should the developer conclude? *Choose one.*
 
 - **A.** The hiding client wasn't granted a resources scope at sign-in, so the server should add one to its tokens
 - **B.** Clients differ in how they show resources and prompts, so keep tools as a path to the same data
@@ -185,7 +185,7 @@ Deploy, then tell me how to attach a note as a resource and run the prompt in cl
 - **C.** The risk is in the HTML, so stripping tags from the note before returning it makes the text safe
 - **D.** Text from customers is untrusted wherever it appears, so the server treats it as data, not instructions
 
-**10.** A developer adds a `note://{id}` resource template and asks Claude Code to "add a test". Which test best proves the feature works the way a client will use it? *Choose one.*
+**10.** A developer adds a `note://{id}` resource template and asks OpenCode (Claude Code) to "add a test". Which test best proves the feature works the way a client will use it? *Choose one.*
 
 - **A.** A unit test of the function that builds the URI string from an ID, with three sample IDs
 - **B.** An integration test that creates a note, lists resources, and reads the note back over MCP
@@ -274,7 +274,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The server is deployed to your own Cloudflare account and the `/mcp` URL works
 - [ ] It works in claude.ai or Claude Desktop
 - [ ] It works in ChatGPT (custom MCP server), or your NOTES.md records how ChatGPT shows resources and prompts today
-- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing a note attached as a resource and a prompt being run in **Claude** and **ChatGPT** (or the MCP Inspector)
+- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing a note attached as a resource and a prompt being run in **OpenCode (Claude)** and **ChatGPT** (or the MCP Inspector)
 - [ ] NOTES.md starts with this step's live `/mcp` URL
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-03-done` and pushed (in GitHub Desktop: **History**, right-click the commit, **Create Tag…**, then **Push origin**)

@@ -1,8 +1,8 @@
 # Step 20: Billing and Distribution: Charging for Your Server and Listing It
 
-Turn the server into something you can sell. You add plans and payment with Stripe, check every tool call against the company's plan and usage limits on the server, and prepare the server for listing in Claude's Connectors Directory and in ChatGPT's plugin directory: the review checklist, privacy policy, screenshots and test account a reviewer needs.
+Turn the server into something you can sell. You add plans and payment with Stripe, check every tool call against the company's plan and usage limits on the server, and prepare the server for listing in OpenCode (Claude)'s Connectors Directory and in ChatGPT's plugin directory: the review checklist, privacy policy, screenshots and test account a reviewer needs.
 
-> 🏬 **Stockroom's ask:** Stockroom needs revenue: a plan for each customer company, usage limits that protect its costs, and listings in Claude's and ChatGPT's directories so new customers can find it.
+> 🏬 **Stockroom's ask:** Stockroom needs revenue: a plan for each customer company, usage limits that protect its costs, and listings in OpenCode (Claude)'s and ChatGPT's directories so new customers can find it.
 
 > 🎓 **In a class?** This step is part of **class 13 of 15**, with step 19. Open the [class 13 workspace](../docs/classes/class-13.md) for the day's plan and prompts. In class: instructions 1 to 3. At home: the business-value sheet and instructions 4 to 7; then, if there is time, read step 21's brief and choose your client (it can wait for class 14). Studying on your own, or in the hackathon? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
@@ -13,7 +13,7 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 - [17.9 How do you charge for a connector?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/charging-for-a-connector/). Value on the server, a plan check on every call, and payment outside the AI.
 - [20.15 How do the pieces fit together?, "Where does the check of who has paid go?"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-the-pieces-fit/#where-does-the-check-of-who-has-paid-go). The paid-plan check stays on the server, and no screen holds a checkout.
 - [17.5 When is a connector worth writing?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/built-in-custom-skill-or-connector/). What a client will actually pay for.
-- [20.16 How do today's products do this?, "Product reference"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-todays-tools-realize-it/#product-reference). Where MCP Apps run today and each client's rules, including Claude's directory badge and the screenshots a submission needs.
+- [20.16 How do today's products do this?, "Product reference"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-todays-tools-realize-it/#product-reference). Where MCP Apps run today and each client's rules, including OpenCode (Claude)'s directory badge and the screenshots a submission needs.
 - [MCP Apps field guide F2, The interactive-connector checklist](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/field-guide-mcp-apps/#f2-the-interactive-connector-checklist). The checks to pass before you publish.
 
 **Official docs.** Keep these open while you build:
@@ -21,9 +21,9 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 - [Stripe Checkout](https://docs.stripe.com/payments/checkout) and [Stripe subscriptions](https://docs.stripe.com/billing/subscriptions/overview). Taking payment for plans, on Stripe's own pages.
 - [MCP: Elicitation, URL mode](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation#url-mode-elicitation-requests). Sending the user to a page such as Stripe Checkout, so payment details never pass through the chat.
 - [Stripe webhooks](https://docs.stripe.com/webhooks). Updating a company's plan when a payment succeeds or a subscription ends.
-- [Claude: directory or custom connector](https://claude.com/docs/connectors/building/directory-vs-custom). When to list publicly and when to share a custom connector.
+- [OpenCode (Claude): directory or custom connector](https://claude.com/docs/connectors/building/directory-vs-custom). When to list publicly and when to share a custom connector.
 - [OpenAI: plugin guidelines, Commerce and monetization](https://developers.openai.com/plugins/plugin-guidelines#commerce-and-monetization). Why a ChatGPT listing can't sell or promote a subscription.
-- [Claude: submitting to the Connectors Directory](https://claude.com/docs/connectors/building/submission) and [review criteria](https://claude.com/docs/connectors/building/review-criteria). What Anthropic checks.
+- [OpenCode (Claude): submitting to the Connectors Directory](https://claude.com/docs/connectors/building/submission) and [review criteria](https://claude.com/docs/connectors/building/review-criteria). What Anthropic checks.
 - [OpenAI: upload and submit your plugin](https://developers.openai.com/plugins/deploy/submission). How ChatGPT's plugin directory (which replaced its app directory) accepts a plugin built on your MCP server.
 
 ## Why this step matters
@@ -34,7 +34,7 @@ Plans per company are the right way to price the rails. The bigger opportunity i
 
 ## Why this technology in an MCP server: billing and directory listing
 
-- **What it is.** Stripe for plans, checkout and subscriptions; a plan and usage check on the server for every tool call, using the Durable Object counters you already have; and the materials Claude's and ChatGPT's directories require.
+- **What it is.** Stripe for plans, checkout and subscriptions; a plan and usage check on the server for every tool call, using the Durable Object counters you already have; and the materials OpenCode (Claude)'s and ChatGPT's directories require.
 - **Why an MCP server uses it.** The model and the chat window can't be trusted to enforce payment, so the server decides on every call whether this company's plan allows it. Payment itself happens on Stripe's pages, outside the chat, as the book recommends. Directories are how most users will discover and add a connector.
 - **What it solves.** Unpaid use that costs you money, users who can't find or trust your server, and rejected submissions because a privacy policy, test account or screenshots were missing.
 - **Alternatives.** Other payment providers such as Paddle or Lemon Squeezy, invoicing a client directly for a private server, or sharing a custom connector URL instead of a public listing.
@@ -53,7 +53,7 @@ Plans per company are the right way to price the rails. The bigger opportunity i
 
 ## What you will build
 
-Three plans stored in Neon, a Stripe Checkout link and webhook handler that update the company's plan, per-plan monthly limits counted per company in a Durable Object named from the company ID and checked on every tool call, a `get_my_plan` tool and widget that show usage and an upgrade link that opens Stripe outside the chat, and a `DISTRIBUTION.md` with the completed directory checklist and the submission materials for Claude and ChatGPT.
+Three plans stored in Neon, a Stripe Checkout link and webhook handler that update the company's plan, per-plan monthly limits counted per company in a Durable Object named from the company ID and checked on every tool call, a `get_my_plan` tool and widget that show usage and an upgrade link that opens Stripe outside the chat, and a `DISTRIBUTION.md` with the completed directory checklist and the submission materials for OpenCode (Claude) and ChatGPT.
 
 ## Key concepts
 
@@ -72,21 +72,21 @@ Three plans stored in Neon, a Stripe Checkout link and webhook handler that upda
 4. Plan and usage checks on every tool call
 5. Showing usage and upgrades without a checkout in the chat
 6. Billing attack tests: the wrong company, the wrong person, repeated and late events, races and cancellations
-7. Preparing for Claude's and ChatGPT's directories
-8. Testing in Claude and ChatGPT
+7. Preparing for OpenCode (Claude)'s and ChatGPT's directories
+8. Testing in OpenCode (Claude) and ChatGPT
 
 ## Prerequisites
 
 - [Step 19](../step-19-generative-ui-dashboard/)
 - The tools and accounts listed in the [main README](../README.md#prerequisites), plus a free [Stripe](https://stripe.com/) account in test mode
 
-## Build it with Claude Code
+## Build it with OpenCode (Claude Code)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
-Every step is built with **Claude in a thread of your bootcamp's Claude project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what Claude proposes before you approve it, because understanding the code is the point. Claude never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
+Every step is built with **OpenCode (Claude) in a thread of your bootcamp's OpenCode (Claude) project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what OpenCode (Claude) proposes before you approve it, because understanding the code is the point. OpenCode (Claude) never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 19 code into `step-20-billing-and-distribution/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 19 code into `step-20-billing-and-distribution/`.**
 
 ```text
 Copy my step-19 code into step-20-billing-and-distribution/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-20 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -145,7 +145,7 @@ Deploy, then walk me through a test-mode purchase, hitting a limit and upgrading
 - **C.** In the tool description, which tells the model the limit
 - **D.** On the server, on every call, against the company's usage count
 
-**2.** A user asks to upgrade to the Pro plan from inside Claude. How should payment happen? *Choose one.*
+**2.** A user asks to upgrade to the Pro plan from inside OpenCode (Claude). How should payment happen? *Choose one.*
 
 - **A.** A widget embeds Stripe's card element inside the chat frame
 - **B.** A URL-mode elicitation opens Stripe Checkout outside the chat
@@ -175,12 +175,12 @@ Deploy, then walk me through a test-mode purchase, hitting a limit and upgrading
 
 **6.** A learner keeps a personal `check-checklist` skill in `~/.claude/skills/` on their Mac. It works in local Code tab sessions but not in a cloud session on their fork. What is the most likely reason? *Choose one.*
 
-- **A.** Cloud sessions load skills enabled for the Claude account, not `~/.claude/skills/`
+- **A.** Cloud sessions load skills enabled for the OpenCode (Claude) account, not `~/.claude/skills/`
 - **B.** Code tab skills work only once they are packaged and published inside a plugin
 - **C.** Cloud sessions run no skills at all, so the checklist has to be pasted as a prompt
 - **D.** The skill's folder has to be renamed so it sorts ahead of every built-in command
 
-**7.** Stockroom wants its server in Claude's directory. Which preparation does a reviewer expect? *Choose one.*
+**7.** Stockroom wants its server in OpenCode (Claude)'s directory. Which preparation does a reviewer expect? *Choose one.*
 
 - **A.** A link to the GitHub repository, so the reviewer can read the source
 - **B.** A load test report showing the server handles 1,000 calls a minute
@@ -194,7 +194,7 @@ Deploy, then walk me through a test-mode purchase, hitting a limit and upgrading
 - **C.** A remote server whose URL is kept secret instead of using sign-in
 - **D.** A custom connector its staff add by URL, behind the company's sign-in
 
-**9.** To test billing, a developer adds a Stripe MCP server to Claude Code. Which configuration fits this bootcamp? *Choose one.*
+**9.** To test billing, a developer adds a Stripe MCP server to OpenCode (Claude Code). Which configuration fits this bootcamp? *Choose one.*
 
 - **A.** A test-mode key at user scope, so it works the same in every project
 - **B.** A restricted live key with read-only permissions, at project scope
@@ -295,7 +295,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: plans and usage limits are per company, and one company's usage never counts against another's
 - [ ] It works in claude.ai or Claude Desktop
 - [ ] It works in ChatGPT (custom MCP server)
-- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing a usage limit being reached and of get_my_plan after a test-mode upgrade in **Claude** and **ChatGPT**
+- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing a usage limit being reached and of get_my_plan after a test-mode upgrade in **OpenCode (Claude)** and **ChatGPT**
 - [ ] NOTES.md starts with this step's live `/mcp` URL
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-20-done` and pushed (in GitHub Desktop: **History**, right-click the commit, **Create Tag…**, then **Push origin**)
@@ -304,7 +304,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 ## References
 
 - [Stripe documentation](https://docs.stripe.com/)
-- [Claude: Connectors Directory submission](https://claude.com/docs/connectors/building/submission)
+- [OpenCode (Claude): Connectors Directory submission](https://claude.com/docs/connectors/building/submission)
 - [Built-in skill: `build-mcp-app` directory checklist (see `.claude/skills/`)](../.claude/skills/build-mcp-app/references/directory-checklist.md)
 
 ---

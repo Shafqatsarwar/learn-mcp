@@ -22,7 +22,7 @@
 - expose it as an MCP task with progress and cancellation, keeping plain tools as the fallback
 - send events through a queue so a slow client never blocks a write, and refuse every task, run or event that belongs to another company
 
-**Have open:** your Claude project (a new thread for each step), GitHub Desktop, a terminal for secrets, the MCP Inspector, claude.ai or Claude Desktop and the Neon console.
+**Have open:** your OpenCode (Claude) project (a new thread for each step), GitHub Desktop, a terminal for secrets, the MCP Inspector, claude.ai or Claude Desktop and the Neon console.
 
 **What you'll make** (some of it is finished at home):
 
@@ -62,7 +62,7 @@ Today: instructions 1 to 5, in this order. The [step itself](../../step-13-cloud
 
 > 🏬 **Stockroom's ask:** Year-end sales reports take minutes to build and wait for a manager's approval before they are published. Stockroom wants these jobs to survive crashes and let the model check on them.
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 12 code into `step-13-cloudflare-workflows/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 12 code into `step-13-cloudflare-workflows/`.**
 
 ```text
 Copy my step-12 code into step-13-cloudflare-workflows/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-13 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -98,9 +98,9 @@ Today: instructions 1 to 4, in this order. The [step itself](../../step-14-tasks
 
 > 🧭 **Work with the [Panaversity AI Method](../panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
-> 🏬 **Stockroom's ask:** Stockroom wants its long jobs to appear as standard MCP tasks, so Claude can track progress and fetch the result without Stockroom's own status tools.
+> 🏬 **Stockroom's ask:** Stockroom wants its long jobs to appear as standard MCP tasks, so OpenCode (Claude) can track progress and fetch the result without Stockroom's own status tools.
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 13 code into `step-14-tasks/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 13 code into `step-14-tasks/`.**
 
 ```text
 Copy my step-13 code into step-14-tasks/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-14 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -134,7 +134,7 @@ The instructor shows a failed Workflow run. Say which step failed, why, and what
 
 ### 🎙️ Defence rehearsal
 
-In pairs, take turns: show it working, follow one tool from its input schema through the tenant context to the data and back, explain one tenant-isolation decision, and name one change you made to what Claude proposed ([SUBMITTING, section 10](../../SUBMITTING.md#10-defend-your-project)). Your partner asks one question a grader would. You record the real defence at home, in one take.
+In pairs, take turns: show it working, follow one tool from its input schema through the tenant context to the data and back, explain one tenant-isolation decision, and name one change you made to what OpenCode (Claude) proposed ([SUBMITTING, section 10](../../SUBMITTING.md#10-defend-your-project)). Your partner asks one question a grader would. You record the real defence at home, in one take.
 
 ## Done today when
 
@@ -154,7 +154,7 @@ Plan about 8 to 12 hours, plus defence 4. This is a heavy week: finish the build
 
 **1. Finish the work.** Step 13: instruction 6 (deploy and test, with the demotion test), screenshots, tag `step-13-done` and push. Step 14: instruction 5 (show it in the UI), instruction 6 (test it, with the removal test), screenshots, tag `step-14-done` and push. Step 15: all of step 15 (instructions 1 to 6), a second AI's review, **the defence**, screenshots, tag `step-15-done` and push.
 
-**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
+**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then OpenCode (Claude) tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
 
 ```text
 Practice questions for class 10.
@@ -170,7 +170,7 @@ Use the practice-questions skill for the book's questions for step 15.
 
 **3. Your notes and reflection.** Fill in each step's `NOTES.md` ([the layout](../notes-template.md)): the live `/mcp` URL first, your route and your hours, what the step asks for in it, and your reflection last: what you learned, what was hard and how you got past it, and what you will learn next on your own.
 
-**4. Check each step before you commit it,** in that step's thread in your Claude project. Fix what it lists, then commit, tag the finished step `step-NN-done` and push in GitHub Desktop:
+**4. Check each step before you commit it,** in that step's thread in your OpenCode (Claude) project. Fix what it lists, then commit, tag the finished step `step-NN-done` and push in GitHub Desktop:
 
 ```text
 Use the work-checker skill to check my step 13 before I commit.
@@ -182,7 +182,7 @@ Use the work-checker skill to check my step 15 before I commit.
 
 **6. Submit milestone 4,** last, once everything above is committed, tagged and pushed: update the [form](https://forms.gle/u1m8F7UjDJxk3J9M6) with your fork's URL, `15` as the last step you completed and step 15's live `/mcp` URL, and your defence video's link ([SUBMITTING, section 8](../../SUBMITTING.md#8-submit-your-work)).
 
-**Claude plan:** Claude Pro (Claude Code). Workflows are included in Cloudflare's free plan, and a waiting run uses no CPU. Tasks is generally available in Claude for Pro and higher plans; check the client support matrix for ChatGPT, and for Events in both. **Free route:** test task and event delivery in the MCP Inspector where your client doesn't support the extension, and the fallback tools in both clients.
+**OpenCode (Claude) plan:** Claude Pro (OpenCode). Workflows are included in Cloudflare's free plan, and a waiting run uses no CPU. Tasks is generally available in OpenCode (Claude) for Pro and higher plans; check the client support matrix for ChatGPT, and for Events in both. **Free route:** test task and event delivery in the MCP Inspector where your client doesn't support the extension, and the fallback tools in both clients.
 
 ---
 

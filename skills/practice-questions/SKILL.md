@@ -17,7 +17,7 @@ The learner has no copy of the book on their computer. *The AI Agent Factory* is
 - **Show the question word for word**, with its "Choose one" or "Choose two". Don't shorten, reword or reorder the options.
 - **The key decides.** If you think the key is wrong, say so after the explanation, as your own view, and suggest the learner raise an issue in the bootcamp's repo. Never change the verdict.
 - **Answer first, questions after.** Before the learner answers, give no help with the question at all: no meanings, no rewording, no hints. If they ask, say: "Choose your best answer first, even a guess. Then ask me anything about it." Only how to answer (a letter, or two for "Choose two") may be explained.
-- **A mock is a timed sitting.** Mock A, Mock B and any Claude-written mock: give no verdict, explanation, hint or help of any kind until the learner finishes, and never show or discuss a mock question outside a sitting. The score, the answers, the explanations and their questions all come at the end (see "Running a mock"). The script enforces it: no `show` before `mock-begin`, no `check` before `mock-finish`.
+- **A mock is a timed sitting.** Mock A, Mock B and any OpenCode (Claude)-written mock: give no verdict, explanation, hint or help of any kind until the learner finishes, and never show or discuss a mock question outside a sitting. The score, the answers, the explanations and their questions all come at the end (see "Running a mock"). The script enforces it: no `show` before `mock-begin`, no `check` before `mock-finish`.
 - **Never open the book's Connector sample exam.** It is sat in the book, on its own, without AI.
 
 ## Before you start
@@ -58,11 +58,11 @@ When they have no more questions, ask "Ready for the next one?".
 
 1. Run `score SOURCE --answers "<every answer they gave, e.g. 1 A, 2 C, 3 B D>"` and post its tables.
 2. Sum up in three or four lines: their strongest and weakest domains, and the two or three lessons to re-read first.
-3. Give them their answers on one line for the step's `NOTES.md`, as the step asks (for example `Practice: 1 B, 2 D, 3 A, …`), so step 22's scorer can bring their scores together by exam domain. If you can write in their folder (a thread of their Claude project), offer to add it; in the chat tab, give the line to paste. If they also want the score, save it (or give it as a download) as `work/practice-score.md` in the step's folder. Neither is graded.
+3. Give them their answers on one line for the step's `NOTES.md`, as the step asks (for example `Practice: 1 B, 2 D, 3 A, …`), so step 22's scorer can bring their scores together by exam domain. If you can write in their folder (a thread of their OpenCode (Claude) project), offer to add it; in the chat tab, give the line to paste. If they also want the score, save it (or give it as a download) as `work/practice-score.md` in the step's folder. Neither is graded.
 
 ## Running a mock
 
-Step 24's **Mock A** and **Mock B** can be sat here or on paper, as the learner chooses; either way they are sat once, timed, before the learner has seen any of their questions. In step 24 they come after the sample exam's readiness gate, Mock A first and Mock B at least three days later. A **Claude-written mock** (Mock C on) is written first (see "More questions, and new mocks") and run the same way. The folder for each: `mock a` (answers go in `step-24-timed-practice/work/mock/my-answers.md`, as step 24 asks), `mock b` (`work/mock-b/`), `mock c` (`work/mock-c/`).
+Step 24's **Mock A** and **Mock B** can be sat here or on paper, as the learner chooses; either way they are sat once, timed, before the learner has seen any of their questions. In step 24 they come after the sample exam's readiness gate, Mock A first and Mock B at least three days later. A **OpenCode (Claude)-written mock** (Mock C on) is written first (see "More questions, and new mocks") and run the same way. The folder for each: `mock a` (answers go in `step-24-timed-practice/work/mock/my-answers.md`, as step 24 asks), `mock b` (`work/mock-b/`), `mock c` (`work/mock-c/`).
 
 1. Check they mean to sit it now: 70 questions, 120 minutes, in one go, and each mock is sat only once. Tell them: no help of any kind until the end, not even what a word means.
 2. Run `mock-begin` with the mock's name (`mock a`, `mock b`, `mock c`). It starts the clock and creates their answers file, `my-answers.md`, one line per question (`12. B`), where step 24 and its scorer expect it. If it says a sitting already exists, run `mock-status` and carry on from the first unanswered question; never start a second sitting.
@@ -86,7 +86,7 @@ Each lesson in the book ends with a **Check yourself** quiz, with its answers an
 When the learner wants **more practice questions** for a step than it and the book have ("write 10 more questions for step 05"), or **another mock** after Mock A and Mock B ("make me a new mock"):
 
 1. Read `references/writing-questions.md` and follow it. Don't ask the learner what to cover: a step's set covers only that step's topics (the book sections its **Learn first** section names), and a mock covers the CCDV-F 1.1 Connector scope (chapters 12 to 20 of the book). Then write the whole set and its key first, save them in the learner's folder, and run `validate` until it says READY. Never show a question from a set that hasn't passed.
-2. Tell the learner the set is Claude-written and its keys aren't checked by an expert.
+2. Tell the learner the set is OpenCode (Claude)-written and its keys aren't checked by an expert.
 3. Then run it exactly like the step's own questions (one at a time, answer first, then the verdict, the explanation and their questions), or like a mock (timed, no help until the end) for a new mock, with the set's folder as `SOURCE`.
 4. A generated mock doesn't replace Mock A or Mock B in step 24, and it never counts toward step 24's readiness gate. If the learner records its score in `trend.md`, it is labelled "generated".
 
@@ -102,7 +102,7 @@ When the learner wants **more practice questions** for a step than it and the bo
 | `selftest` | Builds a tiny bootcamp in a temporary folder and tests every command on it (29 tests, no network) |
 | `reach` | Checks this computer's code can reach the book's website, and says how to allow it if not |
 | `book STEP [--html FILES]` | Copies the Check yourself questions and answers from the book lessons the step's Learn first names into `STEP/work/book-questions/` |
-| `validate SET [--mock]` | Checks a new Claude-written set before use: format, key, giveaways, domain counts for a mock, links, and copies of existing questions |
+| `validate SET [--mock]` | Checks a new OpenCode (Claude)-written set before use: format, key, giveaways, domain counts for a mock, links, and copies of existing questions |
 | `mock-begin MOCK` | Starts a timed 120-minute sitting and the learner's `my-answers.md` |
 | `mock-answer MOCK N --given "B"` | Records an answer, with no verdict; prints progress and time used |
 | `mock-status MOCK` | Answered, time used, and the unanswered questions |

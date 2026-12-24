@@ -10,7 +10,7 @@ The semester edition is a timetable for this bootcamp: **fifteen classes of 3 ho
 
 **1. Before class, you read.** Each workspace starts with **Before class: read in the book**: the one lesson to read if you read only one, then the step's other *Learn first* lessons.
 
-**2. In class, you build and check.** Each class opens with a recall and a 10 to 15 minute concept talk. The rest of the class goes on the step's first instructions, built with Claude in your step's thread, checked in the MCP Inspector and in Claude, with a client role-play, an AI-free challenge or a defence rehearsal where the class has one. It ends with the work-checker skill and a commit. No class time goes to practice questions.
+**2. In class, you build and check.** Each class opens with a recall and a 10 to 15 minute concept talk. The rest of the class goes on the step's first instructions, built with OpenCode (Claude) in your step's thread, checked in the MCP Inspector and in OpenCode (Claude), with a client role-play, an AI-free challenge or a defence rehearsal where the class has one. It ends with the work-checker skill and a commit. No class time goes to practice questions.
 
 **3. At home, you finish, practise and reflect.** Plan about **5 to 8 hours a week**: finish the step's instructions (the ChatGPT test and the screenshots are usually home work), answer the practice questions with the practice-questions skill (each answered on your own before it shows the verdict), write `NOTES.md` and your reflection, check each step with the work-checker skill, commit, tag `step-NN-done` and push, and read for the next class. The capstone (class 14) and the exam weeks (class 15) need much more. [Your home work budget](#your-home-work-budget) gives each class's hours, how to smooth the heavy weeks, and what to cut first when you are short of time.
 
@@ -22,9 +22,9 @@ The semester edition is a timetable for this bootcamp: **fifteen classes of 3 ho
 
 | Class | Steps | In class | At home | Total work | Submit after it |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 00, 01 | Step 00: instructions 1 and 2 (set up, and the two skills). Step 01: instructions 1 to 7, as far as connecting in Claude | Step 00: the seven checks, instructions 3 to 5. Step 01: the ChatGPT half of instruction 7, the screenshots, instruction 8 | 5 to 7 hours | |
-| 2 | 02, 03 | Step 02: instructions 1 to 7, with the selection test in Claude. Step 03: instructions 1 and 2 | Step 02: the ChatGPT test. Step 03: instructions 3 to 6 | 7 to 9 hours | |
-| 3 | 04 | Instructions 1 to 7, as far as signing in from Claude; an AI-free challenge and a defence rehearsal | Signing in from ChatGPT, instructions 8 and 9, a second AI's review, **defence 1** | 6 to 8 hours | Milestone 1 |
+| 1 | 00, 01 | Step 00: instructions 1 and 2 (set up, and the two skills). Step 01: instructions 1 to 7, as far as connecting in OpenCode (Claude) | Step 00: the seven checks, instructions 3 to 5. Step 01: the ChatGPT half of instruction 7, the screenshots, instruction 8 | 5 to 7 hours | |
+| 2 | 02, 03 | Step 02: instructions 1 to 7, with the selection test in OpenCode (Claude). Step 03: instructions 1 and 2 | Step 02: the ChatGPT test. Step 03: instructions 3 to 6 | 7 to 9 hours | |
+| 3 | 04 | Instructions 1 to 7, as far as signing in from OpenCode (Claude); an AI-free challenge and a defence rehearsal | Signing in from ChatGPT, instructions 8 and 9, a second AI's review, **defence 1** | 6 to 8 hours | Milestone 1 |
 | 4 | 05 | Instructions 1 to 5 | Instructions 6 and 7, the walkthrough and the ER diagram | 7 to 9 hours | |
 | 5 | 06 | Instructions 1 to 5, and instruction 6 started together | The rest of instruction 6, and instruction 7 | 7 to 9 hours | |
 | 6 | 07 | Instructions 1 to 4 | Instructions 5 to 8 | 8 to 10 hours | |
@@ -66,9 +66,9 @@ A 3-hour class normally comes with about 6 hours of study outside it, about two 
 
 **Short of time? Cut these first.** They help, but no step asks for them:
 
-- the book's quiz questions and new Claude-written questions (the step's own practice questions are enough);
+- the book's quiz questions and new OpenCode (Claude)-written questions (the step's own practice questions are enough);
 - more than one improvement round after the second AI's review (the tests and the checklist decide when a step is done, not a grade of 9.5);
-- extra Claude-written mocks, and step 10's optional first sitting of the Connector sample exam.
+- extra OpenCode (Claude)-written mocks, and step 10's optional first sitting of the Connector sample exam.
 
 **Never cut** a test, a checklist item, the cross-tenant suite, the ChatGPT test, a defence or the reflection: those are what the step is graded on.
 
@@ -95,8 +95,8 @@ Four parts of the route assume a class. On your own, use these stand-ins:
 | In a class | On your own |
 | --- | --- |
 | The instructor's 10 to 15 minute concept talk | Read the step's starred lesson and its **Key concepts** before the build session, not after |
-| A client role-play with your study buddy | Ask a fresh Claude thread to play the client in the workspace's role-play, with the prompt below, and write down what you learned before you approve Claude's plan |
-| A defence rehearsal in pairs, or the capstone's design challenged by a group | Explain it to a fresh Claude thread, out loud in voice mode or in writing, and let it ask you a grader's questions; then record the real defence in one take |
+| A client role-play with your study buddy | Ask a fresh OpenCode (Claude) thread to play the client in the workspace's role-play, with the prompt below, and write down what you learned before you approve OpenCode (Claude)'s plan |
+| A defence rehearsal in pairs, or the capstone's design challenged by a group | Explain it to a fresh OpenCode (Claude) thread, out loud in voice mode or in writing, and let it ask you a grader's questions; then record the real defence in one take |
 | An AI-free challenge set by the instructor | Do it the same way with every AI app closed: trace one tool call on paper, change a widget yourself, read a failed run or a failing test's output |
 
 The client role-play, in a fresh thread in your project:

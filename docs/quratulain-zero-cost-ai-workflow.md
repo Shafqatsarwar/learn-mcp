@@ -5,7 +5,7 @@
 Quratulain was the first learner to finish this bootcamp, and she paid for nothing new to do it. She used a free AI coding agent with free models, the free plans of every service the bootcamp uses, checks that don't depend on the model, and careful work by hand wherever a paid plan would automate a step. We call her route **the Quratulain Zero-Cost AI Workflow**.
 
 > [!NOTE]
-> **How this fits this bootcamp.** The bootcamp is written for Claude Code in a Claude project, and that is still the standard route (see [What it costs](../README.md#what-it-costs)). This workflow is for learners who can't pay for a Claude plan yet, and it is the route Quratulain proved here. The step prompts are plain English, so you can give them to a free agent as they are, and every rule in [How we work](../README.md#how-we-work-local-first-human-in-the-loop) still applies. For the wider choice of free and low-cost AI tools, read [Affordable Agentic AI Development](affordable-agentic-ai.md).
+> **How this fits this bootcamp.** The bootcamp is written for OpenCode (Claude Code) in an OpenCode (Claude) project, and that is still the standard route (see [What it costs](../README.md#what-it-costs)). This workflow is for learners who can't pay for an OpenCode (Claude) plan yet, and it is the route Quratulain proved here. The step prompts are plain English, so you can give them to a free agent as they are, and every rule in [How we work](../README.md#how-we-work-local-first-human-in-the-loop) still applies. For the wider choice of free and low-cost AI tools, read [Affordable Agentic AI Development](affordable-agentic-ai.md).
 
 > [!TIP]
 > **Start here.** Five things, then read the rest when you need it:
@@ -42,7 +42,7 @@ Quratulain was the first learner to finish this bootcamp, and she paid for nothi
 
 ## Words you need
 
-- **AI agent:** an AI that works on the files in your folder, not just in a chat: it reads, edits and runs commands. OpenCode, Codex and Claude Code are agents.
+- **AI agent:** an AI that works on the files in your folder, not just in a chat: it reads, edits and runs commands. OpenCode, Codex and OpenCode (Claude Code) are agents.
 - **Free model and usage limit:** an AI model you can use at no cost, up to a limit per hour or day. When you hit the limit, it slows down or stops until it resets.
 - **`NOTES.md`:** the notes file in each step's folder: your plan, problems and results, and the AI's memory of the step ([how to use it](#how-to-use-notesmd)).
 - **Check:** anything that proves the work is right without asking the AI: a test, the typecheck, the MCP Inspector, or the response your server really returned.
@@ -81,7 +81,7 @@ This is everything Quratulain used in this bootcamp, with what a paid route woul
 
 | What it's for | What a paid route would use | What she used | Cost |
 | --- | --- | --- | --- |
-| An AI agent that writes code in your folder | Claude Code (paid plan) | [OpenCode](https://opencode.ai/docs/), a free, open-source coding agent on your machine | $0 |
+| An AI agent that writes code in your folder | OpenCode (Claude Code) (paid plan) | [OpenCode](https://opencode.ai/docs/), a free, open-source coding agent on your machine | $0 |
 | The AI model the agent uses | One paid top model | OpenCode's free models: MiMo (`mimo-v2.6-flash-free`), Nemotron and Big Pickle, plus others when one hit its usage limit ([which model for what](#which-free-models-to-use)) | $0 |
 | Chat apps, to test the work and get second opinions | Claude Pro or Max | The free plans of claude.ai and ChatGPT (accounts she already had, not bought for the bootcamp) | $0 |
 | Hosting: the computers that run your server on the internet | Cloudflare Workers paid plan | Workers free plan (100,000 requests a day) | $0 |
@@ -92,7 +92,7 @@ This is everything Quratulain used in this bootcamp, with what a paid route woul
 | Search by meaning (Workers AI) | Paid AI usage | Workers AI free allowance (10,000 "neurons" a day, Cloudflare's unit of AI use) | $0 |
 | Checking an MCP server | Paid testing services | The [MCP Inspector](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector), open source, on your machine | $0 |
 | Storing the code, with checks that run automatically on every upload (GitHub and GitHub Actions) | GitHub paid | GitHub Free, with Actions on her public fork | $0 |
-| Web address for the server | Her own domain name, such as `example.com` ($10 to $12 a year) | The free address Cloudflare gives every app it hosts, such as `learn-mcp-step-05.yourname.workers.dev`. Claude and ChatGPT connect to it just as well | $0 |
+| Web address for the server | Her own domain name, such as `example.com` ($10 to $12 a year) | The free address Cloudflare gives every app it hosts, such as `learn-mcp-step-05.yourname.workers.dev`. OpenCode (Claude) and ChatGPT connect to it just as well | $0 |
 | Testing that the AI picks the right tool ("evals") | A script that sends 30 test requests to the AI through the paid Claude API and checks which tool it used | Typing the same 30 requests by hand into claude.ai and ChatGPT, and writing down whether each one picked the right tool | $0 |
 | Payments | Stripe with real money | Stripe test mode only, with fake cards (`sk_test_` keys) | $0 |
 | Spotting errors in the live server (monitoring) | Sentry or Datadog | Cloudflare's own logs, included in the free plan | $0 |
@@ -107,7 +107,7 @@ Her numbers are history: they are what she found in December 2026. Free models i
 | --- | --- | --- | --- |
 | Free coding models | MiMo, Nemotron, Big Pickle in OpenCode | [OpenCode models](https://opencode.ai/docs/models/) and [OpenCode Zen](https://opencode.ai/docs/zen/) | Another free model, Codex on ChatGPT's free plan, or a low-cost option from [Affordable Agentic AI Development](affordable-agentic-ai.md) |
 | Codex on ChatGPT's free plan | Included, with usage limits | [Using Codex with your ChatGPT plan](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan) | OpenCode with a free model |
-| Custom connectors on free chat plans | Worked in claude.ai and ChatGPT | [Claude custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) and [ChatGPT custom MCP servers](https://developers.openai.com/api/docs/guides/custom-mcp-server) | Test in the client you can use and in the MCP Inspector, and say so in `NOTES.md` |
+| Custom connectors on free chat plans | Worked in claude.ai and ChatGPT | [OpenCode (Claude) custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) and [ChatGPT custom MCP servers](https://developers.openai.com/api/docs/guides/custom-mcp-server) | Test in the client you can use and in the MCP Inspector, and say so in `NOTES.md` |
 | Cloudflare Workers and its services | 100,000 requests a day | [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/) | Delete graded steps' resources; test locally |
 | Workers AI | 10,000 neurons a day | [Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/) | The test embedder for repeated runs |
 | Neon | 0.5 GB per project | [Neon pricing](https://neon.com/pricing) | Smaller seed data; delete graded branches |
@@ -120,10 +120,10 @@ Write the date you checked, and anything that changed, in your Step 00 `NOTES.md
 
 | The temptation | Why she didn't need it | The free substitute |
 | --- | --- | --- |
-| A Claude Code subscription | OpenCode does the same work in her folder: edit files and run commands | OpenCode with free models |
+| An OpenCode (Claude Code) subscription | OpenCode does the same work in her folder: edit files and run commands | OpenCode with free models |
 | Paid Claude API credits for the tool-choice test | Typing the test requests by hand is real evidence when the results are written down honestly | The 30 test requests typed by hand into claude.ai and ChatGPT, with the results of the first try and the final try |
 | A live integration that needs an always-on machine | A file export does the same job for a demo | A CSV import through a queue |
-| Her own domain name | Claude and ChatGPT connect just as well to the free address Cloudflare gives every app | An address such as `learn-mcp-step-05.yourname.workers.dev/mcp` |
+| Her own domain name | OpenCode (Claude) and ChatGPT connect just as well to the free address Cloudflare gives every app | An address such as `learn-mcp-step-05.yourname.workers.dev/mcp` |
 | Stripe with real money | Test mode runs the whole payment flow with fake cards | `sk_test_` keys and test cards |
 | Sentry or Datadog | Cloudflare's own logs are free | Cloudflare's logs and traces |
 | A bigger database plan | The free plan handled every step's data | Small sample data, and old database copies deleted once graded |
@@ -171,7 +171,7 @@ Your code stays on your computer, and after the download it works without intern
 
 **Which to use.** Start with Route 1. Switch to Route 2 for private or client work. Stockroom is a made-up client, so its work is safe on Route 1. A real client's code is not, unless the client has approved the provider.
 
-**How free compares with a paid model.** Claude Opus 5.5, the paid comparison, costs $4 per million input tokens and $20 per million output tokens ([Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing)). Published benchmark figures, higher is better:
+**How free compares with a paid model.** Claude Opus 5.5, the paid comparison, costs $4 per million input tokens and $20 per million output tokens ([OpenCode (Claude) pricing](https://platform.claude.com/docs/en/about-claude/pricing)). Published benchmark figures, higher is better:
 
 | Benchmark | Claude Opus 5.5 (paid) | DeepSeek V4.1 Flash 1214 (free, hosted) | Muse Glimmer 1.5 (free, local) |
 | --- | --- | --- | --- |
@@ -341,16 +341,16 @@ What, why, and what I did instead.
 
 This is the bootcamp Quratulain completed with this workflow. Below is how she did each step for $0, with corrections where the bootcamp's rules are stricter than her notes.
 
-**Your free agent.** [OpenCode Desktop](https://opencode.ai/desktop) with a free model, hosted or local ([The two free routes today](#the-two-free-routes-today)), with [permissions](https://opencode.ai/docs/permissions/) set to ask before commands and edits. Codex on ChatGPT's free plan also works. Everything the bootcamp uses fits the free plans ([Costs and cleanup](costs-and-cleanup.md)). Check before step 1 that your free Claude and ChatGPT plans let you add a custom connector: see [Claude's help](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) and [OpenAI's page](https://developers.openai.com/api/docs/guides/custom-mcp-server).
+**Your free agent.** [OpenCode Desktop](https://opencode.ai/desktop) with a free model, hosted or local ([The two free routes today](#the-two-free-routes-today)), with [permissions](https://opencode.ai/docs/permissions/) set to ask before commands and edits. Codex on ChatGPT's free plan also works. Everything the bootcamp uses fits the free plans ([Costs and cleanup](costs-and-cleanup.md)). Check before step 1 that your free OpenCode (Claude) and ChatGPT plans let you add a custom connector: see [OpenCode (Claude)'s help](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) and [OpenAI's page](https://developers.openai.com/api/docs/guides/custom-mcp-server).
 
-**Your checkers.** `npm run typecheck` and `npm test` after every change, the MCP Inspector against `http://localhost:8787/mcp` (`tools/list`, `tools/call`, `resources/read` and the raw responses), the cross-tenant suite from step 7, and screenshots from real Claude and ChatGPT sessions.
+**Your checkers.** `npm run typecheck` and `npm test` after every change, the MCP Inspector against `http://localhost:8787/mcp` (`tools/list`, `tools/call`, `resources/read` and the raw responses), the cross-tenant suite from step 7, and screenshots from real OpenCode (Claude) and ChatGPT sessions.
 
 **Every step from 2.** Copy the previous step as [Copying a step](../AGENTS.md#copying-a-step) says: its own Worker, KV namespace, D1 database, Neon branch and Hyperdrive config, never the previous step's. If you hit a free-plan limit, delete a graded step's resources ([Costs and cleanup](costs-and-cleanup.md)) rather than sharing them.
 
 ### Step by step
 
 - **00 Readiness check.** Self-tests on Git, the terminal, TypeScript, HTTP and JSON, SQL and secrets, written by hand into `NOTES.md`. No AI needed.
-- **01 Hello world.** One prompt for a minimal remote MCP server with one tool at `/mcp`, using `createMcpHandler`; MiMo got the typecheck to pass first time. Test with the Inspector's `tools/list` and `tools/call`, then a screenshot in Claude. There is no `initialize` handshake: the [2026-07-28 spec](https://modelcontextprotocol.io/specification/2026-07-28/changelog) removed it, along with protocol sessions, though free models often still suggest both.
+- **01 Hello world.** One prompt for a minimal remote MCP server with one tool at `/mcp`, using `createMcpHandler`; MiMo got the typecheck to pass first time. Test with the Inspector's `tools/list` and `tools/call`, then a screenshot in OpenCode (Claude). There is no `initialize` handshake: the [2026-07-28 spec](https://modelcontextprotocol.io/specification/2026-07-28/changelog) removed it, along with protocol sessions, though free models often still suggest both.
 - **02 Tool design.** Five tools with tight Zod schemas and `readOnlyHint` and `destructiveHint` annotations, generated one at a time. She read every schema and rewrote the descriptions herself: this is where judgment beats model size. Test: does each client pick the right tool?
 - **03 Resources and prompts.** Two resources and one prompt, registered one at a time with a typecheck and test after each. Test with the Inspector's `resources/read` and `prompts/get`, and in both clients.
 - **04 Auth.** The hardest step for free models. Split it into four increments, each finished before the next: (1) the auth handler and sign-in page, (2) the D1 migration, (3) the organization plugin and membership, (4) the token for MCP. The organization role claim took three rounds of pasted errors and a read of Better Auth's source. Test the full OAuth flow, then a two-account demo: account A's notes are invisible to account B.
@@ -364,7 +364,7 @@ This is the bootcamp Quratulain completed with this workflow. Below is how she d
 - **12 Queues.** The import tool validates, sends batches of 50, and the consumer writes idempotently (a unique index skips re-delivered rows), with a dead-letter queue after three retries. Her test: a 1,000-row CSV imported, 40 bad rows reported with reasons, and re-delivery made no duplicates.
 - **13 Workflows.** A purchase-order workflow with `step.waitForEvent` (a three-day expiry), a retry-safe receive step and the tenant envelope on every run. Test: approve, deliver, and stock goes up exactly once. Waiting runs use no CPU on the free plan.
 - **14 Tasks.** Expose the step 13 Workflow as a real MCP task that the client checks with `tasks/get`. Her status tool is the fallback for clients without Tasks, not the Tasks implementation.
-- **15 Events.** Check the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix) first: in November 2026 it listed no Events support in Claude. Test delivery with the Inspector, and the `list_recent_events` fallback in both clients.
+- **15 Events.** Check the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix) first: in November 2026 it listed no Events support in OpenCode (Claude). Test delivery with the Inspector, and the `list_recent_events` fallback in both clients.
 - **16 Security hardening.** The threat model first (her `SECURITY.md` has risks R1 to R9), then token audience checks, least-privilege tools, confirmations sealed with an HMAC, and an injection test. Every risk has a test: tampered, expired and wrong-audience tokens get 401, and an injected string comes back fenced as untrusted data. Keep the sealed confirmation in every later step, because a free model refactoring may "simplify" it to a plain `confirm: true`.
 - **17 Testing and evals.** The test plan in `NOTES.md` first (unit, integration, isolation, evals, traces); about 84 tests in the Workers runtime; `evals/` with 30 realistic prompts and the expected tool or widget; structured logs with request ID, company, tool and outcome but no arguments or row data; traces from Workers observability. With no Claude API credits, run all 30 prompts by hand in claude.ai and ChatGPT, record first-pass and final results, still write the `npm run evals` script, and give the reason in `NOTES.md`. The step's checklist accepts this.
 - **18 Deploy.** Staging and production each get their own D1, KV and queues, all on the free plan; GitHub Actions runs tests, then staging, then a manual approval for production; `RELEASE.md` documents the rollback. Test both clients against the production URL.

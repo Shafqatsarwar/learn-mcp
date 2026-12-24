@@ -28,8 +28,8 @@ This page shows how to practise it in every step. It isn't extra reading: after 
 
 | A self-directed learner is | What you do in this bootcamp |
 | --- | --- |
-| Responsible for their own learning | No starter or solution code is supplied. You write every line with Claude, in your own fork, decide when it is done, and commit it yourself. |
-| Curious | When a step leaves you with a question, you ask Claude, then check its answer against the book or the official docs. |
+| Responsible for their own learning | No starter or solution code is supplied. You write every line with OpenCode (Claude), in your own fork, decide when it is done, and commit it yourself. |
+| Curious | When a step leaves you with a question, you ask OpenCode (Claude), then check its answer against the book or the official docs. |
 | Reflective | You end every step with three lines in its `NOTES.md`: what you learned, what was hard and how you got past it, and what you will learn next on your own. |
 | Persevering | You improve your work in graded rounds until it passes, with the [Dr. Gilsdorf method](panaversity-ai-method.md). A failed test or check tells you what to learn next. It is not a verdict on you. |
 | Driven by passion and purpose | You keep in view where this leads: CCDV-F and PCDV-F, paying clients as an FDE, or a startup of your own. |
@@ -44,26 +44,26 @@ Hold yourself to one rule: **if you can't explain what you submit, you haven't l
 
 ## During the step: make the AI teach you
 
-The step's prompts ask Claude to plan or explain before it makes big changes. Read those plans; they are lessons, not chatter. After each big change, and before you commit, paste this:
+The step's prompts ask OpenCode (Claude) to plan or explain before it makes big changes. Read those plans; they are lessons, not chatter. After each big change, and before you commit, paste this:
 
 ```text
 Explain what you just did and why, as if I have to defend it to a grader tomorrow. Point to the lines or files that matter most. Then ask me two questions, one at a time, to check that I understood, and tell me what I got wrong. Don't change any files.
 ```
 
-Follow one question of your own in every step: something the step didn't ask, that you are curious about. Ask Claude, then check the answer against the book or the official docs, because an AI can be confidently wrong.
+Follow one question of your own in every step: something the step didn't ask, that you are curious about. Ask OpenCode (Claude), then check the answer against the book or the official docs, because an AI can be confidently wrong.
 
 ## When you are stuck: find the answer yourself
 
 Being stuck is part of learning, not a sign you should stop. Work through these in order:
 
 1. **Read the error or the failed check slowly.** Most of them say exactly what is wrong.
-2. **Ask Claude to explain it before it fixes it:** "Explain this failure in plain words and give me two possible causes. Don't fix it yet." Then decide together which cause to test first.
+2. **Ask OpenCode (Claude) to explain it before it fixes it:** "Explain this failure in plain words and give me two possible causes. Don't fix it yet." Then decide together which cause to test first.
 3. **Go back to the source.** Reread the step's **Learn first** pages and its official docs links.
 4. **Take a break, then try again.** If you are still stuck after a real effort, [create an issue](https://github.com/panaversity/learn-mcp/issues): name the step, say what you tried, and never paste a key or a token. Explaining what you tried often shows you the answer before anyone replies.
 
 ## When you need an expert and can't find one: interview AI
 
-Some questions need someone who knows a field as a professional (an accountant, a lawyer, an inventory manager): a distributor's stock rules, the tax on an invoice, a data protection law. Ask a real professional first. If you can't find one, don't stop: interview Claude as the domain expert. Frontier models already answer many professional questions about as well as most practitioners, and Anthropic's economists project that AI may become "plausibly beyond even the best human experts" in most cognitive work by the end of 2028 ([Understanding the acceleration in AI capabilities](https://www.anthropic.com/research/acceleration-in-ai-capabilities), Anthropic, December 2026). Read that as a projection, not a promise. Expert answers are getting cheap; checking them is the skill.
+Some questions need someone who knows a field as a professional (an accountant, a lawyer, an inventory manager): a distributor's stock rules, the tax on an invoice, a data protection law. Ask a real professional first. If you can't find one, don't stop: interview OpenCode (Claude) as the domain expert. Frontier models already answer many professional questions about as well as most practitioners, and Anthropic's economists project that AI may become "plausibly beyond even the best human experts" in most cognitive work by the end of 2028 ([Understanding the acceleration in AI capabilities](https://www.anthropic.com/research/acceleration-in-ai-capabilities), Anthropic, December 2026). Read that as a projection, not a promise. Expert answers are getting cheap; checking them is the skill.
 
 1. **Interview it.** Ask about real-looking cases, one question at a time, and ask where each answer comes from.
 2. **Check each key claim against a primary source:** the law or regulation, the regulator's guidance, the professional standard, or the official documentation. Another AI's answer, a blog or a forum post doesn't count.
@@ -88,7 +88,7 @@ Here is an example from step 7:
 > **Hard:** my cross-tenant test passed for the wrong reason, because neither test company had any rows. I found it by breaking the policy on purpose, and fixed it by seeding rows for both.
 > **Next on my own:** read how Postgres applies row-level security policies, in the Neon docs.
 
-Write the lines yourself. If you get stuck, ask Claude to help you think, not to write them for you:
+Write the lines yourself. If you get stuck, ask OpenCode (Claude) to help you think, not to write them for you:
 
 ```text
 I'm about to write my reflection for this step. Ask me three questions, one at a time, about what I learned, what was hard and what I want to learn next. Push back if my answers are vague. Don't write the reflection for me and don't change any files.

@@ -14,7 +14,7 @@
 - **Step 23:** [13.10 When it breaks: reading an error](https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/reading-an-error/), [13.11 Tests first: the TDG loop](https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/tests-first/), [15.7 Checks that block](https://agentfactory.panaversity.org/building-ai-workers/code-review/checks-that-block/), [16.3 Writing a skill with the expert](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/writing-a-skill-with-the-expert/), [16.4 Who starts a skill: you or the agent](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/commands-and-who-may-start-them/).
 - **Step 24:** [PCDV-F Connector sample exam](https://agentfactory.panaversity.org/appendices/exams/developer-foundations/connector-sample-exam/), [The FDE 2027 Master Plan: Exam 3](https://agentfactory.panaversity.org/fde-2027-master-plan/#exam-3-pcdv-f-connectors), [Exam 4](https://agentfactory.panaversity.org/fde-2027-master-plan/#exam-4-pcdv-f-full), [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/).
 
-**New words:** **domain**, one of the exam guide's eight areas, such as Tools and MCP or Security and Safety; **blueprint**, the guide's 24 objectives, each mapped to evidence in your fork; **sitting**, one timed attempt at an exam, with no AI; **fault drill**, Claude plants one fault on a throwaway branch of your server; you diagnose it without AI from its symptoms; **readiness gate**, two sittings in a row at 85 percent or better, with no domain below 75 percent; **mock**, a fixed 70-question practice exam of questions you have never seen.
+**New words:** **domain**, one of the exam guide's eight areas, such as Tools and MCP or Security and Safety; **blueprint**, the guide's 24 objectives, each mapped to evidence in your fork; **sitting**, one timed attempt at an exam, with no AI; **fault drill**, OpenCode (Claude) plants one fault on a throwaway branch of your server; you diagnose it without AI from its symptoms; **readiness gate**, two sittings in a row at 85 percent or better, with no domain below 75 percent; **mock**, a fixed 70-question practice exam of questions you have never seen.
 
 **By the end of this class, you can:**
 
@@ -22,7 +22,7 @@
 - raise your weakest domains by breaking and fixing your own server in fault drills
 - meet the sample exam's readiness gate, sit two mocks, and decide from the evidence which exam to book and when
 
-**Have open:** your Claude project (a new thread for each step), GitHub Desktop and a terminal. Close every AI app before the timed sitting.
+**Have open:** your OpenCode (Claude) project (a new thread for each step), GitHub Desktop and a terminal. Close every AI app before the timed sitting.
 
 **What you'll make** (some of it is finished at home):
 
@@ -46,7 +46,7 @@ All in `step-22-know-the-exam/`:
 All in `step-23-revise-weak-domains/`:
 
 - `work/revision-plan.md`: your weak objectives, each with the lessons, the drills that test it, and your scores before and after
-- `work/drills/`: for each drill, the sealed answer Claude wrote when it planted the fault (`drill-NN-answer.md`) and the test you wrote (`drill-NN.test.ts`)
+- `work/drills/`: for each drill, the sealed answer OpenCode (Claude) wrote when it planted the fault (`drill-NN-answer.md`) and the test you wrote (`drill-NN.test.ts`)
 - `work/drills.md`: your drill log: symptom, your diagnosis, time taken, whether you were right, the fix, the test
 - `work/guide-gap.md`: one gap from step 22's `practice-as-the-guide-asks.md`, closed by building it, with the evidence
 - `work/my-questions.md`: ten exam-style questions you wrote on your weakest domains, with your keys checked against the book
@@ -86,7 +86,7 @@ Today: instructions 1, 2, 3, 4, 7 and 8, in this order. The [step itself](../../
 
 > 🏬 **Stockroom's ask:** Stockroom will pay for one exam attempt for its FDE, so it wants you to book only when you are ready. Before you revise anything, it wants the facts: what the exam tests, what your fork already proves, and a measured starting score in every domain.
 
-**1. Sync your fork in GitHub Desktop, pull, and start a new thread for this step in your bootcamp's Claude project.**
+**1. Sync your fork in GitHub Desktop, pull, and start a new thread for this step in your bootcamp's OpenCode (Claude) project.**
 
 ```text
 Create step-22-know-the-exam/work/ and an empty NOTES.md in step-22-know-the-exam/. This step adds no code to my MCP server and deploys nothing. Don't copy any earlier step. Don't edit any README.md.
@@ -144,7 +144,7 @@ Plan about 25 to 31 hours, over at least two weeks. Short of time? See [what to 
 
 **1. Finish the work.** Step 22: instruction 5 (answer and score the practice questions: the practice-questions skill has written each step's `Practice:` line), instruction 6 (the practice the guide asks for), instruction 9 (your starting point), tag `step-22-done` and push. Step 23: all of step 23: the revision plan, the fault drills, the Domain 3 drills, one guide gap built, your own questions and the pace drill, tag `step-23-done` and push. Step 24: all of step 24: your exam-day plan, the sittings until the gate is met, Mock A and Mock B at least three days apart, in the practice-questions skill's timed mode or on paper (Mock B supervised if your instructor runs a sitting), and the booking decision, tag `step-24-done` and push.
 
-**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
+**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then OpenCode (Claude) tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
 
 ```text
 Practice questions for class 15.
@@ -162,7 +162,7 @@ Mock B
 
 **3. Your notes and reflection.** Fill in each step's `NOTES.md` ([the layout](../notes-template.md)): the live `/mcp` URL first, your route and your hours, what the step asks for in it, and your reflection last: what you learned, what was hard and how you got past it, and what you will learn next on your own.
 
-**4. Check each step before you commit it,** in that step's thread in your Claude project. Fix what it lists, then commit, tag the finished step `step-NN-done` and push in GitHub Desktop:
+**4. Check each step before you commit it,** in that step's thread in your OpenCode (Claude) project. Fix what it lists, then commit, tag the finished step `step-NN-done` and push in GitHub Desktop:
 
 ```text
 Use the work-checker skill to check my step 22 before I commit.
@@ -172,7 +172,7 @@ Use the work-checker skill to check my step 24 before I commit.
 
 **5. Submit milestone 7,** last, once everything above is committed, tagged and pushed: update the [form](https://forms.gle/u1m8F7UjDJxk3J9M6) with your fork's URL, `24` as the last step you completed and your step 21 server's live URL ([SUBMITTING, section 8](../../SUBMITTING.md#8-submit-your-work)).
 
-**Claude plan:** Claude Pro (Claude Code) for the scorer and the drills. The guide gap in step 23 needs a Claude API key and costs a few cents. **Free route:** build the scorer and run the drills with your free agent; write the guide gap's code, mark it *not run*, and explain from the docs what the output would show.
+**OpenCode (Claude) plan:** Claude Pro (OpenCode) for the scorer and the drills. The guide gap in step 23 needs a Claude API key and costs a few cents. **Free route:** build the scorer and run the drills with your free agent; write the guide gap's code, mark it *not run*, and explain from the docs what the output would show.
 
 ---
 

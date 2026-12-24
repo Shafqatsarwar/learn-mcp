@@ -9,8 +9,8 @@ Each class has a **workspace**: one page you work down in class, with the book l
 ## Every week, the same rhythm
 
 1. **Before class, read.** Each workspace starts with **Before class: read in the book**: the one lesson to read if you read only one, then the steps' other *Learn first* lessons. Class time goes on building, not on reading.
-2. **In class, work down the workspace.** Start a new thread for each step in your Claude project, paste the day's prompts, read every plan before you approve it, and check the result in the MCP Inspector and in Claude. Some classes add a client role-play, an AI-free challenge or a defence rehearsal.
-3. **Before you leave, check and commit.** Ask the work-checker skill, in each step's thread, to check the step, then commit and push in GitHub Desktop. Claude never commits for you.
+2. **In class, work down the workspace.** Start a new thread for each step in your OpenCode (Claude) project, paste the day's prompts, read every plan before you approve it, and check the result in the MCP Inspector and in OpenCode (Claude). Some classes add a client role-play, an AI-free challenge or a defence rehearsal.
+3. **Before you leave, check and commit.** Ask the work-checker skill, in each step's thread, to check the step, then commit and push in GitHub Desktop. OpenCode (Claude) never commits for you.
 4. **At home, follow "Home work after class N"** at the bottom of the workspace: finish the step (the ChatGPT test and the screenshots are usually home work), the practice questions with the practice-questions skill, `NOTES.md` and your reflection, a check of each step before you commit it, the `step-NN-done` tag, and the reading for the next class. Plan about 5 to 8 hours a week; weeks 8, 10, 12 and 13 are heavier, and the capstone and the exam weeks need more ([your home work budget](../semester-edition.md#your-home-work-budget), with what to cut first when you are short of time).
 
 ## The classes
@@ -37,7 +37,7 @@ The [semester timetable](../semester-edition.md#fifteen-classes) gives each step
 
 ## Your two skills
 
-Both come with your fork, in [`skills/`](../../skills/). You add them to your Claude account once, at the start of the semester ([Step 00, instruction 2](../../step-00-readiness-check/README.md#build-it-with-claude-code)). Then you use them every week:
+Both come with your fork, in [`skills/`](../../skills/). You add them to your OpenCode (Claude) account once, at the start of the semester ([Step 00, instruction 2](../../step-00-readiness-check/README.md#build-it-with-claude-code)). Then you use them every week:
 
 - **work-checker** checks a step before you commit it, in the step's thread: `Use the work-checker skill to check my step 05 before I commit.` ([how it works](../work-checker.md))
 - **practice-questions** asks you a class's or a step's practice questions one at a time, gives the verdict after you answer, and explains it, in the chat tab: `Practice questions for class 4.` ([how it works](../practice-questions.md)). It can also run step 24's Mock A and Mock B as timed sittings with no help until the end (or you sit them on paper), but never the book's sample exam.
@@ -48,11 +48,11 @@ Each finished step is tagged `step-NN-done` in GitHub Desktop and pushed, and gr
 
 ## If you're stuck, behind or away
 
-- **Stuck:** ask Claude in your step's thread, then your study buddy, then your instructor. The Student Guide has a [prompt that asks Claude to teach you rather than do the work](../student-guide.md#if-you-get-stuck-or-fall-behind).
+- **Stuck:** ask OpenCode (Claude) in your step's thread, then your study buddy, then your instructor. The Student Guide has a [prompt that asks OpenCode (Claude) to teach you rather than do the work](../student-guide.md#if-you-get-stuck-or-fall-behind).
 - **Missed a class:** finish the missed step at home from its workspace before the next class, because every step starts from a copy of the one before it, and tell your instructor ([If you miss a class](../semester-edition.md#if-you-miss-a-class)).
-- **Go straight to your instructor, not Claude,** if a key or password may have been exposed, if your setup still fails after a second try, or if something touches grading or the exam rules.
+- **Go straight to your instructor, not OpenCode (Claude),** if a key or password may have been exposed, if your setup still fails after a second try, or if something touches grading or the exam rules.
 
-**Every class, in one line:** read at home, then in class work down the class's workspace: build the step with Claude in its own thread, check it in the Inspector and in Claude, and commit and push before you leave. At home, follow the workspace's home work: finish the step and test it in ChatGPT, answer the practice questions on your own before you see each answer, write `NOTES.md` and your reflection, check the step with the work-checker skill, then tag and push.
+**Every class, in one line:** read at home, then in class work down the class's workspace: build the step with OpenCode (Claude) in its own thread, check it in the Inspector and in OpenCode (Claude), and commit and push before you leave. At home, follow the workspace's home work: finish the step and test it in ChatGPT, answer the practice questions on your own before you see each answer, write `NOTES.md` and your reflection, check the step with the work-checker skill, then tag and push.
 
 ## The Student Guide
 

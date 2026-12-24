@@ -32,7 +32,7 @@ A model that answers a policy question from memory, or from the closest wrong ru
 ## Why this technology in an MCP server: pgvector and retrieval on Neon
 
 - **What it is.** An embeddings model turns text into a list of numbers (a vector) so that texts with similar meaning get similar numbers. pgvector stores those vectors in a Postgres column and finds the nearest ones by cosine distance (`<=>`), with an index once the table grows. Retrieval splits documents into short passages, embeds each one, and returns the passages closest to the question.
-- **Why an MCP server uses it.** The model can only answer from what your tools return. A search tool that returns the right passages, with their document and line, lets the model answer from the client's own documents and cite them, in Claude and ChatGPT alike.
+- **Why an MCP server uses it.** The model can only answer from what your tools return. A search tool that returns the right passages, with their document and line, lets the model answer from the client's own documents and cite them, in OpenCode (Claude) and ChatGPT alike.
 - **What it solves.** Questions phrased in the user's words rather than the document's ("PO" for "purchase order"), answers no one can check, confident answers to questions the documents don't cover, and a separate vector database with its own copy of every company's data.
 - **Alternatives.** A dedicated vector database (another service, another copy of the data and another place to enforce tenancy), search by words only (misses meaning), or putting whole documents in the prompt (costly, and the citation points at nothing). The book keeps vectors in Postgres with pgvector, so one database and one set of rules covers both.
 
@@ -82,20 +82,20 @@ The step 7 multi-tenant sales server, now with search by meaning:
 6. Products by meaning, and when to add search by words
 7. Measuring retrieval with a question set in CI
 8. Indexes, `EXPLAIN` and cost
-9. Testing in Claude and ChatGPT
+9. Testing in OpenCode (Claude) and ChatGPT
 
 ## Prerequisites
 
 - [Step 7](../step-07-multi-tenancy/)
 - The tools and accounts listed in the [main README](../README.md#prerequisites)
 
-## Build it with Claude Code
+## Build it with OpenCode (Claude Code)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
-Every step is built with **Claude in a thread of your bootcamp's Claude project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what Claude proposes before you approve it, because understanding the code is the point. Claude never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)). As in step 5, predict what each query and search returns before you run it.
+Every step is built with **OpenCode (Claude) in a thread of your bootcamp's OpenCode (Claude) project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what OpenCode (Claude) proposes before you approve it, because understanding the code is the point. OpenCode (Claude) never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)). As in step 5, predict what each query and search returns before you run it.
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 7 code into `step-08-semantic-search-pgvector/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 7 code into `step-08-semantic-search-pgvector/`.**
 
 ```text
 Copy my step-07 code into step-08-semantic-search-pgvector/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-08 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -169,7 +169,7 @@ Show me with EXPLAIN whether a search uses a vector index at this size, add an H
 
 **3.** A team changes how policy documents are split into passages. Answers in the demo still look fine. How should they know whether retrieval got worse? *Choose one.*
 
-- **A.** Ask Claude to rate twenty answers on a scale of one to ten, and compare the averages
+- **A.** Ask OpenCode (Claude) to rate twenty answers on a scale of one to ten, and compare the averages
 - **B.** Run the fixed question set, with its expected sources, and fail the build on a drop
 - **C.** Check that the number of passages after the change is close to the number before it
 - **D.** Read a few answers before and after, and keep the change if the new ones read better
@@ -195,10 +195,10 @@ Show me with EXPLAIN whether a search uses a vector index at this size, add an H
 - **C.** The full document the passage came from, and its title, so the model can quote more context
 - **D.** The passage's similarity score, so the manager can see how well it matched
 
-**7.** A learner wants `npm run typecheck` to run every time Claude Code edits a TypeScript file in the step, whatever the prompt says, so that Claude sees any errors straight away. What should they set up? *Choose one.*
+**7.** A learner wants `npm run typecheck` to run every time OpenCode (Claude Code) edits a TypeScript file in the step, whatever the prompt says, so that OpenCode (Claude) sees any errors straight away. What should they set up? *Choose one.*
 
-- **A.** A line in `CLAUDE.md` telling Claude to run the typecheck after each file it edits
-- **B.** A skill named `typecheck` that Claude loads whenever it decides the step needs it
+- **A.** A line in `CLAUDE.md` telling OpenCode (Claude) to run the typecheck after each file it edits
+- **B.** A skill named `typecheck` that OpenCode (Claude) loads whenever it decides the step needs it
 - **C.** A GitHub Action that runs the typecheck once the learner pushes the step's commit
 - **D.** A `PostToolUse` hook on file edits, in the project's settings, that runs the check
 
@@ -254,7 +254,7 @@ Show me with EXPLAIN whether a search uses a vector index at this size, add an H
 **15.** The team adds search by words beside search by meaning, so codes such as `SKU-4471-B` are found. Before merging, how should they show the change helped and broke nothing? *Choose one.*
 
 - **A.** Add code and name questions to the question set, run the whole set and compare with the last run
-- **B.** Try a few SKU searches in Claude, and merge if the right products now come back first in the results
+- **B.** Try a few SKU searches in OpenCode (Claude), and merge if the right products now come back first in the results
 - **C.** Check that `EXPLAIN` shows the new text index is used, which proves the search returns the right rows
 - **D.** Ask the model to rate the new results out of 10, and merge if the average is higher than before
 
@@ -275,7 +275,7 @@ Show me with EXPLAIN whether a search uses a vector index at this size, add an H
 
 **6. A.** A citation is the document and line. (B) is meaningless to people, (C) bloats context, and (D) shows how close a match was, not where it came from. *Domain 6, Prompt and Context Engineering (6.4 Grounding and Source Citation). Read:* [19.15 What if the policies do not answer the question?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/answers-that-cite-or-abstain/)
 
-**7. D.** A hook runs every time its event fires, so the check can't be skipped, and its output goes back to Claude. (A) and (B) depend on the model choosing to do it, and (C) runs only after the push, too late to guide the edit. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.2 Choosing the right piece](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/choosing-the-right-piece/)
+**7. D.** A hook runs every time its event fires, so the check can't be skipped, and its output goes back to OpenCode (Claude). (A) and (B) depend on the model choosing to do it, and (C) runs only after the push, too late to guide the edit. *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [16.2 Choosing the right piece](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/choosing-the-right-piece/)
 
 **8. B.** The column must match the model's dimensions. (A), (C) and (D) describe behaviour pgvector doesn't have. *Domain 6, Prompt and Context Engineering (6.4 Grounding and Source Citation). Read:* [Field guide F4, Embeddings and vectors from zero](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/field-guide-business-data-and-retrieval/#f4-embeddings-and-vectors-from-zero)
 
@@ -308,7 +308,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] It works in claude.ai or Claude Desktop
 - [ ] It works in ChatGPT (custom MCP server)
 - [ ] Project defence recorded (up to five minutes: it works, one tool end to end, one tenant-isolation decision, one change you made; see [SUBMITTING.md](../SUBMITTING.md#10-defend-your-project)) and its link added to this step's NOTES.md
-- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing a cited policy answer and an abstention in **Claude** and **ChatGPT**
+- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing a cited policy answer and an abstention in **OpenCode (Claude)** and **ChatGPT**
 - [ ] NOTES.md starts with this step's live `/mcp` URL
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-08-done` and pushed (in GitHub Desktop: **History**, right-click the commit, **Create Tag…**, then **Push origin**)

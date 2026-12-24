@@ -1,6 +1,6 @@
 # Your step notes: the layout
 
-Every step's `NOTES.md` uses this layout, so a grader, a classmate or you, weeks later, can find things fast. You write it yourself, in your own words: Claude may help you set up the headings, but the answers are yours. Each step's submission checklist says what else its notes must hold; put each under its own heading.
+Every step's `NOTES.md` uses this layout, so a grader, a classmate or you, weeks later, can find things fast. You write it yourself, in your own words: OpenCode (Claude) may help you set up the headings, but the answers are yours. Each step's submission checklist says what else its notes must hold; put each under its own heading.
 
 ```markdown
 # Step NN notes: <the step's title>

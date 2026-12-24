@@ -13,11 +13,11 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 - [17.8 How do you put a connector online safely?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/securing-a-remote-server/). Access keys, Origin checks and staging.
 - [Field guide F6, Deploying to Cloudflare Workers](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f6-deploying-to-cloudflare-workers). Deploying step by step.
 - [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/). Testing what the agent built.
-- [20.16 How do today's products do this?, "How to show your connector's screen in your app"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-todays-tools-realize-it/#how-to-show-your-connectors-screen-in-your-app) and [MCP Apps field guide F1, Testing a page](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/field-guide-mcp-apps/#f1-testing-a-page). What Claude and ChatGPT support today, and how to connect and test in each, step by step.
+- [20.16 How do today's products do this?, "How to show your connector's screen in your app"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-todays-tools-realize-it/#how-to-show-your-connectors-screen-in-your-app) and [MCP Apps field guide F1, Testing a page](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/field-guide-mcp-apps/#f1-testing-a-page). What OpenCode (Claude) and ChatGPT support today, and how to connect and test in each, step by step.
 
 **Optional reading.** Not required, and it adds nothing to the submission checklist:
 
-- [The AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) (Louis Claxton, Anthropic, August 2026; one vendor's view of its own products, not a study), its **Deploy** and **Maintain** sections. Its rule for releases is "The agent does everything up to the production gate and nothing past it": Claude can review a pull request against a written policy and run steps in CI, but a named person approves the production deploy. That is the gate you build in this step, where CI runs the checks and staging comes first, and you decide when production changes. The **Maintain** section turns each incident into a new plan and a new eval. A bad release you roll back in this step is the kind of event it means. The article doesn't change what you build.
+- [The AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) (Louis Claxton, Anthropic, August 2026; one vendor's view of its own products, not a study), its **Deploy** and **Maintain** sections. Its rule for releases is "The agent does everything up to the production gate and nothing past it": OpenCode (Claude) can review a pull request against a written policy and run steps in CI, but a named person approves the production deploy. That is the gate you build in this step, where CI runs the checks and staging comes first, and you decide when production changes. The **Maintain** section turns each incident into a new plan and a new eval. A bad release you roll back in this step is the kind of event it means. The article doesn't change what you build.
 
 **Official docs.** Keep these open while you build:
 
@@ -33,12 +33,12 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 
 ## Why this step matters
 
-A server that works on your laptop isn't done. This step covers what it takes to run reliably for real users in Claude and ChatGPT, and how to catch client-specific differences before your users do.
+A server that works on your laptop isn't done. This step covers what it takes to run reliably for real users in OpenCode (Claude) and ChatGPT, and how to catch client-specific differences before your users do.
 
 ## Why this technology in an MCP server: environments, CI/CD and safe releases
 
 - **What it is.** Separate dev, staging and production modes in `cloudflare.config.ts`, each with its own secrets, D1, Neon branch and bindings; a CI/CD pipeline that tests and deploys; versioned releases with rollbacks; and a manual test plan for each client.
-- **Why an MCP server uses it.** An MCP server is used by real people through several hosts, and Claude and ChatGPT don't behave identically. Clients paying for your server expect it to stay up, to be changed safely and to be fixed quickly when something breaks.
+- **Why an MCP server uses it.** An MCP server is used by real people through several hosts, and OpenCode (Claude) and ChatGPT don't behave identically. Clients paying for your server expect it to stay up, to be changed safely and to be fixed quickly when something breaks.
 - **What it solves.** Releasing untested changes straight to clients, not knowing why a tool call failed, and client-specific bugs that only users discover.
 - **Alternatives.** Other CI/CD services, Cloudflare's own Git integration (Workers Builds), or deploying by hand from a laptop, which doesn't scale past one developer and one client.
 
@@ -55,7 +55,7 @@ A server that works on your laptop isn't done. This step covers what it takes to
 
 ## What you will build
 
-A production deployment of the sales server on a custom domain, staging and production environments, a CI/CD pipeline that tests before it deploys, a release checklist with rollback steps, and a cross-client test plan. Two working files guide the work: `plan.md`, the production plan you approve before Claude changes anything, and `REVIEW.md`, the rules you approve for reviewing each release. They carry no marks of their own, but keep them in the step folder.
+A production deployment of the sales server on a custom domain, staging and production environments, a CI/CD pipeline that tests before it deploys, a release checklist with rollback steps, and a cross-client test plan. Two working files guide the work: `plan.md`, the production plan you approve before OpenCode (Claude) changes anything, and `REVIEW.md`, the rules you approve for reviewing each release. They carry no marks of their own, but keep them in the step folder.
 
 ## Key concepts
 
@@ -78,13 +78,13 @@ A production deployment of the sales server on a custom domain, staging and prod
 - [Step 17](../step-17-testing-and-observability/)
 - The tools and accounts listed in the [main README](../README.md#prerequisites)
 
-## Build it with Claude Code
+## Build it with OpenCode (Claude Code)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
-Every step is built with **Claude in a thread of your bootcamp's Claude project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what Claude proposes before you approve it, because understanding the code is the point. Claude never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
+Every step is built with **OpenCode (Claude) in a thread of your bootcamp's OpenCode (Claude) project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what OpenCode (Claude) proposes before you approve it, because understanding the code is the point. OpenCode (Claude) never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 17 code into `step-18-deploy-and-test/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 17 code into `step-18-deploy-and-test/`.**
 
 ```text
 Copy my step-17 code into step-18-deploy-and-test/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-18 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -150,7 +150,7 @@ Create a release checklist covering versioning, changelog, gradual rollout, roll
 - **C.** Disable the `create_order` tool for everyone until the bug is found
 - **D.** Deploy the last commit again with a cache purge, in case a stale build was served
 
-**4.** The server works in Claude. In ChatGPT, one widget shows no data and a tool is never chosen. What does this tell the team? *Choose one.*
+**4.** The server works in OpenCode (Claude). In ChatGPT, one widget shows no data and a tool is never chosen. What does this tell the team? *Choose one.*
 
 - **A.** ChatGPT needs its own server build, kept on a separate branch for its users
 - **B.** ChatGPT caches tool lists, so reconnecting the app will fix both problems
@@ -192,7 +192,7 @@ Create a release checklist covering versioning, changelog, gradual rollout, roll
 - **C.** A key in a git-ignored `.env` file, which the CI job reads at build time
 - **D.** A key scoped to the eval workspace, stored as a CI secret and rotated
 
-**10.** A team's release checklist for deploying and testing the server should be used the same way by every developer in Claude Code, and updated through review. Where should it live? *Choose one.*
+**10.** A team's release checklist for deploying and testing the server should be used the same way by every developer in OpenCode (Claude Code), and updated through review. Where should it live? *Choose one.*
 
 - **A.** As a skill in the repository's `.claude/skills/` folder, reviewed like any other change
 - **B.** In each developer's `~/.claude/skills/` folder, synced from a team template
@@ -215,7 +215,7 @@ Create a release checklist covering versioning, changelog, gradual rollout, roll
 
 **13.** What should the manual cross-client test plan record for each release? *Choose one.*
 
-- **A.** A single run in Claude, as the other clients use the same model and will choose the same tools
+- **A.** A single run in OpenCode (Claude), as the other clients use the same model and will choose the same tools
 - **B.** Only the prompts that failed in the last release, so that the plan stays short and quick to run
 - **C.** A note that the automated eval passed, as it already runs the prompts against the server
 - **D.** The same prompts in claude.ai, Claude Desktop and ChatGPT, with the tool, the widget and screenshots
@@ -241,7 +241,7 @@ Create a release checklist covering versioning, changelog, gradual rollout, roll
 
 **1. C.** CI gates each deploy on the checks and goes through staging. (A) and (B) don't stop a bad release, and (D) depends on someone remembering. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [Field guide F6, Deploying to Cloudflare Workers](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f6-deploying-to-cloudflare-workers)
 
-**2. A.** Asking Claude to remember saves a note to project memory, and each new cloud thread reads its `MEMORY.md` index at the start. (B) ignores project memory, (C) is the repo's rules file, which Claude should not commit to, and (D) would waste context. *These app details were checked against Anthropic's docs in December 2026, and the app's names may change.* *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [12.6 Many sessions at once: a coordinator, threads and side chats](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/many-sessions/)
+**2. A.** Asking OpenCode (Claude) to remember saves a note to project memory, and each new cloud thread reads its `MEMORY.md` index at the start. (B) ignores project memory, (C) is the repo's rules file, which OpenCode (Claude) should not commit to, and (D) would waste context. *These app details were checked against Anthropic's docs in December 2026, and the app's names may change.* *Domain 3, Claude Code (3.2 Claude Code Customization and Extension). Read:* [12.6 Many sessions at once: a coordinator, threads and side chats](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/many-sessions/)
 
 **3. B.** A rollback restores the last good version at once. (A) is safe but slow while half of users stay broken, (C) breaks the half of users it still worked for, and (D) guesses at a stale build instead of restoring the last good version. *Domain 2, Applications and Integration (2.3 Configuration and SDLC Integration). Read:* [Field guide F6, Deploying to Cloudflare Workers](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f6-deploying-to-cloudflare-workers)
 
@@ -284,7 +284,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] It works in claude.ai or Claude Desktop
 - [ ] It works in ChatGPT (custom MCP server)
 - [ ] Project defence recorded (up to five minutes: it works, one tool end to end, one tenant-isolation decision, one change you made; see [SUBMITTING.md](../SUBMITTING.md#10-defend-your-project)) and its link added to this step's NOTES.md
-- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing your production server passing the cross-client test plan in **Claude** and **ChatGPT**
+- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing your production server passing the cross-client test plan in **OpenCode (Claude)** and **ChatGPT**
 - [ ] NOTES.md starts with this step's live `/mcp` URL
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-18-done` and pushed (in GitHub Desktop: **History**, right-click the commit, **Create Tag…**, then **Push origin**)

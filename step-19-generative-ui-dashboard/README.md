@@ -1,6 +1,6 @@
 # Step 19: Generative UI: An Intent-Driven Sales Dashboard
 
-Put the bootcamp's north star to work on the sales server. A user asks in plain language, for example "show me last quarter's sales forecast", and the model chooses and fills the right widget with live Neon data, in both Claude and ChatGPT.
+Put the bootcamp's north star to work on the sales server. A user asks in plain language, for example "show me last quarter's sales forecast", and the model chooses and fills the right widget with live Neon data, in both OpenCode (Claude) and ChatGPT.
 
 > 🏬 **Stockroom's ask:** Stockroom's customers' managers don't want to learn a dashboard. They want to ask "how did we do last quarter?" and get the right screen. This is the feature Stockroom will sell on.
 
@@ -24,7 +24,7 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 
 **Optional viewing.** Not required, and it adds nothing to the submission checklist:
 
-- [Generative UI for any agent, anywhere: A2UI, AG-UI, MCP Apps, and more](https://www.youtube.com/watch?v=UsMDkEsR-ok) (Google Cloud Tech, a Google Cloud Next 2026 session; the speakers include Ido Salomon, a co-creator of MCP Apps). Watch it as background on generative UI beyond this bootcamp, especially the MCP Apps part and the comparison of approaches. The talk also covers A2UI and AG-UI, which need a chat front end you host yourself, so this bootcamp leaves them out on purpose and your dashboard stays an MCP App that works in Claude and ChatGPT. See the note in [step 9](../step-09-generative-ui-mcp-apps/README.md#learn-first).
+- [Generative UI for any agent, anywhere: A2UI, AG-UI, MCP Apps, and more](https://www.youtube.com/watch?v=UsMDkEsR-ok) (Google Cloud Tech, a Google Cloud Next 2026 session; the speakers include Ido Salomon, a co-creator of MCP Apps). Watch it as background on generative UI beyond this bootcamp, especially the MCP Apps part and the comparison of approaches. The talk also covers A2UI and AG-UI, which need a chat front end you host yourself, so this bootcamp leaves them out on purpose and your dashboard stays an MCP App that works in OpenCode (Claude) and ChatGPT. See the note in [step 9](../step-09-generative-ui-mcp-apps/README.md#learn-first).
 
 ## Why this step matters
 
@@ -44,7 +44,7 @@ This is the bootcamp's north star, Generative UI + MCP: an app built around inte
 - Design a widget library that the model can compose from
 - Map user intents to tools, skills and widgets
 - Feed widgets from everything the server already has: Neon data, the draft order in each user's Durable Object, import status from the queue, and report runs from the Workflow
-- Evaluate the result with real prompts in Claude and ChatGPT
+- Evaluate the result with real prompts in OpenCode (Claude) and ChatGPT
 - Reflect on where generative UI helps, and where a fixed UI is better
 
 ## What you will build
@@ -63,7 +63,7 @@ A complete, deployed sales-insights server where the dashboard is generated from
 2. Building the widget library
 3. Intent-to-UI mapping with tools and skills
 4. Putting it together
-5. Evaluation in Claude and ChatGPT
+5. Evaluation in OpenCode (Claude) and ChatGPT
 6. Retrospective: where generative UI helps, and where a fixed UI is better
 
 ## Prerequisites
@@ -71,13 +71,13 @@ A complete, deployed sales-insights server where the dashboard is generated from
 - [Step 18](../step-18-deploy-and-test/)
 - The tools and accounts listed in the [main README](../README.md#prerequisites)
 
-## Build it with Claude Code
+## Build it with OpenCode (Claude Code)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
-Every step is built with **Claude in a thread of your bootcamp's Claude project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what Claude proposes before you approve it, because understanding the code is the point. Claude never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
+Every step is built with **OpenCode (Claude) in a thread of your bootcamp's OpenCode (Claude) project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what OpenCode (Claude) proposes before you approve it, because understanding the code is the point. OpenCode (Claude) never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 18 code into `step-19-generative-ui-dashboard/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 18 code into `step-19-generative-ui-dashboard/`.**
 
 ```text
 Copy my step-18 code into step-19-generative-ui-dashboard/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-19 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -143,7 +143,7 @@ Summarize where generative UI worked well and where a fixed UI would have been b
 - **C.** Limit product names to 40 characters when they are imported
 - **D.** Strip script tags from names with a regex first
 
-**4.** The dashboard works well in Claude. In ChatGPT, the model uses one widget for every question. What should the team do first? *Choose one.*
+**4.** The dashboard works well in OpenCode (Claude). In ChatGPT, the model uses one widget for every question. What should the team do first? *Choose one.*
 
 - **A.** Rewrite every tool description at once to name ChatGPT's widget style
 - **B.** Switch the widgets to ChatGPT's own Apps SDK calls in that client
@@ -171,12 +171,12 @@ Summarize where generative UI worked well and where a fixed UI would have been b
 - **C.** Draw the chart as an image on the server and send the image
 - **D.** Send the orders with only their date and amount fields
 
-**8.** This bootcamp's `CLAUDE.md` holds a single line, `@AGENTS.md`. What does that line do when Claude Code starts a session in the repo? *Choose one.*
+**8.** This bootcamp's `CLAUDE.md` holds a single line, `@AGENTS.md`. What does that line do when OpenCode (Claude Code) starts a session in the repo? *Choose one.*
 
-- **A.** It asks Claude to hand step work to a subagent named AGENTS defined in the repo
-- **B.** It imports the contents of `AGENTS.md` into the instructions Claude Code loads
-- **C.** It links `AGENTS.md`, which Claude opens only when a prompt asks it to read it
-- **D.** It marks `AGENTS.md` as protected, so Claude Code asks before it edits the file
+- **A.** It asks OpenCode (Claude) to hand step work to a subagent named AGENTS defined in the repo
+- **B.** It imports the contents of `AGENTS.md` into the instructions OpenCode (Claude Code) loads
+- **C.** It links `AGENTS.md`, which OpenCode (Claude) opens only when a prompt asks it to read it
+- **D.** It marks `AGENTS.md` as protected, so OpenCode (Claude Code) asks before it edits the file
 
 **9.** A teammate asks what the model knows about a dashboard it just showed. Which statement is right? *Choose one.*
 
@@ -185,11 +185,11 @@ Summarize where generative UI worked well and where a fixed UI would have been b
 - **C.** It knows everything the user clicks, as soon as it happens
 - **D.** Only what the tool result and the widget's updates tell it
 
-**10.** A designer sends a screenshot of how the sales dashboard should look. The developer wants Claude Code to match it in the React widget. What is the best way to give Claude the design? *Choose one.*
+**10.** A designer sends a screenshot of how the sales dashboard should look. The developer wants OpenCode (Claude Code) to match it in the React widget. What is the best way to give OpenCode (Claude) the design? *Choose one.*
 
 - **A.** Attach the screenshot to the prompt, and ask for a plan that maps it to components
-- **B.** Upload it to an image host first, then paste its link so Claude can open it later
-- **C.** Ask Claude to generate the widget, then attach the screenshot to review it after
+- **B.** Upload it to an image host first, then paste its link so OpenCode (Claude) can open it later
+- **C.** Ask OpenCode (Claude) to generate the widget, then attach the screenshot to review it after
 - **D.** Save it in the repo and mention its file name, without asking for a plan first
 
 **11.** Clerks enter orders hundreds of times a day, always with the same fields. Should this be a generative screen? *Choose one.*
@@ -250,7 +250,7 @@ Summarize where generative UI worked well and where a fixed UI would have been b
 
 **9. D.** The model sees the tool result and what the app explicitly shares, not the screen itself. (A) and (C) overstate it, and (B) understates it. *Domain 2, Applications and Integration (2.2 Application Boundary and Surface Behavior). Read:* [20.8 What does the model know about the screen?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/what-the-model-knows-about-the-screen/)
 
-**10. A.** Claude Code accepts images, and a plan checks its reading before code is written. (B) adds a step and may not be reachable, (C) shows the design only after the code is written, and (D) gives the image but skips the plan that catches a misreading. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
+**10. A.** OpenCode (Claude Code) accepts images, and a plan checks its reading before code is written. (B) adds a step and may not be reachable, (C) shows the design only after the code is written, and (D) gives the image but skips the plan that catches a misreading. *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.3 Permissions, and plan before you act](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/permissions-and-plan/)
 
 **11. C.** Generative UI helps when needs vary; for a repeated task, a fixed screen is faster and more predictable. (A) adds variation where users want the same thing every time; (B) overstates it; and (D) goes too far; a fixed widget in the chat can serve it well. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [20.10 Should the AI design the screen?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/screens-the-ai-designs/)
 
@@ -275,7 +275,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: every dashboard intent and widget is scoped to the caller's company
 - [ ] It works in claude.ai or Claude Desktop
 - [ ] It works in ChatGPT (custom MCP server)
-- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing two different intents producing two different dashboard widgets in **Claude** and **ChatGPT**
+- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing two different intents producing two different dashboard widgets in **OpenCode (Claude)** and **ChatGPT**
 - [ ] NOTES.md starts with this step's live `/mcp` URL
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-19-done` and pushed (in GitHub Desktop: **History**, right-click the commit, **Create Tag…**, then **Push origin**)

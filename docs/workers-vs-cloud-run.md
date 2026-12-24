@@ -13,7 +13,7 @@ Cloudflare's free plan [needs no credit card](https://workers.cloudflare.com/) t
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/diagram-isolates-vs-containers-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/diagram-isolates-vs-containers-light.png">
-  <img src="../assets/diagram-isolates-vs-containers-light.png" alt="Two ways to run the same MCP server, both fully managed and scaling to zero. Cloudflare Workers: Claude and ChatGPT call lightweight V8 isolates in one shared runtime on Cloudflare's global network, each starting fast with 128 MB of memory and billed for CPU time, reaching Neon Postgres. Google Cloud Run: Claude and ChatGPT call a managed container in a region you pick, holding your MCP app in TypeScript or Python, a full Node.js or Python runtime and any system libraries, with memory you choose, billed for CPU and memory while busy, reaching Neon Postgres." width="100%">
+  <img src="../assets/diagram-isolates-vs-containers-light.png" alt="Two ways to run the same MCP server, both fully managed and scaling to zero. Cloudflare Workers: OpenCode (Claude) and ChatGPT call lightweight V8 isolates in one shared runtime on Cloudflare's global network, each starting fast with 128 MB of memory and billed for CPU time, reaching Neon Postgres. Google Cloud Run: OpenCode (Claude) and ChatGPT call a managed container in a region you pick, holding your MCP app in TypeScript or Python, a full Node.js or Python runtime and any system libraries, with memory you choose, billed for CPU and memory while busy, reaching Neon Postgres." width="100%">
 </picture>
 
 | | Cloudflare Workers | Google Cloud Run |

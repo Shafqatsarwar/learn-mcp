@@ -6,7 +6,7 @@ Let the server tell the client when something happens, such as a new order or a 
 
 > 🎓 **In a class?** This step is part of **class 10 of 15**, with steps 13 and 14. Open the [class 10 workspace](../docs/classes/class-10.md) for the day's plan and prompts. In class: nothing: the whole step is home work after class 10. At home: all of it, then a second AI's review and **defence 4**. Class learners submit **milestone 4** after class 10. Studying on your own, or in the hackathon? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
-> **Note:** Events (`io.modelcontextprotocol/events`) is a Beta extension with three ways to deliver an event: the client polls, the server pushes, or the server calls a webhook. MCP's maintainers say they don't yet know which will win, so plan for all three. As of November 2026 the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix) lists no Events support in Claude yet and webhook-only support in ChatGPT. Check it before you test, and keep the `list_recent_events` fallback.
+> **Note:** Events (`io.modelcontextprotocol/events`) is a Beta extension with three ways to deliver an event: the client polls, the server pushes, or the server calls a webhook. MCP's maintainers say they don't yet know which will win, so plan for all three. As of November 2026 the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix) lists no Events support in OpenCode (Claude) yet and webhook-only support in ChatGPT. Check it before you test, and keep the `list_recent_events` fallback.
 
 ## Learn first
 
@@ -22,7 +22,7 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 **Official docs.** Keep these open while you build:
 
 - [MCP: Events](https://modelcontextprotocol.io/extensions/events/overview). How clients subscribe and servers emit events.
-- [Extensions client support matrix](https://modelcontextprotocol.io/extensions/client-matrix). Current Claude and ChatGPT support.
+- [Extensions client support matrix](https://modelcontextprotocol.io/extensions/client-matrix). Current OpenCode (Claude) and ChatGPT support.
 - [Cloudflare Queues](https://developers.cloudflare.com/queues/). Publishing events without blocking a tool call.
 
 ## Why this step matters
@@ -70,13 +70,13 @@ Two events on the sales server: `order.created` (order ID, total and customer na
 - [Step 14](../step-14-tasks/)
 - The tools and accounts listed in the [main README](../README.md#prerequisites)
 
-## Build it with Claude Code
+## Build it with OpenCode (Claude Code)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
-Every step is built with **Claude in a thread of your bootcamp's Claude project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what Claude proposes before you approve it, because understanding the code is the point. Claude never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
+Every step is built with **OpenCode (Claude) in a thread of your bootcamp's OpenCode (Claude) project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what OpenCode (Claude) proposes before you approve it, because understanding the code is the point. OpenCode (Claude) never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 14 code into `step-15-events/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 14 code into `step-15-events/`.**
 
 ```text
 Copy my step-14 code into step-15-events/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-15 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -142,7 +142,7 @@ Add list_recent_events as the fallback, and tests that one company never receive
 - **C.** Lower the webhook timeout to one second, so slow clients fail fast
 - **D.** Publish events through a Queue, so `create_order` returns before delivery happens
 
-**4.** Claude doesn't support Events yet, and ChatGPT supports only webhook delivery. How should the server serve both? *Choose one.*
+**4.** OpenCode (Claude) doesn't support Events yet, and ChatGPT supports only webhook delivery. How should the server serve both? *Choose one.*
 
 - **A.** Build webhook delivery only, since it is the one mode a client supports today
 - **B.** Build polling only, with clients calling a `list_recent_events` tool on a timer
@@ -237,7 +237,7 @@ Add list_recent_events as the fallback, and tests that one company never receive
 
 **3. D.** A Queue decouples delivery from the write. (A) still makes the write wait for the slowest webhook, (B) drops events for slower clients, and (C) still leaves the write waiting. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
 
-**4. C.** Plan for poll, push and webhook, and keep a plain-tool fallback. (A) leaves Claude users with nothing, (B) gives up push and webhook delivery for clients that support them, and (D) mixes events into unrelated results, where they arrive late and confuse the model. *Domain 2, Applications and Integration (2.2 Application Boundary and Surface Behavior). Read:* [20.1 What is an MCP extension?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/what-an-mcp-extension-is/)
+**4. C.** Plan for poll, push and webhook, and keep a plain-tool fallback. (A) leaves OpenCode (Claude) users with nothing, (B) gives up push and webhook delivery for clients that support them, and (D) mixes events into unrelated results, where they arrive late and confuse the model. *Domain 2, Applications and Integration (2.2 Application Boundary and Surface Behavior). Read:* [20.1 What is an MCP extension?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/what-an-mcp-extension-is/)
 
 **5. B.** A message in the thread's own box goes straight to it. (A) reaches it only if the coordinator matches it to that thread, (C) reaches new threads only, and (D) throws work away for no reason. *These app details were checked against Anthropic's docs in December 2026, and the app's names may change.* *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.6 Many sessions at once: a coordinator, threads and side chats](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/many-sessions/)
 
@@ -272,10 +272,10 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] No secrets are committed (`.dev.vars.example` only)
 - [ ] The server is deployed to your own Cloudflare account and the `/mcp` URL works
 - [ ] Tenant isolation: events and subscriptions never cross companies, and the test for it passes
-- [ ] It works in claude.ai or Claude Desktop. If Claude doesn't support this extension yet, the rest of the server still works there and your NOTES.md records the support status from the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix)
+- [ ] It works in claude.ai or Claude Desktop. If OpenCode (Claude) doesn't support this extension yet, the rest of the server still works there and your NOTES.md records the support status from the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix)
 - [ ] It works in ChatGPT (custom MCP server), with the same exception and NOTES.md entry if ChatGPT doesn't support this extension yet
 - [ ] Project defence recorded (up to five minutes: it works, one tool end to end, one tenant-isolation decision, one change you made; see [SUBMITTING.md](../SUBMITTING.md#10-defend-your-project)) and its link added to this step's NOTES.md
-- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing an event being received (or a note on client support if it isn't available yet) in **Claude** and **ChatGPT**
+- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing an event being received (or a note on client support if it isn't available yet) in **OpenCode (Claude)** and **ChatGPT**
 - [ ] NOTES.md starts with this step's live `/mcp` URL
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-15-done` and pushed (in GitHub Desktop: **History**, right-click the commit, **Create Tag…**, then **Push origin**)

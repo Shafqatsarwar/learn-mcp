@@ -19,7 +19,7 @@ In this bootcamp, you work as the Forward Deployed Engineer for Stockroom, a mad
 | **AI-native** | Working with AI tools as a normal part of every task, from the first day |
 | **Job posting** | A job advertisement. More postings does not always mean more people were hired |
 | **Pilot** | A small first trial of a new system with a few real users |
-| **MCP (Model Context Protocol)** | The standard way for AI apps such as Claude and ChatGPT to use your tools and data |
+| **MCP (Model Context Protocol)** | The standard way for AI apps such as OpenCode (Claude) and ChatGPT to use your tools and data |
 
 ## Why this job matters now
 
@@ -80,7 +80,7 @@ The table shows the six stages of the job, and where this bootcamp lets you prac
 | --- | --- | --- |
 | 1. Discover | Spend time with the people who do the work. Learn how they really work, not how the rule book says they work. | Only partly. Stockroom's ask gives every step a business reason, but Stockroom is not a real company, so you cannot practise real discovery here. Practise it with a real business: use [the seven-step playbook](#the-seven-step-playbook-learn-an-industry-from-the-inside), the [exercise](#try-it-your-first-fde-map) and [your first 90-day project](#your-first-90-day-project) |
 | 2. Scope | Choose one result the business can measure. | Step 2 (design tools around what users really do) and step 21 (a required core, plus extras you explain) |
-| 3. Build | Make a first version in days, with AI tools, using the customer's real data. | Steps 1 to 15. You build every one into the same MCP server, with Claude |
+| 3. Build | Make a first version in days, with AI tools, using the customer's real data. | Steps 1 to 15. You build every one into the same MCP server, with OpenCode (Claude) |
 | 4. Deploy | Make it safe for real use: security, who can see what, tests, and a person who approves important actions. | Steps 4, 6, 7 and 16 (sign-in, data rules for each company, keeping companies apart, security, asking the user to confirm), and step 18 (putting it live) |
 | 5. Measure | Show the result with numbers: hours saved, fewer mistakes, more money. | Step 17 (tests, AI evaluations, logs) and step 20 (usage and price plans) |
 | 6. Feed back | When the same problem keeps coming back, turn the fix into a product feature. | A small version of it: in each step's `NOTES.md` you write what went wrong and what you would change, and later steps improve what earlier steps built (step 16 makes steps 1 to 15 more secure, and step 17 runs your checks on every change). With a real client, this is how each new project gets faster |
@@ -102,12 +102,12 @@ All of these use the Agent Factory Stack:
 | Sign-in and permissions | Better Auth, for users, companies and roles, and for signing in with a company's own login system (single sign-on) | 4, 7 |
 | Connecting AI to tools (MCP) | An MCP server on Cloudflare Workers, with tools, resources, skills, long tasks and events | 1 to 3, 10, 14, 15 |
 | Searching by meaning in messy documents | pgvector in Neon. It finds text by what it means, not just by exact words | 8 |
-| Screens inside the chat | MCP Apps: small screens, built with React, that show up inside Claude or ChatGPT | 9, 19 |
+| Screens inside the chat | MCP Apps: small screens, built with React, that show up inside OpenCode (Claude) or ChatGPT | 9, 19 |
 | Long and background jobs | Durable Objects, Queues and Workflows, all part of Cloudflare | 11 to 13 |
 | Testing AI and keeping records | Automatic tests, AI evaluations ("evals"), logs, and asking a person before important actions | 16, 17 |
 | Going live, security and payments | Putting the server live with the Cloudflare CLI (`cf`), checking for security risks, and Stripe for payments | 16, 18, 20 |
 
-To start, you don't need to pay for an AI model yourself. Your user's AI app (Claude or ChatGPT) provides the model. Your server provides the tools, the data and the rules. You only call the Claude API yourself for evals, in step 17.
+To start, you don't need to pay for an AI model yourself. Your user's AI app (OpenCode (Claude) or ChatGPT) provides the model. Your server provides the tools, the data and the rules. You only call the Claude API yourself for evals, in step 17.
 
 ### People skills
 
@@ -122,7 +122,7 @@ No tool can teach you these, so practise them on purpose:
 
 ## Examples from Pakistan
 
-These are Usman's examples. Each one has a number that shows whether it worked. Each one can be built with this bootcamp's tools, as an MCP server and app that the client's staff use from their own Claude or ChatGPT. Where an example needs something this bootcamp does not teach, the table says so.
+These are Usman's examples. Each one has a number that shows whether it worked. Each one can be built with this bootcamp's tools, as an MCP server and app that the client's staff use from their own OpenCode (Claude) or ChatGPT. Where an example needs something this bootcamp does not teach, the table says so.
 
 | Industry | What the FDE builds | How to measure it |
 | --- | --- | --- |
@@ -152,7 +152,7 @@ This plan is fast. It assumes you study full-time. Follow the order, but don't t
 | Months | Stage | What you do |
 | --- | --- | --- |
 | 1 to 3 | Basics | Learn to work with AI and to check its work ([Put AI Workers to Work: The CCAO-F Bootcamp](https://github.com/panaversity/learn-ai-at-work)). Then do steps 1 to 8 of this bootcamp: a real server on the internet, with sign-in and a database |
-| 3 to 5 | Working with AI | Steps 9 to 15: MCP Apps, skills, saving state, and background and long jobs, built with Claude |
+| 3 to 5 | Working with AI | Steps 9 to 15: MCP Apps, skills, saving state, and background and long jobs, built with OpenCode (Claude) |
 | 5 to 7 | AI agents | Steps 16 to 21: security, evals, going live, payments and the capstone. Then AI Workers in [Part II](https://github.com/panaversity/learn-self-improving-workers) |
 | 7 to 9 | One industry | Choose one industry and talk to 20 people who work in it (see the playbook below) |
 | 9 to 12 | First real project | Build for a real business with the Agent Factory Stack. Measure the result. Write it up as a case study |
@@ -175,10 +175,10 @@ This table replaces the tools in Usman's original slides, so that what you build
 
 | Tool | What it does for you | Where you learn it |
 | --- | --- | --- |
-| Claude, in a Claude project (or the Code tab, or the `claude` command line) | Builds the app with you. You check the work and save it to GitHub yourself | Every step |
+| OpenCode (Claude), in an OpenCode (Claude) project (or the Code tab, or the `claude` command line) | Builds the app with you. You check the work and save it to GitHub yourself | Every step |
 | TypeScript and Zod | TypeScript checks your code. Zod checks the data | Every step |
 | Cloudflare Workers | Runs your server on the internet. The free plan is enough to start | Steps 1, 18 |
-| MCP and MCP Apps | Let the client use your tools, data and screens inside their own Claude or ChatGPT | Steps 1 to 3, 9, 19 |
+| MCP and MCP Apps | Let the client use your tools, data and screens inside their own OpenCode (Claude) or ChatGPT | Steps 1 to 3, 9, 19 |
 | Better Auth | Handles sign-in, companies and roles, including signing in with a company's own login system | Steps 4, 7 |
 | Neon Postgres, with pgvector | Stores business data, keeps each company's data apart, and searches by meaning | Steps 5 to 8 |
 | Stripe (in test mode first) | Collects payments, so you can earn your first money | Step 20 |
@@ -204,7 +204,7 @@ Start this after the capstone. If a real business agrees, you can start it durin
 | --- | --- | --- |
 | 1 to 2 | Choose one industry. Find three local businesses that are willing to talk to you. | A business ready to work with you |
 | 3 to 4 | Spend time at one business and watch how they work. Write down the work process that causes them the most pain. | A real problem, in their own words |
-| 5 to 8 | Build an MCP server and app with the Agent Factory Stack and Claude, using their real data. Get their written permission first. Never put their data in your GitHub repository. | A working system |
+| 5 to 8 | Build an MCP server and app with the Agent Factory Stack and OpenCode (Claude), using their real data. Get their written permission first. Never put their data in your GitHub repository. | A working system |
 | 9 to 10 | Put it live, behind sign-in, with a person approving every important action. Measure the work before and after. | A number that shows the result |
 | 11 to 12 | Write a one-page case study (a short story of the problem, what you built and the result). Share it online. Apply for jobs. | Proof that you can do the job |
 
@@ -221,7 +221,7 @@ Start this after the capstone. If a real business agrees, you can start it durin
 Reading this guide does not make you an FDE. Working with one real business does. Do this exercise once, next to whichever step you are on. It is not graded, and it does not add anything to a submission checklist.
 
 1. Choose one local business you can reach, such as a family shop, a clinic, a factory or a friend's company. If you can, talk to the owner or a worker for 20 minutes first. Use the questions in step 6 of the playbook. Write down their words, not your guesses.
-2. Ask Claude to coach you, not to give you the answers:
+2. Ask OpenCode (Claude) to coach you, not to give you the answers:
 
 ```text
 I'm reading docs/becoming-an-fde.md. Coach me, and don't answer for me. Use simple English. The business I chose is: <what it does, and what the person I spoke to said>. Ask me questions, one at a time, to help me fit its most painful work process into the six stages of an FDE's job (discover, scope, build, deploy, measure, feed back). Then question the one result I choose to measure: does the owner care about it, and can I measure it before and after? Finally, tell me which steps of this bootcamp build what I would need, and what I would still need that the bootcamp does not teach. Don't write any code and don't change any files.
@@ -234,5 +234,5 @@ I'm reading docs/becoming-an-fde.md. Coach me, and don't answer for me. Use simp
 - [The FDE 2027 Master Plan](https://agentfactory.panaversity.org/fde-2027-master-plan), the book's plan for training FDEs
 - [Automating Repeatable Processes with AI](https://agentfactory.panaversity.org/automating-repeatable-processes/overview/), a case study for FDEs and AI-native startup founders: turning a client's process into one its own staff can run, with people in charge of the decisions that matter. Read it before client work
 - [The Agent Factory Stack](agent-factory-stack.md), the tools you build with
-- [The AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) (Louis Claxton, Anthropic, August 2026; one vendor's view of its own products, not a study), optional reading for client work: how a team can plan, build, test and ship with Claude, where each stage ends in a file people review and the agent stops at the production gate. Bootcamp steps [1](../step-01-hello-world/README.md), [17](../step-17-testing-and-observability/README.md) and [18](../step-18-deploy-and-test/README.md) point to the matching sections
+- [The AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) (Louis Claxton, Anthropic, August 2026; one vendor's view of its own products, not a study), optional reading for client work: how a team can plan, build, test and ship with OpenCode (Claude), where each stage ends in a file people review and the agent stops at the production gate. Bootcamp steps [1](../step-01-hello-world/README.md), [17](../step-17-testing-and-observability/README.md) and [18](../step-18-deploy-and-test/README.md) point to the matching sections
 - [The FDE Hackathon](fde-hackathon.md), your first chance to show what you can build

@@ -1,8 +1,8 @@
 # Step 09: Generative UI with MCP Apps
 
-Give the server a face. Tools return interactive React widgets (tables, charts, forms) that render inside the chat in Claude and ChatGPT, and the model picks which widget to show based on what the user asked.
+Give the server a face. Tools return interactive React widgets (tables, charts, forms) that render inside the chat in OpenCode (Claude) and ChatGPT, and the model picks which widget to show based on what the user asked.
 
-> 🏬 **Stockroom's ask:** Customers' staff find long text tables hard to read in a chat. Stockroom wants real screens (an orders table, a sales chart, an order form) that appear in Claude and ChatGPT when someone asks.
+> 🏬 **Stockroom's ask:** Customers' staff find long text tables hard to read in a chat. Stockroom wants real screens (an orders table, a sales chart, an order form) that appear in OpenCode (Claude) and ChatGPT when someone asks.
 
 > 🎓 **In a class?** This step is part of **class 8 of 15**, with step 10. Open the [class 8 workspace](../docs/classes/class-08.md) for the day's plan and prompts. In class: instructions 1 to 6. At home: instruction 7. Class learners submit **milestone 3** after class 8. Studying on your own, or in the hackathon? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
@@ -14,7 +14,7 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 - [20.2 When does a screen beat text?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/when-a-screen-beats-text/). When a widget is worth it.
 - [20.3 How does a tool get a screen?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-an-mcp-app-works/). The `ui://` resource, the tool pointer, the sandbox and messaging.
 - [20.6 What can the page reach?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/the-sandbox/). What the iframe can and cannot do.
-- [20.9 What if the AI app shows no screens?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/a-text-answer-behind-every-screen/). Making the same widget work in Claude and ChatGPT.
+- [20.9 What if the AI app shows no screens?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/a-text-answer-behind-every-screen/). Making the same widget work in OpenCode (Claude) and ChatGPT.
 
 **Official docs.** Keep these open while you build:
 
@@ -24,16 +24,16 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 
 **Optional viewing.** Not required, and it adds nothing to the submission checklist:
 
-- [Generative UI for any agent, anywhere: A2UI, AG-UI, MCP Apps, and more](https://www.youtube.com/watch?v=UsMDkEsR-ok) (Google Cloud Tech, a Google Cloud Next 2026 session; the speakers include Ido Salomon, a co-creator of MCP Apps). A survey of the ways an agent can show an interface, MCP Apps among them, with a comparison of when to use which. Watch it for the MCP Apps part and the comparison. The talk also covers A2UI and AG-UI, which need a chat front end you host yourself. This bootcamp teaches MCP Apps only, on purpose: they render inside the AI apps your clients already use, Claude and ChatGPT, through one open standard, so you build no front end of your own. The other approaches are worth knowing about, but they don't change what you build in this step.
+- [Generative UI for any agent, anywhere: A2UI, AG-UI, MCP Apps, and more](https://www.youtube.com/watch?v=UsMDkEsR-ok) (Google Cloud Tech, a Google Cloud Next 2026 session; the speakers include Ido Salomon, a co-creator of MCP Apps). A survey of the ways an agent can show an interface, MCP Apps among them, with a comparison of when to use which. Watch it for the MCP Apps part and the comparison. The talk also covers A2UI and AG-UI, which need a chat front end you host yourself. This bootcamp teaches MCP Apps only, on purpose: they render inside the AI apps your clients already use, OpenCode (Claude) and ChatGPT, through one open standard, so you build no front end of your own. The other approaches are worth knowing about, but they don't change what you build in this step.
 
 ## Why this step matters
 
-Text is a poor interface for data. MCP Apps is the open standard for interactive UI in MCP: the server ships an HTML/JS app as a `ui://` resource, and the host renders it in a sandboxed frame. Building with the standard `@modelcontextprotocol/ext-apps` APIs, and nothing client-specific, lets one server work in both Claude and ChatGPT.
+Text is a poor interface for data. MCP Apps is the open standard for interactive UI in MCP: the server ships an HTML/JS app as a `ui://` resource, and the host renders it in a sandboxed frame. Building with the standard `@modelcontextprotocol/ext-apps` APIs, and nothing client-specific, lets one server work in both OpenCode (Claude) and ChatGPT.
 
 ## Why this technology in an MCP server: MCP Apps (interactive UI in the chat)
 
-- **What it is.** MCP Apps is the MCP extension for interactive UI. The server registers an HTML/JS app as a `ui://` resource, a tool points to it, and the host renders it in a sandboxed frame inside the chat. It grew out of the community's MCP-UI project and OpenAI's Apps SDK, and it was MCP's first official extension, so the same app works in ChatGPT, Claude, Goose and Visual Studio Code. Real products already ship this way: AllTrails, for example, shows hikes on a map right in the chat ([MCP blog](https://blog.modelcontextprotocol.io/posts/mcp-turns-two/)). We build the apps with React.
-- **Why an MCP server uses it.** Text is a poor way to show a table of orders, a chart or a form. MCP Apps lets a tool return a real interface in Claude and ChatGPT, built once with the standard APIs, and lets the widget call tools back through the host.
+- **What it is.** MCP Apps is the MCP extension for interactive UI. The server registers an HTML/JS app as a `ui://` resource, a tool points to it, and the host renders it in a sandboxed frame inside the chat. It grew out of the community's MCP-UI project and OpenAI's Apps SDK, and it was MCP's first official extension, so the same app works in ChatGPT, OpenCode (Claude), Goose and Visual Studio Code. Real products already ship this way: AllTrails, for example, shows hikes on a map right in the chat ([MCP blog](https://blog.modelcontextprotocol.io/posts/mcp-turns-two/)). We build the apps with React.
+- **Why an MCP server uses it.** Text is a poor way to show a table of orders, a chart or a form. MCP Apps lets a tool return a real interface in OpenCode (Claude) and ChatGPT, built once with the standard APIs, and lets the widget call tools back through the host.
 - **What it solves.** Users get screens they can read and act on without leaving the chat, and you ship one UI that works in both major clients instead of building a separate web app.
 - **Alternatives.** Client-specific APIs such as ChatGPT-only `window.openai` calls (we avoid them to stay portable), markdown tables or images in text replies, or a separate web app that users have to switch to.
 
@@ -45,7 +45,7 @@ Text is a poor interface for data. MCP Apps is the open standard for interactive
 - Build React widgets and bundle them as `ui://` resources
 - Pass tool results into a widget, and let the widget call tools back
 - Place this step among the three ways to make a screen in book lesson 20.10 (fixed, from approved parts, open): here the model picks one fixed screen per request and fills it with data; step 19 lets it compose from approved parts
-- Keep widgets portable across Claude and ChatGPT
+- Keep widgets portable across OpenCode (Claude) and ChatGPT
 - Respect payload size, theming and accessibility inside the chat
 
 ## What you will build
@@ -67,7 +67,7 @@ Sales widgets for the step 8 server, each showing only the signed-in company's d
 4. Linking tools to widgets
 5. Two-way communication between widget and server
 6. Letting the model choose the widget
-7. Portability checklist for Claude and ChatGPT
+7. Portability checklist for OpenCode (Claude) and ChatGPT
 8. Testing in both clients
 
 ## Prerequisites
@@ -75,13 +75,13 @@ Sales widgets for the step 8 server, each showing only the signed-in company's d
 - [Step 8](../step-08-semantic-search-pgvector/)
 - The tools and accounts listed in the [main README](../README.md#prerequisites)
 
-## Build it with Claude Code
+## Build it with OpenCode (Claude Code)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
-Every step is built with **Claude in a thread of your bootcamp's Claude project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what Claude proposes before you approve it, because understanding the code is the point. Claude never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
+Every step is built with **OpenCode (Claude) in a thread of your bootcamp's OpenCode (Claude) project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what OpenCode (Claude) proposes before you approve it, because understanding the code is the point. OpenCode (Claude) never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 8 code into `step-09-generative-ui-mcp-apps/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 8 code into `step-09-generative-ui-mcp-apps/`.**
 
 ```text
 Copy my step-08 code into step-09-generative-ui-mcp-apps/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-09 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -132,7 +132,7 @@ Deploy, then give me a test checklist for Claude (web and Desktop) and ChatGPT c
 
 > 📝 **Practice in the CCDV-F 1.1 style.** Fifteen scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 9` and it asks one question at a time, marks your answer from the key and explains it, offers this step's book quiz questions, and can write new questions on the step's topics. In a class, practice questions are home work.
 
-**1.** A `show_orders` tool is meant to display an orders table widget. In Claude, the tool returns data, but no widget appears. The `ui://orders-table` resource exists. What is the most likely missing piece? *Choose one.*
+**1.** A `show_orders` tool is meant to display an orders table widget. In OpenCode (Claude), the tool returns data, but no widget appears. The `ui://orders-table` resource exists. What is the most likely missing piece? *Choose one.*
 
 - **A.** The tool's metadata doesn't name the `ui://` resource, so the host has no screen to show
 - **B.** The host caches each connector's tool list, so the widget appears only after the connector is re-added
@@ -146,14 +146,14 @@ Deploy, then give me a test checklist for Claude (web and Desktop) and ChatGPT c
 - **C.** Widgets may make requests only while their tool call is running, and this one had ended
 - **D.** Widgets may call only the MCP server's own origin, so the server must proxy every outside API
 
-**3.** An orders widget works in Claude. In a client that doesn't render MCP Apps, users get an empty reply. What should the tool return so both clients work? *Choose one.*
+**3.** An orders widget works in OpenCode (Claude). In a client that doesn't render MCP Apps, users get an empty reply. What should the tool return so both clients work? *Choose one.*
 
 - **A.** A link to a separate web page that shows the same table, in place of any text content
 - **B.** A `ui://` link in the text content, which those clients show as a link to open the widget
 - **C.** A short text summary and structured data in the tool result, with the widget as an extra
 - **D.** Structured content only, which clients without widgets read and show as a formatted table
 
-**4.** A team wants a CI job where Claude Code fixes lint errors in the widgets and the pipeline reads what it changed. Nobody watches the job. How should they run Claude Code? *Choose one.*
+**4.** A team wants a CI job where OpenCode (Claude Code) fixes lint errors in the widgets and the pipeline reads what it changed. Nobody watches the job. How should they run OpenCode (Claude Code)? *Choose one.*
 
 - **A.** Headless with `-p` and plain text output, which the pipeline searches with grep
 - **B.** Headless with all permission checks turned off, so the job never stops for a prompt
@@ -195,10 +195,10 @@ Deploy, then give me a test checklist for Claude (web and Desktop) and ChatGPT c
 - **C.** Add a server instruction that sends order questions to the table tool and sales questions to the chart
 - **D.** Set `tool_choice` so that the table tool is preferred when a question mentions orders
 
-**10.** A team asks how to test a widget before trying it in Claude and ChatGPT. Which approach fits the book's advice? *Choose one.*
+**10.** A team asks how to test a widget before trying it in OpenCode (Claude) and ChatGPT. Which approach fits the book's advice? *Choose one.*
 
-- **A.** Type-check the widget bundle and run its linter, then try it once in Claude
-- **B.** Deploy to a preview Worker and click through it in Claude with a colleague
+- **A.** Type-check the widget bundle and run its linter, then try it once in OpenCode (Claude)
+- **B.** Deploy to a preview Worker and click through it in OpenCode (Claude) with a colleague
 - **C.** Test the page in a test host with sample results, and check each of its states
 - **D.** Take a screenshot of the widget in one client and compare it with the designer's mock-up
 
@@ -258,7 +258,7 @@ Deploy, then give me a test checklist for Claude (web and Desktop) and ChatGPT c
 
 **8. C.** A thread on your own computer runs only while that computer is awake with Remote Control on. (A) doesn't happen on its own, (B) is true only of cloud threads, and (D) is false: the thread pauses and nothing is lost. *These app details were checked against Anthropic's docs in December 2026, and the app's names may change.* *Domain 3, Claude Code (3.1 Claude Code Operation). Read:* [12.6 Many sessions at once: a coordinator, threads and side chats](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/many-sessions/)
 
-**9. B.** The model chooses screens through the tools' names and descriptions. (A) doubles the payload, (C) adds guidance far from the tools while their descriptions still mislead, and (D) is a Messages API setting, not something a server can set for Claude or ChatGPT. *Domain 6, Prompt and Context Engineering (6.2 Prompt Revision). Read:* [17.2 How does the model pick the right tool?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/a-tool-is-its-description/)
+**9. B.** The model chooses screens through the tools' names and descriptions. (A) doubles the payload, (C) adds guidance far from the tools while their descriptions still mislead, and (D) is a Messages API setting, not something a server can set for OpenCode (Claude) or ChatGPT. *Domain 6, Prompt and Context Engineering (6.2 Prompt Revision). Read:* [17.2 How does the model pick the right tool?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/a-tool-is-its-description/)
 
 **10. C.** Test the page on its own with sample data first, then in each client. (A) checks the code, not how the page behaves with real results, (B) tests by hand in one client with no fixed sample data, and (D) is one manual look. *Domain 4, Eval, Testing, and Debugging (4.1 Evaluation Design). Read:* [MCP Apps field guide F1, Testing a page](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/field-guide-mcp-apps/#f1-testing-a-page)
 
@@ -285,7 +285,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: widgets show only the signed-in company's data, and every tool a widget calls re-checks the caller's company
 - [ ] It works in claude.ai or Claude Desktop
 - [ ] It works in ChatGPT (custom MCP server)
-- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing a React widget (table, chart or form) rendering in the chat in **Claude** and **ChatGPT**
+- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing a React widget (table, chart or form) rendering in the chat in **OpenCode (Claude)** and **ChatGPT**
 - [ ] NOTES.md starts with this step's live `/mcp` URL
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-09-done` and pushed (in GitHub Desktop: **History**, right-click the commit, **Create Tag…**, then **Push origin**)

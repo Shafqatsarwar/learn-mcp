@@ -18,7 +18,7 @@ Zia Khan and his team are forming teams of Pakistan's most talented AI developer
 ## Who can take part
 
 - Open to everyone in Pakistan with basic programming knowledge. You do **not** need to be a student of any program.
-- Entry is completely free. You use your own AI subscription and cloud accounts. A paid Claude plan is recommended, and the repo's cost guide ([Affordable Agentic AI Development](affordable-agentic-ai.md), with [Costs and cleanup](costs-and-cleanup.md)) shows how to keep spending low.
+- Entry is completely free. You use your own AI subscription and cloud accounts. A paid OpenCode (Claude) plan is recommended, and the repo's cost guide ([Affordable Agentic AI Development](affordable-agentic-ai.md), with [Costs and cleanup](costs-and-cleanup.md)) shows how to keep spending low.
 
 ## The challenge
 
@@ -28,12 +28,12 @@ Not sure what a Forward Deployed Engineer does? Read **[How to Become a Forward 
 
 - ✅ Build a real, remote MCP server for Stockroom, a practice client, across 21 hands-on steps
 - ✅ Add secure sign-in, a production database and multi-tenancy
-- ✅ Ship interactive MCP Apps that work inside Claude and ChatGPT
+- ✅ Ship interactive MCP Apps that work inside OpenCode (Claude) and ChatGPT
 - ✅ Finish with a tested, deployed MCP app and a commercial proposal
 
 The bootcamp's exam-preparation steps 22 to 24 are optional for the hackathon and aren't judged.
 
-You write the code yourself, with Claude as your coding partner. There is no solution code to copy. Your fork is your proof.
+You write the code yourself, with OpenCode (Claude) as your coding partner. There is no solution code to copy. Your fork is your proof.
 
 > [!IMPORTANT]
 > **This is a serious challenge.** The full bootcamp is over 125 hours of work, so plan your time. Quality matters more than quantity: an outstanding partial submission beats a rushed complete one, and may also be selected.

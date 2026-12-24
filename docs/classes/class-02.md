@@ -2,7 +2,7 @@
 
 **Steps:** [Step 02](../../step-02-tool-design/README.md), [Step 03](../../step-03-resources-and-prompts/README.md) · **3 hours** · [week by week](README.md) · [the semester timetable](../semester-edition.md)
 
-**The job.** Stockroom's first feature is account notes for sales reps, and a wrong tool call in front of a customer's staff costs trust. You copy step 1 as the bootcamp's copying rules say, build the notes toolset in Workers KV, and add structured output, annotations and useful errors. Then you build a deliberately bad version of the same tools and watch the model pick the wrong one. In step 03 the same notes become resources and a prompt. The checking you learn: read every schema and description yourself, and judge a tool by what the model actually calls in Claude and ChatGPT, not by what the code looks like.
+**The job.** Stockroom's first feature is account notes for sales reps, and a wrong tool call in front of a customer's staff costs trust. You copy step 1 as the bootcamp's copying rules say, build the notes toolset in Workers KV, and add structured output, annotations and useful errors. Then you build a deliberately bad version of the same tools and watch the model pick the wrong one. In step 03 the same notes become resources and a prompt. The checking you learn: read every schema and description yourself, and judge a tool by what the model actually calls in OpenCode (Claude) and ChatGPT, not by what the code looks like.
 
 > This page is your workspace for the class: start here, work down it, and tick the boxes at the end. Every prompt you need today is below, copied from the steps; the step READMEs stay the reference for the reading, the full checklists and anything this page doesn't cover.
 
@@ -21,7 +21,7 @@
 - show, with a badly designed and a well-designed version of the same tools, how the design changes which tool the model picks
 - publish data as resources and one prompt, and explain when a feature should be a tool, a resource or a prompt
 
-**Have open:** your Claude project (a new thread for each step), GitHub Desktop, a terminal for secrets, the MCP Inspector and claude.ai or Claude Desktop.
+**Have open:** your OpenCode (Claude) project (a new thread for each step), GitHub Desktop, a terminal for secrets, the MCP Inspector and claude.ai or Claude Desktop.
 
 **What you'll make** (some of it is finished at home):
 
@@ -41,7 +41,7 @@ The step 2 notes server, now also listing each note as a resource (`note://{id}`
 | 0:15 | Copy, review the tools, and build the notes toolset | Step 02, instructions 1 to 3 | The notes tools run in the Inspector |
 | 1:00 | Structured output, annotations and useful errors | Step 02, instructions 4 and 5 | Each tool returns structured content and a clear error |
 | 1:35 | Client role-play | Below | You can name what the sales manager needs |
-| 1:45 | The bad-versus-good comparison, and the tool-selection test in Claude | Step 02, instructions 6 and 7 | Claude picks the right tool for each request |
+| 1:45 | The bad-versus-good comparison, and the tool-selection test in OpenCode (Claude) | Step 02, instructions 6 and 7 | OpenCode (Claude) picks the right tool for each request |
 | 2:30 | Start step 03: copy and plan | Step 03, instructions 1 and 2 | You have read and approved the plan |
 | 2:50 | Check and commit | Done today when | Pushed |
 
@@ -57,7 +57,7 @@ Today: instructions 1 to 7, in this order. The [step itself](../../step-02-tool-
 
 > 🏬 **Stockroom's ask:** Stockroom's first feature is account notes for its customers' sales reps ("called Ali at Karachi Foods, wants a price list on Friday"). Before any of it is real data, Stockroom wants notes tools the model calls correctly every time, because a wrong call in front of a customer's staff costs trust.
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 1 code into `step-02-tool-design/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 1 code into `step-02-tool-design/`.**
 
 ```text
 Copy my step-01 code into step-02-tool-design/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-02 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -107,7 +107,7 @@ Today: instructions 1 and 2, in this order. The [step itself](../../step-03-reso
 
 > 🏬 **Stockroom's ask:** Reps want to attach an account's notes to a chat, and managers want one ready-made way to ask for a summary of the week's notes. That is a resource and a prompt, not another tool.
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 2 code into `step-03-resources-and-prompts/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 2 code into `step-03-resources-and-prompts/`.**
 
 ```text
 Copy my step-02 code into step-03-resources-and-prompts/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-03 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -129,7 +129,7 @@ Tick each box before you leave. A box you can't tick is the first thing you do a
 
 - [ ] Every notes tool has a clear name, description, tight Zod schema and correct annotations
 - [ ] A wrong input returns an error the model can recover from
-- [ ] Claude chooses the right notes tool in the selection test
+- [ ] OpenCode (Claude) chooses the right notes tool in the selection test
 - [ ] Step 03's plan is approved
 - [ ] The work-checker skill has checked each step you worked on (`Use the work-checker skill to check my step NN before I commit.`)
 - [ ] Today's work committed and pushed in GitHub Desktop
@@ -142,7 +142,7 @@ Plan about 4 to 6 hours. Short of time? See [what to cut first](../semester-edit
 
 **1. Finish the work.** Step 02: the ChatGPT half of instruction 7's test, both screenshots, tag `step-02-done` and push. Step 03: instructions 3 to 6 (resources, the prompt, tool, resource or prompt, deploy and test in both clients), screenshots, tag `step-03-done` and push.
 
-**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
+**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then OpenCode (Claude) tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
 
 ```text
 Practice questions for class 2.
@@ -157,7 +157,7 @@ Use the practice-questions skill for the book's questions for step 03.
 
 **3. Your notes and reflection.** Fill in each step's `NOTES.md` ([the layout](../notes-template.md)): the live `/mcp` URL first, your route and your hours, what the step asks for in it, and your reflection last: what you learned, what was hard and how you got past it, and what you will learn next on your own.
 
-**4. Check each step before you commit it,** in that step's thread in your Claude project. Fix what it lists, then commit, tag the finished step `step-NN-done` and push in GitHub Desktop:
+**4. Check each step before you commit it,** in that step's thread in your OpenCode (Claude) project. Fix what it lists, then commit, tag the finished step `step-NN-done` and push in GitHub Desktop:
 
 ```text
 Use the work-checker skill to check my step 02 before I commit.
@@ -166,7 +166,7 @@ Use the work-checker skill to check my step 03 before I commit.
 
 **5. Read for the next class:** the lessons under **Before class** on [class 3](class-03.md)'s page.
 
-**Claude plan:** Claude Pro (Claude Code). Workers KV is on Cloudflare's free plan. **Free route:** your free agent and the free plans of claude.ai and ChatGPT. On free claude.ai, remove step 01's connector before you add step 02's.
+**OpenCode (Claude) plan:** Claude Pro (OpenCode). Workers KV is on Cloudflare's free plan. **Free route:** your free agent and the free plans of claude.ai and ChatGPT. On free claude.ai, remove step 01's connector before you add step 02's.
 
 ---
 

@@ -6,7 +6,7 @@ Build one complete, client-ready MCP app with the simplest design that meets a c
 
 > 🎓 **In a class?** This step is part of **class 14 of 15**. Open the [class 14 workspace](../docs/classes/class-14.md) for the day's plan and prompts. In class: instructions 1 to 4 started: the design challenged in groups, and an AI-free challenge. At home: the rest of instruction 4, instructions 5 to 9, the demo video, the required reading, **defence 6**. Class learners submit **milestone 6** after class 14. Studying on your own, or in the hackathon? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
-> **Note:** Some extensions (Skills over MCP, Tasks and Events) may still be rolling out in Claude or ChatGPT. Check the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix). If you choose one of them, make sure the app still works through plain tools where a client doesn't support them yet.
+> **Note:** Some extensions (Skills over MCP, Tasks and Events) may still be rolling out in OpenCode (Claude) or ChatGPT. Check the [client support matrix](https://modelcontextprotocol.io/extensions/client-matrix). If you choose one of them, make sure the app still works through plain tools where a client doesn't support them yet.
 
 ## Learn first
 
@@ -30,7 +30,7 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 
 ## Why this step matters
 
-Every earlier step taught one technology on the same sales server, with the prompts written for you. Clients don't arrive with prompts. They arrive with a business problem, and you decide which parts to use and how they fit. The capstone proves you can take a brief, design the product, build it with Claude Code, ship it to the AI apps the client already uses, and explain your choices. It is the piece you show to clients and employers, and it pulls together what you practised for the PCDV-F and CCDV-F exams.
+Every earlier step taught one technology on the same sales server, with the prompts written for you. Clients don't arrive with prompts. They arrive with a business problem, and you decide which parts to use and how they fit. The capstone proves you can take a brief, design the product, build it with OpenCode (Claude Code), ship it to the AI apps the client already uses, and explain your choices. It is the piece you show to clients and employers, and it pulls together what you practised for the PCDV-F and CCDV-F exams.
 
 ## Why this technology in an MCP server: The right ones, together
 
@@ -45,14 +45,14 @@ Every earlier step taught one technology on the same sales server, with the prom
 
 - Turn a client brief into an architecture, choosing the right Cloudflare service and MCP feature for each requirement (the rules in [AGENTS.md](../AGENTS.md))
 - Build a multi-tenant MCP server from scratch, where each company's users and data stay apart
-- Combine the core technologies with only the extras a client needs, into one product that works in Claude and ChatGPT
+- Combine the core technologies with only the extras a client needs, into one product that works in OpenCode (Claude) and ChatGPT
 - Plan fallbacks for extensions a client doesn't support yet
 - Evaluate the product with realistic prompts, and document it for a client handover
 - Present the product: a short demo, an architecture diagram and a price you could charge
 
 ## What you will build
 
-**Stockroom Inventory**: Stockroom's next product, an AI-native inventory and purchasing app for the same small distributors and retailers. Their staff run the stockroom by asking Claude or ChatGPT, and the right screen appears in the chat. You may pick another client and domain instead (for example a clinic's appointments or a contractor's jobs), as long as your product meets this table. Build every **Core** row. Then pick at least two **Extra** rows that your client needs, and for each one write in NOTES.md the need, why something simpler isn't enough, and what it costs to run. For each extra you leave out, write one line on why the client doesn't need it.
+**Stockroom Inventory**: Stockroom's next product, an AI-native inventory and purchasing app for the same small distributors and retailers. Their staff run the stockroom by asking OpenCode (Claude) or ChatGPT, and the right screen appears in the chat. You may pick another client and domain instead (for example a clinic's appointments or a contractor's jobs), as long as your product meets this table. Build every **Core** row. Then pick at least two **Extra** rows that your client needs, and for each one write in NOTES.md the need, why something simpler isn't enough, and what it costs to run. For each extra you leave out, write one line on why the client doesn't need it.
 
 | Requirement | Core or extra | Stockroom feature | Technology (step) |
 | --- | --- | --- | --- |
@@ -77,7 +77,7 @@ Every earlier step taught one technology on the same sales server, with the prom
 | Production | Core | Staging and production environments, CI/CD and a release checklist with rollback | Deploy and test (18) |
 | A price | Core | A monthly price with the Cloudflare and Neon costs behind it, in CLIENT.md and NOTES.md | Billing and distribution (20) |
 | Self-serve plans and billing | Extra | Plans per company with usage limits checked on every call, and Stripe test-mode checkout, for a product sold to many companies (a bespoke build for one client is usually invoiced instead) | Billing and distribution (20) |
-| Directory listing | Extra | A directory submission pack, for a product that customers should find in Claude's and ChatGPT's directories | Billing and distribution (20) |
+| Directory listing | Extra | A directory submission pack, for a product that customers should find in OpenCode (Claude)'s and ChatGPT's directories | Billing and distribution (20) |
 
 ## Key concepts
 
@@ -105,13 +105,13 @@ Every earlier step taught one technology on the same sales server, with the prom
 - [Step 20](../step-20-billing-and-distribution/), and every step before it
 - The tools and accounts listed in the [main README](../README.md#prerequisites)
 
-## Build it with Claude Code
+## Build it with OpenCode (Claude Code)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
-Every step is built with **Claude in a thread of your bootcamp's Claude project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what Claude proposes before you approve it, because understanding the code is the point. Claude never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)). The prompts here are shorter than in earlier steps on purpose: you make more of the decisions.
+Every step is built with **OpenCode (Claude) in a thread of your bootcamp's OpenCode (Claude) project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what OpenCode (Claude) proposes before you approve it, because understanding the code is the point. OpenCode (Claude) never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)). The prompts here are shorter than in earlier steps on purpose: you make more of the decisions.
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 20 code into `step-21-capstone-mcp-app/` as a starting skeleton.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 20 code into `step-21-capstone-mcp-app/` as a starting skeleton.**
 
 ```text
 Copy my step-20 code into step-21-capstone-mcp-app/ so I can build on it. Copy only the source and config files: skip README.md (this folder already has the bootcamp's README, which must not change), NOTES.md, node_modules/, .cloudflare/, .wrangler/, dist/ and .dev.vars. Then rename the Worker in cloudflare.config.ts to learn-mcp-step-21 so it deploys alongside my earlier steps instead of replacing them, run npm install, and confirm the project still builds. Don't change any features yet.
@@ -179,7 +179,7 @@ Help me write CLIENT.md for a real small business, or a classmate playing one: d
 - **A.** Well, if each extra has its own tests and passes in CI
 - **B.** Badly, because every extra must answer a client need and be justified
 - **C.** Neutrally, because only the core rows are ever graded in the capstone
-- **D.** Well, as long as each technology works in both Claude and ChatGPT
+- **D.** Well, as long as each technology works in both OpenCode (Claude) and ChatGPT
 
 **2.** The client needs "answers to supplier-terms questions, with the source". Which requirement row does this make core rather than extra? *Choose one.*
 
@@ -195,9 +195,9 @@ Help me write CLIENT.md for a real small business, or a classmate playing one: d
 - **C.** A Workflow, because a draft is a job with ordered steps and a status
 - **D.** A Queue, because each line of the draft is independent background work
 
-**4.** The capstone client's customers don't use Claude, only ChatGPT, which lacks the Tasks extension. What should the capstone do for long reorder reports? *Choose one.*
+**4.** The capstone client's customers don't use OpenCode (Claude), only ChatGPT, which lacks the Tasks extension. What should the capstone do for long reorder reports? *Choose one.*
 
-- **A.** Ask the client to move its customers to Claude, where Tasks works
+- **A.** Ask the client to move its customers to OpenCode (Claude), where Tasks works
 - **B.** Send progress notifications and partial rows while one call runs
 - **C.** Stream the report into a widget as its rows arrive
 - **D.** Plan a fallback with plain start and status tools
@@ -206,7 +206,7 @@ Help me write CLIENT.md for a real small business, or a classmate playing one: d
 
 - **A.** The expected tool and screen per prompt, and the result in each client
 - **B.** A pass rate per client, and the count of failed prompts for each
-- **C.** The expected tool per prompt, with pass or fail from a run in Claude
+- **C.** The expected tool per prompt, with pass or fail from a run in OpenCode (Claude)
 - **D.** The result in each client per prompt, with a note on how it looked
 
 **6.** The brief says "one large retailer requires its own database". Which design answers it with least change to the tools? *Choose one.*
@@ -219,14 +219,14 @@ Help me write CLIENT.md for a real small business, or a classmate playing one: d
 **7.** A student writes `CLIENT.md` with discovery notes, a proposal and a price. What else must it include to support a handover? *Choose one.*
 
 - **A.** An architecture diagram of every Cloudflare binding
-- **B.** A recorded demo of each tool working in Claude
+- **B.** A recorded demo of each tool working in OpenCode (Claude)
 - **C.** The client's acceptance tests, with their results
 - **D.** A list of every technology the student considered and rejected
 
-**8.** Deep into a long capstone session, Claude Code's context is nearly full and it starts losing track of earlier decisions. The learner wants to keep working on the same task. What should they do? *Choose one.*
+**8.** Deep into a long capstone session, OpenCode (Claude Code)'s context is nearly full and it starts losing track of earlier decisions. The learner wants to keep working on the same task. What should they do? *Choose one.*
 
 - **A.** Run `/clear`, which empties the context but carries over a summary of the decisions
-- **B.** Keep going, since Claude Code holds the whole session in its context window anyway
+- **B.** Keep going, since OpenCode (Claude Code) holds the whole session in its context window anyway
 - **C.** Start a new session and paste the full transcript in, so that nothing is left out
 - **D.** Run `/compact` with what to keep, and write lasting decisions into `NOTES.md`
 
@@ -255,7 +255,7 @@ Help me write CLIENT.md for a real small business, or a classmate playing one: d
 
 - **A.** The Worker, each store and what it holds, the tenant boundary, sign-in and the fallbacks
 - **B.** The folder tree of the project, with each source file and the tests that cover each one
-- **C.** Only the parts the client will see: Claude, ChatGPT and the widgets that appear in them
+- **C.** Only the parts the client will see: OpenCode (Claude), ChatGPT and the widgets that appear in them
 - **D.** Every Cloudflare product, including ones the capstone doesn't use, to show the options
 
 **13.** A requirement says, "Reorders over a set amount need a manager's approval, which may take days." Which piece fits? *Choose one.*
@@ -332,7 +332,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `VERIFICATION.md` covers all four levels of [verification](../docs/agentic-app-verification.md) for the commit you tag, with its oracle cases taken from the client's acceptance tests
 - [ ] CLIENT.md has the discovery notes, proposal, price, demo feedback and acceptance test results
 - [ ] Project defence recorded (up to ten minutes: it works, one tool end to end, one tenant-isolation decision, one change you made; see [SUBMITTING.md](../SUBMITTING.md#10-defend-your-project)) and its link added to this step's NOTES.md
-- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing at least three different screens chosen from intent in **Claude** and **ChatGPT**
+- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing at least three different screens chosen from intent in **OpenCode (Claude)** and **ChatGPT**
 - [ ] NOTES.md starts with this step's live `/mcp` URL
 - [ ] A demo video of up to three minutes is recorded, and its link is in NOTES.md
 - [ ] **Required reading:** you read [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/) and the three pages after it, and `NOTES.md` says in a short paragraph which service you would sell first, to whom, and at what price per result

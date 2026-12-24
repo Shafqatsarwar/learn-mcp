@@ -70,13 +70,13 @@ All in `step-24-timed-practice/`:
 - [Step 23](../step-23-revise-weak-domains/), at least three days after your step 22 sitting
 - The scorer from [step 22](../step-22-know-the-exam/), with its tests passing
 
-## Build it with Claude Code
+## Build it with OpenCode (Claude Code)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then check and commit as each instruction says.
 
-Claude helps you plan, extend your scorer and read your results, but it never sees a sample exam question, and sees a mock question only inside a timed sitting in the practice-questions skill (instruction 6). During every sample exam sitting, close every AI app and your code.
+OpenCode (Claude) helps you plan, extend your scorer and read your results, but it never sees a sample exam question, and sees a mock question only inside a timed sitting in the practice-questions skill (instruction 6). During every sample exam sitting, close every AI app and your code.
 
-**1. Sync your fork in GitHub Desktop, pull, and start a new thread for this step in your bootcamp's Claude project.**
+**1. Sync your fork in GitHub Desktop, pull, and start a new thread for this step in your bootcamp's OpenCode (Claude) project.**
 
 ```text
 Create step-24-timed-practice/work/mock/, step-24-timed-practice/work/mock-b/ and an empty NOTES.md in step-24-timed-practice/. Don't open, read or summarize step-24-timed-practice/mock/ or mock-b/ at any point in this thread: those are exams I haven't sat yet. Don't edit any README.md.
@@ -92,7 +92,7 @@ Read step-24-timed-practice/work/exam-plan.md, step-23-revise-weak-domains/work/
 
 **4. Check the gate, and sit again if you need to.** Look at your two latest sittings. If both are 85 percent or better overall and no domain is below 75 percent, you have met the gate: go on to instruction 5. If not, find the domain that held you back and the lessons the results page names, revise them as in [step 23](../step-23-revise-weak-domains/) (a fault drill on each weak objective), write what you revised in `trend.md`, wait at least three days, and sit again (`sitting-3.png`, and so on). Never copy an exam question into an AI chat.
 
-**5. Teach the scorer to mark a mock.** Before you sit a mock, extend your step 22 scorer so it can mark one without you or Claude reading its keys:
+**5. Teach the scorer to mark a mock.** Before you sit a mock, extend your step 22 scorer so it can mark one without you or OpenCode (Claude) reading its keys:
 
 ```text
 Extend step-22-know-the-exam/scorer/ with a "mock" command: given a folder such as step-24-timed-practice/mock/ and an answer file such as step-24-timed-practice/work/mock/my-answers.md (one line per question, such as "12. B"), it reads the folder's answers.md (each answer starts "**N. K.**" and names "Domain d"), and writes the given review.md with my score overall, a table by domain, and the numbers and book links of the questions I missed, without printing any question or key text. Write the tests first, with a small fixture of your own; don't open the real mock files to build or test it. Show me the plan first.
@@ -179,17 +179,17 @@ Check every figure it quotes against your screenshots and `review.md` files. In 
 - **C.** Questions in a second language, so the embeddings are tested more
 - **D.** Questions copied from the policies word for word, to test exact matches
 
-**9.** A test fails with a long stack trace. A learner pastes all of it into Claude and asks it to "fix everything". What should they read first? *Choose one.*
+**9.** A test fails with a long stack trace. A learner pastes all of it into OpenCode (Claude) and asks it to "fix everything". What should they read first? *Choose one.*
 
 - **A.** The last line of the trace, because it shows the oldest call that started the problem
 - **B.** The error message plus the first frame in their own code, to see what failed where
 - **C.** The full trace from top to bottom, so nothing in it is missed
 - **D.** The test's name only, because it says which feature is broken
 
-**10.** A learner wants Claude Code to add a discount rule. What does the tests-first loop ask them to do before Claude writes the code? *Choose one.*
+**10.** A learner wants OpenCode (Claude Code) to add a discount rule. What does the tests-first loop ask them to do before OpenCode (Claude) writes the code? *Choose one.*
 
 - **A.** Write a failing test that states the rule, and have the agent pass it
-- **B.** Ask Claude Code to write both the code and its tests, then read the tests
+- **B.** Ask OpenCode (Claude Code) to write both the code and its tests, then read the tests
 - **C.** Write the code by hand first, then ask the agent to add tests for it
 - **D.** Deploy the change to staging first, then test it by hand in the chat
 

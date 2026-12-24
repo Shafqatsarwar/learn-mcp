@@ -58,4 +58,4 @@ A choose-two answer is written `**N. A, D.**`.
 
 ## Before the first question
 
-Run `validate` on the folder (`--mock` for a mock). If it says NOT READY, fix every problem in the files and run it again. Then tell the learner: how many questions, that they are Claude-written with keys not checked by an expert, and that a key they doubt is worth checking against its lesson.
+Run `validate` on the folder (`--mock` for a mock). If it says NOT READY, fix every problem in the files and run it again. Then tell the learner: how many questions, that they are OpenCode (Claude)-written with keys not checked by an expert, and that a key they doubt is worth checking against its lesson.

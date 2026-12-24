@@ -2,7 +2,7 @@
 
 **Steps:** [Step 19](../../step-19-generative-ui-dashboard/README.md), [Step 20](../../step-20-billing-and-distribution/README.md) · **3 hours** · [week by week](README.md) · [the semester timetable](../semester-edition.md)
 
-**The job.** Stockroom's customers' managers don't want to learn a dashboard: they want to ask "how did we do last quarter?" and get the right screen. That is the feature Stockroom will sell on, so you also make it chargeable. In step 19 the model composes a screen from approved parts. In step 20 you add plans and payment with Stripe in test mode, usage limits on every call, and the materials for Claude's and ChatGPT's directories. The checking you learn: try to trick your own billing (a non-admin upgrade, another company's session, a duplicate event, a burst of calls) and prove each attempt fails.
+**The job.** Stockroom's customers' managers don't want to learn a dashboard: they want to ask "how did we do last quarter?" and get the right screen. That is the feature Stockroom will sell on, so you also make it chargeable. In step 19 the model composes a screen from approved parts. In step 20 you add plans and payment with Stripe in test mode, usage limits on every call, and the materials for OpenCode (Claude)'s and ChatGPT's directories. The checking you learn: try to trick your own billing (a non-admin upgrade, another company's session, a duplicate event, a burst of calls) and prove each attempt fails.
 
 > This page is your workspace for the class: start here, work down it, and tick the boxes at the end. Every prompt you need today is below, copied from the steps; the step READMEs stay the reference for the reading, the full checklists and anything this page doesn't cover.
 
@@ -13,15 +13,15 @@
 - **Step 19:** [20.10 Should the AI design the screen?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/screens-the-ai-designs/), [20.15 How do the pieces fit together?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-the-pieces-fit/), [20.4 Who does a click act as?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/who-a-click-acts-as/), [20.7 What if the data holds page code?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/untrusted-text-on-the-screen/), [Lab 20b, a full interactive app](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/lab-review-workspace/).
 - **Step 20:** [17.9 How do you charge for a connector?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/charging-for-a-connector/), [20.15 How do the pieces fit together?, "Where does the check of who has paid go?"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-the-pieces-fit/#where-does-the-check-of-who-has-paid-go), [17.5 When is a connector worth writing?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/built-in-custom-skill-or-connector/), [20.16 How do today's products do this?, "Product reference"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-todays-tools-realize-it/#product-reference), [MCP Apps field guide F2, The interactive-connector checklist](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/field-guide-mcp-apps/#f2-the-interactive-connector-checklist).
 
-**New words:** **intent over navigation**, the user says what they want, and the model chooses and fills the screen; **approved parts**, a library of small widgets the model composes a screen from, each part checked by the server; **plan check on every call**, every tool call checked against the company's plan and usage before it runs; **usage metering**, counting each company's calls, here in a Durable Object named from the company; **webhook**, a call Stripe makes to your server when a payment changes, verified by its signature; **directory review**, what Claude's and ChatGPT's directories check before they list a server.
+**New words:** **intent over navigation**, the user says what they want, and the model chooses and fills the screen; **approved parts**, a library of small widgets the model composes a screen from, each part checked by the server; **plan check on every call**, every tool call checked against the company's plan and usage before it runs; **usage metering**, counting each company's calls, here in a Durable Object named from the company; **webhook**, a call Stripe makes to your server when a payment changes, verified by its signature; **directory review**, what OpenCode (Claude)'s and ChatGPT's directories check before they list a server.
 
 **By the end of this class, you can:**
 
 - build a dashboard where the model composes the screen from approved widgets and fills it with live Neon data, scoped to the caller's company
 - add Stripe plans in test mode, verify webhooks, and check every call against the company's plan and usage
-- prove the billing can't be tricked, and prepare the directory submissions for Claude and ChatGPT
+- prove the billing can't be tricked, and prepare the directory submissions for OpenCode (Claude) and ChatGPT
 
-**Have open:** your Claude project (a new thread for each step), GitHub Desktop, a terminal for secrets, the MCP Inspector, claude.ai or Claude Desktop, the Neon console and Stripe's dashboard in test mode.
+**Have open:** your OpenCode (Claude) project (a new thread for each step), GitHub Desktop, a terminal for secrets, the MCP Inspector, claude.ai or Claude Desktop, the Neon console and Stripe's dashboard in test mode.
 
 **What you'll make** (some of it is finished at home):
 
@@ -31,7 +31,7 @@ A complete, deployed sales-insights server where the dashboard is generated from
 
 *Step 20: Billing and Distribution: Charging for Your Server and Listing It*
 
-Three plans stored in Neon, a Stripe Checkout link and webhook handler that update the company's plan, per-plan monthly limits counted per company in a Durable Object named from the company ID and checked on every tool call, a `get_my_plan` tool and widget that show usage and an upgrade link that opens Stripe outside the chat, and a `DISTRIBUTION.md` with the completed directory checklist and the submission materials for Claude and ChatGPT.
+Three plans stored in Neon, a Stripe Checkout link and webhook handler that update the company's plan, per-plan monthly limits counted per company in a Durable Object named from the company ID and checked on every tool call, a `get_my_plan` tool and widget that show usage and an upgrade link that opens Stripe outside the chat, and a `DISTRIBUTION.md` with the completed directory checklist and the submission materials for OpenCode (Claude) and ChatGPT.
 
 ## The plan for the 3 hours
 
@@ -57,7 +57,7 @@ Today: instructions 1 to 4, in this order. The [step itself](../../step-19-gener
 
 > 🏬 **Stockroom's ask:** Stockroom's customers' managers don't want to learn a dashboard. They want to ask "how did we do last quarter?" and get the right screen. This is the feature Stockroom will sell on.
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 18 code into `step-19-generative-ui-dashboard/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 18 code into `step-19-generative-ui-dashboard/`.**
 
 ```text
 Copy my step-18 code into step-19-generative-ui-dashboard/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-19 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -87,9 +87,9 @@ Today: instructions 1 to 3, in this order. The [step itself](../../step-20-billi
 
 > 🧭 **Work with the [Panaversity AI Method](../panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
-> 🏬 **Stockroom's ask:** Stockroom needs revenue: a plan for each customer company, usage limits that protect its costs, and listings in Claude's and ChatGPT's directories so new customers can find it.
+> 🏬 **Stockroom's ask:** Stockroom needs revenue: a plan for each customer company, usage limits that protect its costs, and listings in OpenCode (Claude)'s and ChatGPT's directories so new customers can find it.
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 19 code into `step-20-billing-and-distribution/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 19 code into `step-20-billing-and-distribution/`.**
 
 ```text
 Copy my step-19 code into step-20-billing-and-distribution/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-20 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -116,7 +116,7 @@ Your buddy plays the owner of one of Stockroom's customers; present your three p
 Tick each box before you leave. A box you can't tick is the first thing you do at home.
 
 - [ ] Every dashboard intent and widget is scoped to the caller's company
-- [ ] Two different intents produce two different dashboards in Claude
+- [ ] Two different intents produce two different dashboards in OpenCode (Claude)
 - [ ] Stripe runs in test mode only
 - [ ] The work-checker skill has checked each step you worked on (`Use the work-checker skill to check my step NN before I commit.`)
 - [ ] Today's work committed and pushed in GitHub Desktop
@@ -129,7 +129,7 @@ Plan about 10 to 15 hours. This is the heaviest week: finish step 20 before anyt
 
 **1. Finish the work.** Step 19: instruction 5 (evaluate) and instruction 6 (reflect and polish) in both clients, screenshots, tag `step-19-done` and push. Step 20: the [business-value sheet](../student-guide.md#the-business-value-sheet) in `NOTES.md`, instruction 4 (the plan on every call), instruction 5 (the billing tests), instruction 6 (the directory materials), instruction 7 (deploy and test), screenshots, tag `step-20-done` and push; then, if there is time, read step 21's brief and choose your client (it can wait for class 14).
 
-**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
+**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then OpenCode (Claude) tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
 
 ```text
 Practice questions for class 13.
@@ -144,7 +144,7 @@ Use the practice-questions skill for the book's questions for step 20.
 
 **3. Your notes and reflection.** Fill in each step's `NOTES.md` ([the layout](../notes-template.md)): the live `/mcp` URL first, your route and your hours, what the step asks for in it, and your reflection last: what you learned, what was hard and how you got past it, and what you will learn next on your own.
 
-**4. Check each step before you commit it,** in that step's thread in your Claude project. Fix what it lists, then commit, tag the finished step `step-NN-done` and push in GitHub Desktop:
+**4. Check each step before you commit it,** in that step's thread in your OpenCode (Claude) project. Fix what it lists, then commit, tag the finished step `step-NN-done` and push in GitHub Desktop:
 
 ```text
 Use the work-checker skill to check my step 19 before I commit.
@@ -153,7 +153,7 @@ Use the work-checker skill to check my step 20 before I commit.
 
 **5. Read for the next class:** the lessons under **Before class** on [class 14](class-14.md)'s page.
 
-**Claude plan:** Claude Pro (Claude Code). Stripe in test mode is free; never use live keys. You don't have to submit to the directories. **Free route:** prove the usage limit with a local test of concurrent calls (for example 20 calls at once against a limit of 10).
+**OpenCode (Claude) plan:** Claude Pro (OpenCode). Stripe in test mode is free; never use live keys. You don't have to submit to the directories. **Free route:** prove the usage limit with a local test of concurrent calls (for example 20 calls at once against a limit of 10).
 
 ---
 

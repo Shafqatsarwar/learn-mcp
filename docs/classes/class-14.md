@@ -2,7 +2,7 @@
 
 **Steps:** [Step 21](../../step-21-capstone-mcp-app/README.md) · **3 hours** · [week by week](README.md) · [the semester timetable](../semester-edition.md)
 
-**The job.** This time you don't extend the sales server. You start Stockroom's next product, an AI-native inventory and purchasing app, from a brief instead of ready-made prompts, or you bring a client of your own. You design the architecture first, decide which extras the client really needs and what each costs to run, build on a clean base, ship, evaluate, price it and hand it over. The capstone grades your judgment, not how many technologies you use. The checking you learn: the client's acceptance tests and the cross-tenant suite decide when it is done, not Claude.
+**The job.** This time you don't extend the sales server. You start Stockroom's next product, an AI-native inventory and purchasing app, from a brief instead of ready-made prompts, or you bring a client of your own. You design the architecture first, decide which extras the client really needs and what each costs to run, build on a clean base, ship, evaluate, price it and hand it over. The capstone grades your judgment, not how many technologies you use. The checking you learn: the client's acceptance tests and the cross-tenant suite decide when it is done, not OpenCode (Claude).
 
 > This page is your workspace for the class: start here, work down it, and tick the boxes at the end. Every prompt you need today is below, copied from the steps; the step READMEs stay the reference for the reading, the full checklists and anything this page doesn't cover.
 
@@ -20,13 +20,13 @@
 - build, secure, evaluate and ship a complete multi-tenant MCP app on a clean base
 - validate it with a client, price it, hand it over, and defend it
 
-**Have open:** your Claude project (a new thread for each step), GitHub Desktop, a terminal for secrets, the MCP Inspector, claude.ai or Claude Desktop, the Neon console and Stripe's dashboard in test mode.
+**Have open:** your OpenCode (Claude) project (a new thread for each step), GitHub Desktop, a terminal for secrets, the MCP Inspector, claude.ai or Claude Desktop, the Neon console and Stripe's dashboard in test mode.
 
 **What you'll make** (some of it is finished at home):
 
 *Step 21: Capstone: A Complete MCP App for a Real Client*
 
-**Stockroom Inventory**: Stockroom's next product, an AI-native inventory and purchasing app for the same small distributors and retailers. Their staff run the stockroom by asking Claude or ChatGPT, and the right screen appears in the chat. You may pick another client and domain instead (for example a clinic's appointments or a contractor's jobs), as long as your product meets this table. Build every **Core** row. Then pick at least two **Extra** rows that your client needs, and for each one write in NOTES.md the need, why something simpler isn't enough, and what it costs to run. For each extra you leave out, write one line on why the client doesn't need it.
+**Stockroom Inventory**: Stockroom's next product, an AI-native inventory and purchasing app for the same small distributors and retailers. Their staff run the stockroom by asking OpenCode (Claude) or ChatGPT, and the right screen appears in the chat. You may pick another client and domain instead (for example a clinic's appointments or a contractor's jobs), as long as your product meets this table. Build every **Core** row. Then pick at least two **Extra** rows that your client needs, and for each one write in NOTES.md the need, why something simpler isn't enough, and what it costs to run. For each extra you leave out, write one line on why the client doesn't need it.
 
 | Requirement | Core or extra | Stockroom feature | Technology (step) |
 | --- | --- | --- | --- |
@@ -51,7 +51,7 @@
 | Production | Core | Staging and production environments, CI/CD and a release checklist with rollback | Deploy and test (18) |
 | A price | Core | A monthly price with the Cloudflare and Neon costs behind it, in CLIENT.md and NOTES.md | Billing and distribution (20) |
 | Self-serve plans and billing | Extra | Plans per company with usage limits checked on every call, and Stripe test-mode checkout, for a product sold to many companies (a bespoke build for one client is usually invoiced instead) | Billing and distribution (20) |
-| Directory listing | Extra | A directory submission pack, for a product that customers should find in Claude's and ChatGPT's directories | Billing and distribution (20) |
+| Directory listing | Extra | A directory submission pack, for a product that customers should find in OpenCode (Claude)'s and ChatGPT's directories | Billing and distribution (20) |
 
 ## The plan for the 3 hours
 
@@ -76,7 +76,7 @@ Today: instructions 1 to 4, in this order. The [step itself](../../step-21-capst
 
 > 🏬 **Stockroom's ask:** Stockroom's sales assistant is selling, and its customers now want inventory and purchasing too. This time Stockroom hands you a brief instead of prompts. (You may bring a client of your own instead.)
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 20 code into `step-21-capstone-mcp-app/` as a starting skeleton.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 20 code into `step-21-capstone-mcp-app/` as a starting skeleton.**
 
 ```text
 Copy my step-20 code into step-21-capstone-mcp-app/ so I can build on it. Copy only the source and config files: skip README.md (this folder already has the bootcamp's README, which must not change), NOTES.md, node_modules/, .cloudflare/, .wrangler/, dist/ and .dev.vars. Then rename the Worker in cloudflare.config.ts to learn-mcp-step-21 so it deploys alongside my earlier steps instead of replacing them, run npm install, and confirm the project still builds. Don't change any features yet.
@@ -106,7 +106,7 @@ The instructor gives you an unexpected client requirement. In 15 minutes, write 
 
 ### 🎙️ Defence rehearsal
 
-In pairs, take turns: show it working, follow one tool from its input schema through the tenant context to the data and back, explain one tenant-isolation decision, and name one change you made to what Claude proposed ([SUBMITTING, section 10](../../SUBMITTING.md#10-defend-your-project)). Your partner asks one question a grader would. You record the real defence at home, in one take.
+In pairs, take turns: show it working, follow one tool from its input schema through the tenant context to the data and back, explain one tenant-isolation decision, and name one change you made to what OpenCode (Claude) proposed ([SUBMITTING, section 10](../../SUBMITTING.md#10-defend-your-project)). Your partner asks one question a grader would. You record the real defence at home, in one take.
 
 ## Done today when
 
@@ -126,7 +126,7 @@ Plan about 19 to 29 hours, over two to three weeks. Short of time? See [what to 
 
 **1. Finish the work.** Step 21: the business-value sheet and the customer adoption plan in `CLIENT.md`, the rest of instruction 4 and instructions 5 to 9, the demo video, the required reading and its paragraph, a second AI's review, **the defence**, screenshots, tag `step-21-done` and push. The capstone takes more than a week: plan two to three weeks at home.
 
-**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
+**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then OpenCode (Claude) tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
 
 ```text
 Practice questions for class 14.
@@ -140,7 +140,7 @@ Use the practice-questions skill for the book's questions for step 21.
 
 **3. Your notes and reflection.** Fill in each step's `NOTES.md` ([the layout](../notes-template.md)): the live `/mcp` URL first, your route and your hours, what the step asks for in it, and your reflection last: what you learned, what was hard and how you got past it, and what you will learn next on your own.
 
-**4. Check each step before you commit it,** in that step's thread in your Claude project. Fix what it lists, then commit, tag the finished step `step-NN-done` and push in GitHub Desktop:
+**4. Check each step before you commit it,** in that step's thread in your OpenCode (Claude) project. Fix what it lists, then commit, tag the finished step `step-NN-done` and push in GitHub Desktop:
 
 ```text
 Use the work-checker skill to check my step 21 before I commit.
@@ -150,7 +150,7 @@ Use the work-checker skill to check my step 21 before I commit.
 
 **6. Submit milestone 6,** last, once everything above is committed, tagged and pushed: update the [form](https://forms.gle/u1m8F7UjDJxk3J9M6) with your fork's URL, `21` as the last step you completed and step 21's live `/mcp` URL, and your defence video's link ([SUBMITTING, section 8](../../SUBMITTING.md#8-submit-your-work)).
 
-**Claude plan:** Claude Pro (Claude Code), plus whatever your extras need (most fit the free plans). **Free route:** name every paid feature you leave out and its free substitute in `NOTES.md`, as Quratulain did when she replaced a live broker connection with a CSV import.
+**OpenCode (Claude) plan:** Claude Pro (OpenCode), plus whatever your extras need (most fit the free plans). **Free route:** name every paid feature you leave out and its free substitute in `NOTES.md`, as Quratulain did when she replaced a live broker connection with a CSV import.
 
 ---
 

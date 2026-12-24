@@ -60,7 +60,7 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 - **C.** An error code such as E_VALIDATION, and its meaning documented in the tool's description
 - **D.** An HTTP 400 status code, so the client knows the request itself was malformed
 
-**9.** A developer asks Claude Code to fix a failing test. The agent changes the test's expected value to match the code. The test now passes. What should the developer have required? *Choose one.*
+**9.** A developer asks OpenCode (Claude Code) to fix a failing test. The agent changes the test's expected value to match the code. The test now passes. What should the developer have required? *Choose one.*
 
 - **A.** That the agent never touch any test file, under any circumstances
 - **B.** That changing an existing test needs a stated reason and a reviewer
@@ -74,7 +74,7 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 - **C.** Add the CDN to a Content-Security-Policy meta tag in the widget HTML
 - **D.** Proxy the CDN through the MCP server's own origin at /static
 
-**11.** A script gives Claude its own tools through the API. It treats every response as the final answer, but some responses have `stop_reason: "tool_use"` and no useful text. What is missing? *Choose one.*
+**11.** A script gives OpenCode (Claude) its own tools through the API. It treats every response as the final answer, but some responses have `stop_reason: "tool_use"` and no useful text. What is missing? *Choose one.*
 
 - **A.** A larger `max_tokens` value, so the model writes its answer instead of a call
 - **B.** Setting `tool_choice` to `none` after the first call, so text comes back
@@ -92,7 +92,7 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 
 - **A.** Switch from cursor to offset pagination, which is simpler to get right
 - **B.** Add logging of each page's first and last IDs, and watch production
-- **C.** Ask Claude to review the pagination code and apply the fix it suggests
+- **C.** Ask OpenCode (Claude) to review the pagination code and apply the fix it suggests
 - **D.** Write a failing test that shows the missing order, then fix the code
 
 **14.** After a deploy, `list_orders` jumps from 200 ms to 4 seconds, but only for one large company. What should the developer do first? *Choose one.*
@@ -137,7 +137,7 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 - **C.** A rule in the README telling the agent that deploys are for humans only
 - **D.** Make the skill one the user starts by command, not one the agent may pick
 
-**20.** A migration project will take Claude Code three days of sessions. Each morning, the agent starts with no memory of yesterday. How should the team carry the work across days? *Choose one.*
+**20.** A migration project will take OpenCode (Claude Code) three days of sessions. Each morning, the agent starts with no memory of yesterday. How should the team carry the work across days? *Choose one.*
 
 - **A.** Keep a progress file the agent updates at the end, reading it at the start
 - **B.** Leave one session open for all three days, so nothing is ever forgotten
@@ -228,7 +228,7 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 - **C.** A widget and text, each with the same single number in it
 - **D.** A widget with an edit form, so the user can change it
 
-**33.** Claude Code asks permission every time it runs `npm test`, which slows the developer down. They never want it to run `npm run deploy` without asking. What is the best setup? *Choose one.*
+**33.** OpenCode (Claude Code) asks permission every time it runs `npm test`, which slows the developer down. They never want it to run `npm run deploy` without asking. What is the best setup? *Choose one.*
 
 - **A.** Allow every command, and add a line to the rules file saying never to deploy
 - **B.** Set the default mode to accept edits, which covers running the tests
@@ -284,7 +284,7 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 - **C.** A mid-tier model with extended thinking and a retry for the hard edge cases
 - **D.** The smallest, fastest model that passes the eval set for this task
 
-**41.** A developer asks Claude Code to move every tool in a 20-file server to a new folder layout. They want to see and agree the approach before any file changes. What should they do? *Choose one.*
+**41.** A developer asks OpenCode (Claude Code) to move every tool in a 20-file server to a new folder layout. They want to see and agree the approach before any file changes. What should they do? *Choose one.*
 
 - **A.** Let it start editing, and press undo on any file they don't like afterwards
 - **B.** Run it in a git worktree, and review the full diff once it has finished
@@ -326,14 +326,14 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 - **C.** Deploy only from the main branch after merge, once the required checks pass
 - **D.** Deploy from CI on every push to any branch, once the tests have passed
 
-**47.** A developer wants Claude to fix a CSS bug in a widget while a long database migration task runs in another session. Both touch the same repository. What keeps them from clashing? *Choose one.*
+**47.** A developer wants OpenCode (Claude) to fix a CSS bug in a widget while a long database migration task runs in another session. Both touch the same repository. What keeps them from clashing? *Choose one.*
 
 - **A.** Run both in one session, so the agent can see all the changes together
 - **B.** Run both, and fix any clashes by hand once both of the tasks have finished
 - **C.** Give each task its own thread, with its own working copy or branch
 - **D.** Pause the migration task each time the CSS session needs to save a file
 
-**48.** A support agent asks Claude about a customer, and the model calls `get_customer`. The tool returns the customer's date of birth and full address, which the support agent doesn't need. What principle applies? *Choose one.*
+**48.** A support agent asks OpenCode (Claude) about a customer, and the model calls `get_customer`. The tool returns the customer's date of birth and full address, which the support agent doesn't need. What principle applies? *Choose one.*
 
 - **A.** Return only what the task needs, keeping private data out of chat
 - **B.** Return every field, but mask the private ones as partly hidden text
@@ -368,7 +368,7 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 - **C.** In a skill, which loads only when the month-end close is the task
 - **D.** In a docs file imported with `@` from the rules file at the top
 
-**53.** A team adds an eval script that sends 30 prompts to Claude with the connector attached, on every pull request. What should each eval case check? *Choose one.*
+**53.** A team adds an eval script that sends 30 prompts to OpenCode (Claude) with the connector attached, on every pull request. What should each eval case check? *Choose one.*
 
 - **A.** That the eval run stayed under a token budget and a time limit, to catch bloated tools
 - **B.** That each final answer matches a saved reference answer word for word
@@ -389,7 +389,7 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 - **C.** Split the import into chunks, with each chunk streamed on its own connection
 - **D.** Run the import in `ctx.waitUntil`, and keep the stream for progress
 
-**56.** Fifty sales staff need shared tools over one sales database, from Claude on the web and from ChatGPT. One analyst also wants tools that read spreadsheets in a folder on her laptop, and company policy says those files must not leave her machine. Which design fits? *Choose one.*
+**56.** Fifty sales staff need shared tools over one sales database, from OpenCode (Claude) on the web and from ChatGPT. One analyst also wants tools that read spreadsheets in a folder on her laptop, and company policy says those files must not leave her machine. Which design fits? *Choose one.*
 
 - **A.** A remote server for the shared tools, plus a local server for her laptop files
 - **B.** One local stdio server for everyone, packaged as an MCPB bundle for installing
@@ -424,7 +424,7 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 - **C.** Testing it in ChatGPT, including theming and the text-only fallback
 - **D.** Checking the MCP Apps client matrix, which lists ChatGPT as supported
 
-**61.** A developer tests a local server with the MCP Inspector. This step added OAuth sign-in with Better Auth. The Inspector connects, but calling `create_note` returns 401 Unauthorized. The step's checklist says local tests must use the same sign-in path that Claude will use. What should the developer do? *Choose one.*
+**61.** A developer tests a local server with the MCP Inspector. This step added OAuth sign-in with Better Auth. The Inspector connects, but calling `create_note` returns 401 Unauthorized. The step's checklist says local tests must use the same sign-in path that OpenCode (Claude) will use. What should the developer do? *Choose one.*
 
 - **A.** Call the tool with curl, using a token copied from a browser session
 - **B.** Run the Inspector's OAuth flow, so its calls carry a real access token
@@ -433,7 +433,7 @@ This mock uses the eight domains of the CCDV-F 1.1 exam guide in the same number
 
 **62.** A team must decide whether a client's assistant should read policy PDFs directly in each chat or through a search tool on their server. Policies change monthly and many AI apps need them. What fits? *Choose one.*
 
-- **A.** Upload the PDFs to each Claude project's knowledge for the whole team
+- **A.** Upload the PDFs to each OpenCode (Claude) project's knowledge for the whole team
 - **B.** A search tool on the server, giving every AI app the same cited answers
 - **C.** A skill per AI app with the policy summaries, updated every month
 - **D.** Policy PDFs as resources, which each app attaches to the chat when needed

@@ -18,9 +18,9 @@
 
 - protect the server with OAuth sign-in through Better Auth, with users and sessions in D1
 - give every user a company and a role, and build every note key from the company and user in the verified token, never from tool input
-- sign in from Claude and ChatGPT, run a security review, and defend one tool and one tenant-isolation decision in your own words
+- sign in from OpenCode (Claude) and ChatGPT, run a security review, and defend one tool and one tenant-isolation decision in your own words
 
-**Have open:** your Claude project (a new thread for each step), GitHub Desktop, a terminal for secrets, the MCP Inspector and claude.ai or Claude Desktop.
+**Have open:** your OpenCode (Claude) project (a new thread for each step), GitHub Desktop, a terminal for secrets, the MCP Inspector and claude.ai or Claude Desktop.
 
 **What you'll make** (some of it is finished at home):
 
@@ -36,7 +36,7 @@ The notes server from steps 2 and 3, now behind sign-in. Every user belongs to a
 | 0:15 | Copy, plan the auth, create the D1 database | Instructions 1 to 3 | The plan names where the company comes from |
 | 0:55 | Configure Better Auth and protect `/mcp` | Instructions 4 and 5 | `/mcp` answers 401 without a token |
 | 1:35 | Per-user notes | Instruction 6 | Notes keys start with `org:<orgId>:user:<userId>` |
-| 2:00 | Deploy and sign in from Claude | Instruction 7 (Claude part) | You use your own notes after signing in |
+| 2:00 | Deploy and sign in from OpenCode (Claude) | Instruction 7 (OpenCode (Claude) part) | You use your own notes after signing in |
 | 2:20 | AI-free challenge, then a defence rehearsal in pairs | Below | You can trace one tool call aloud |
 | 2:50 | Check and commit | Done today when | Pushed |
 
@@ -52,7 +52,7 @@ Today: instructions 1 to 7, in this order. The [step itself](../../step-04-auth/
 
 > 🏬 **Stockroom's ask:** Stockroom sells to companies, not individuals. Each customer company's staff must sign in and see only their own notes, admins need more rights than members, and Stockroom's bigger prospects already ask whether their staff can sign in with their company accounts (SSO).
 
-**1. Start a new thread for this step in your bootcamp's Claude project, then copy your step 3 code into `step-04-auth/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, then copy your step 3 code into `step-04-auth/`.**
 
 ```text
 Copy my step-03 code into step-04-auth/ and set it up as a new step by following "Copying a step" in AGENTS.md, so it deploys as learn-mcp-step-04 with its own resources and my earlier steps keep working while they are graded. Before you create anything, list what you will copy, rename and create, and tell me anything I have to do by hand.
@@ -76,7 +76,7 @@ Tell me the cf commands to create a D1 database for auth (cf d1 create), then ad
 Set up Better Auth in the Worker with the D1 database, and enable what an MCP server needs to act as an OAuth-protected resource, including the discovery metadata clients look for. Add the organization plugin so every user belongs to a company with a role (member or admin), and create a personal company on a user's first sign-in. Explain each config option you set. Use Better Auth's MCP packages: mcp() from @better-auth/mcp (it is the OAuth server, so don't add oauthProvider() as well), cimd() from @better-auth/cimd for Client ID Metadata Documents, and the jwt() plugin. Keep Dynamic Client Registration only as the fallback the spec still allows, and tell me which one Claude and ChatGPT use when they connect. Once the plugins are set, generate the schema migrations for D1 with Better Auth's CLI, which is now the auth package (npx auth generate; the old @better-auth/cli package is deprecated), and apply them.
 ```
 
-> **If the Worker stops at startup with `ZodLazy is not a constructor`:** the bundle has ended up with two copies of Zod (one imported as `zod`, one as `zod/v4`). Ask Claude to alias `zod/v4` to `zod` in `vite.config.ts` (`resolve.alias`), and to explain why two copies of Zod broke the Worker.
+> **If the Worker stops at startup with `ZodLazy is not a constructor`:** the bundle has ended up with two copies of Zod (one imported as `zod`, one as `zod/v4`). Ask OpenCode (Claude) to alias `zod/v4` to `zod` in `vite.config.ts` (`resolve.alias`), and to explain why two copies of Zod broke the Worker.
 
 **5. Protect the MCP endpoint.**
 
@@ -96,7 +96,7 @@ Change the notes tools so each user only sees and changes their own notes, by pr
 List the cf workers secrets update commands for the needed secrets, which I run in my own terminal and paste each value into, then deploy with cf deploy once I say they're set, and give me a checklist for connecting and signing in from claude.ai, Claude Desktop and ChatGPT.
 ```
 
-> 💡 **Tip: test ChatGPT's sign-in on the deployed server.** ChatGPT identifies itself with a Client ID Metadata Document at `https://chatgpt.com/oauth/client.json`, which your auth server fetches. From `npm run dev` that fetch can get a bot-check page (HTTP 403) instead of the document, while the deployed Worker gets it fine. So you can try Claude locally, but test ChatGPT against your deployed `/mcp` URL.
+> 💡 **Tip: test ChatGPT's sign-in on the deployed server.** ChatGPT identifies itself with a Client ID Metadata Document at `https://chatgpt.com/oauth/client.json`, which your auth server fetches. From `npm run dev` that fetch can get a bot-check page (HTTP 403) instead of the document, while the deployed Worker gets it fine. So you can try OpenCode (Claude) locally, but test ChatGPT against your deployed `/mcp` URL.
 
 ### 🧠 AI-free challenge (20 minutes, every AI app closed)
 
@@ -104,7 +104,7 @@ On paper, trace one tool call on your own server: from the request's token, thro
 
 ### 🎙️ Defence rehearsal
 
-In pairs, take turns: show it working, follow one tool from its input schema through the tenant context to the data and back, explain one tenant-isolation decision, and name one change you made to what Claude proposed ([SUBMITTING, section 10](../../SUBMITTING.md#10-defend-your-project)). Your partner asks one question a grader would. You record the real defence at home, in one take.
+In pairs, take turns: show it working, follow one tool from its input schema through the tenant context to the data and back, explain one tenant-isolation decision, and name one change you made to what OpenCode (Claude) proposed ([SUBMITTING, section 10](../../SUBMITTING.md#10-defend-your-project)). Your partner asks one question a grader would. You record the real defence at home, in one take.
 
 ## Done today when
 
@@ -125,7 +125,7 @@ Plan about 3 to 5 hours, plus defence 1. Short of time? See [what to cut first](
 
 **1. Finish the work.** Step 04: signing in from ChatGPT (the rest of instruction 7), the security review (instruction 8), the optional single sign-on (instruction 9), a second AI's review, **the defence**, screenshots, tag `step-04-done` and push.
 
-**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then Claude tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
+**2. Practice questions,** in the **chat tab** of Claude Desktop with the practice-questions skill. Each is shown one at a time; answer it on your own first, then OpenCode (Claude) tells you if you were right, explains why, and answers your questions. At the end it gives you each step's `Practice:` line for its `NOTES.md`, which step 22's scorer reads.
 
 ```text
 Practice questions for class 3.
@@ -139,7 +139,7 @@ Use the practice-questions skill for the book's questions for step 04.
 
 **3. Your notes and reflection.** Fill in each step's `NOTES.md` ([the layout](../notes-template.md)): the live `/mcp` URL first, your route and your hours, what the step asks for in it, and your reflection last: what you learned, what was hard and how you got past it, and what you will learn next on your own.
 
-**4. Check each step before you commit it,** in that step's thread in your Claude project. Fix what it lists, then commit, tag the finished step `step-NN-done` and push in GitHub Desktop:
+**4. Check each step before you commit it,** in that step's thread in your OpenCode (Claude) project. Fix what it lists, then commit, tag the finished step `step-NN-done` and push in GitHub Desktop:
 
 ```text
 Use the work-checker skill to check my step 04 before I commit.
@@ -149,7 +149,7 @@ Use the work-checker skill to check my step 04 before I commit.
 
 **6. Submit milestone 1,** last, once everything above is committed, tagged and pushed: update the [form](https://forms.gle/u1m8F7UjDJxk3J9M6) with your fork's URL, `4` as the last step you completed and step 04's live `/mcp` URL, and your defence video's link ([SUBMITTING, section 8](../../SUBMITTING.md#8-submit-your-work)).
 
-**Claude plan:** Claude Pro (Claude Code). D1 is on Cloudflare's free plan (10 databases per account; delete a graded step's database when you need room). The optional single sign-on needs a free test identity provider, such as an Okta developer account. **Free route:** this is the hardest step for free models; split it into the four parts the Quratulain Zero-Cost AI Workflow names, and finish each before the next.
+**OpenCode (Claude) plan:** Claude Pro (OpenCode). D1 is on Cloudflare's free plan (10 databases per account; delete a graded step's database when you need room). The optional single sign-on needs a free test identity provider, such as an Okta developer account. **Free route:** this is the hardest step for free models; split it into the four parts the Quratulain Zero-Cost AI Workflow names, and finish each before the next.
 
 ---
 

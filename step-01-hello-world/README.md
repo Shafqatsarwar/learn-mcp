@@ -1,16 +1,16 @@
 # Step 01: Hello World: A Minimal Remote MCP Server on Cloudflare
 
-Build and deploy the smallest useful remote MCP server: two small tools, written in TypeScript, running on Cloudflare Workers, and connected to Claude and ChatGPT.
+Build and deploy the smallest useful remote MCP server: two small tools, written in TypeScript, running on Cloudflare Workers, and connected to OpenCode (Claude) and ChatGPT.
 
-> 🏬 **Stockroom's ask:** Meet your client. Throughout this bootcamp you work for **Stockroom**, a fictional startup that sells AI-native back-office software to small distributors and retailers, as its Forward Deployed Engineer (see [Your client: Stockroom](../README.md#your-client-stockroom)). Its first ask is small: Stockroom wants proof that its customers can reach a server of yours from Claude and ChatGPT before it pays for anything bigger. A live `/mcp` URL with two working tools is that proof.
+> 🏬 **Stockroom's ask:** Meet your client. Throughout this bootcamp you work for **Stockroom**, a fictional startup that sells AI-native back-office software to small distributors and retailers, as its Forward Deployed Engineer (see [Your client: Stockroom](../README.md#your-client-stockroom)). Its first ask is small: Stockroom wants proof that its customers can reach a server of yours from OpenCode (Claude) and ChatGPT before it pays for anything bigger. A live `/mcp` URL with two working tools is that proof.
 
-> 🎓 **In a class?** This step is part of **class 1 of 15**, with step 00. Open the [class 1 workspace](../docs/classes/class-01.md) for the day's plan and prompts. In class: instructions 1 to 7, as far as connecting in Claude. At home: the ChatGPT half of instruction 7, the screenshots, instruction 8. Studying on your own, or in the hackathon? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 1 of 15**, with step 00. Open the [class 1 workspace](../docs/classes/class-01.md) for the day's plan and prompts. In class: instructions 1 to 7, as far as connecting in OpenCode (Claude). At home: the ChatGPT half of instruction 7, the screenshots, instruction 8. Studying on your own, or in the hackathon? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 ## Learn first
 
 This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentfactory.panaversity.org/). Study these lessons from the book **before** you start building this step:
 
-- [12.1 From a chat to a coding agent](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/from-chat-to-coding-agent/). How to drive Claude Code to build the server.
+- [12.1 From a chat to a coding agent](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/from-chat-to-coding-agent/). How to drive OpenCode (Claude Code) to build the server.
 - [14.7 JSON and REST APIs](https://agentfactory.panaversity.org/building-ai-workers/structuring-programs/json-and-rest-apis/). MCP is JSON over HTTP, so you'll read a lot of requests and responses.
 - [17.1 How does an AI app ask a connector for help?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/mcp-in-one-picture/). Client, server, tool call and reply in one diagram.
 - [Field guide F1, Cloudflare from zero](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/field-guide-connectors/#f1-cloudflare-from-zero-and-running-the-servers-on-your-computer). What a Worker is and how to run one locally.
@@ -18,7 +18,7 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 
 **Optional reading.** Not required, and it adds nothing to the submission checklist:
 
-- [The AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) (Louis Claxton, Anthropic, August 2026; one vendor's view of its own products, not a study). It describes six stages, from plan to maintain, each ending in a file people review. Read its **Build** section now: ask Claude for a plan before it writes code, keep a short `CLAUDE.md` ("When Claude makes a mistake twice, the correction goes into CLAUDE.md"), and remember that skills are advice, so a rule that must always hold needs a check that blocks. Your fork already has a `CLAUDE.md` and skills in `.claude/skills/`, and step 17 adds the check that blocks. One difference: the playbook lets Claude work with fewer approvals, but here you approve each command and commit by hand in GitHub Desktop. The article doesn't change what you build.
+- [The AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) (Louis Claxton, Anthropic, August 2026; one vendor's view of its own products, not a study). It describes six stages, from plan to maintain, each ending in a file people review. Read its **Build** section now: ask OpenCode (Claude) for a plan before it writes code, keep a short `CLAUDE.md` ("When OpenCode (Claude) makes a mistake twice, the correction goes into CLAUDE.md"), and remember that skills are advice, so a rule that must always hold needs a check that blocks. Your fork already has a `CLAUDE.md` and skills in `.claude/skills/`, and step 17 adds the check that blocks. One difference: the playbook lets OpenCode (Claude) work with fewer approvals, but here you approve each command and commit by hand in GitHub Desktop. The article doesn't change what you build.
 
 **Official docs.** Keep these open while you build:
 
@@ -28,7 +28,7 @@ This bootcamp is the hands-on companion to [The AI Agent Factory](https://agentf
 - [MCP: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools). Tool names, descriptions and input schemas.
 - [MCP Inspector](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector). Testing your server before connecting a client.
 - [Cloudflare CLI: deploy your first Worker](https://developers.cloudflare.com/cf/get-started/first-worker/). Creating, running and deploying a Worker with `cf` and `cloudflare.config.ts`.
-- [Cloudflare CLI: use cf with coding agents](https://developers.cloudflare.com/cf/agents/). Signing in yourself, and how Claude finds the right `cf` command.
+- [Cloudflare CLI: use cf with coding agents](https://developers.cloudflare.com/cf/agents/). Signing in yourself, and how OpenCode (Claude) finds the right `cf` command.
 - [Cloudflare Workers: TypeScript](https://developers.cloudflare.com/workers/languages/typescript/). Worker types and `tsconfig.json` (with `cf`, the types come from `cf workers types`).
 - [Cloudflare: Model Context Protocol](https://developers.cloudflare.com/agents/model-context-protocol/). Cloudflare's guide to remote MCP servers.
 - [Cloudflare: MCP handler API (`createMcpHandler`)](https://developers.cloudflare.com/agents/model-context-protocol/apis/handler-api/). The stateless handler this bootcamp uses to serve `/mcp`. (The older `McpAgent` class is deprecated, so don't follow tutorials that use it.)
@@ -55,7 +55,7 @@ Everything else in this bootcamp builds on a server that is reachable over the i
 - Define your first tools, each with a name, description and typed input schema
 - Run the server locally and inspect it with the MCP Inspector
 - Deploy it to Cloudflare and get a public `/mcp` URL
-- Add the server once as a custom connector on your Claude account (it then works in claude.ai, Claude Desktop and the mobile apps), then in ChatGPT as a custom MCP server, and call the tool from a chat
+- Add the server once as a custom connector on your OpenCode (Claude) account (it then works in claude.ai, Claude Desktop and the mobile apps), then in ChatGPT as a custom MCP server, and call the tool from a chat
 
 ## What you will build
 
@@ -63,7 +63,7 @@ A server with a `greet` tool and a second `get_time` tool (so you see the model 
 
 ## Key concepts
 
-- **Hosts, clients and servers**: Claude or ChatGPT is the host. It runs an MCP client that connects to our server.
+- **Hosts, clients and servers**: OpenCode (Claude) or ChatGPT is the host. It runs an MCP client that connects to our server.
 - **Transports**: Remote servers speak Streamable HTTP. Local servers usually use stdio.
 - **Tools**: Functions the model can call, each described by a name, a description and a JSON Schema for its inputs.
 - **Capabilities on every request**: Since the 2026-07-28 spec there is no handshake when a client connects. Each request carries the protocol version and the client's capabilities in its `_meta`, and a client can ask the server what it supports with `server/discover`. New features, such as MCP Apps, Skills, Tasks and Events, arrive as optional *extensions* that both sides must declare.
@@ -85,21 +85,21 @@ A server with a `greet` tool and a second `get_time` tool (so you see the model 
 - [Step 00: Are You Ready? Readiness Check](../step-00-readiness-check/), passed or tested out
 - The tools and accounts listed in the [main README](../README.md#prerequisites)
 
-## Build it with Claude Code
+## Build it with OpenCode (Claude Code)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
-Every step is built with **Claude in a thread of your bootcamp's Claude project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what Claude proposes before you approve it, because understanding the code is the point. Claude never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
+Every step is built with **OpenCode (Claude) in a thread of your bootcamp's OpenCode (Claude) project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what OpenCode (Claude) proposes before you approve it, because understanding the code is the point. OpenCode (Claude) never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
 
-> 🛠️ **Claude runs the Cloudflare CLI, not you.** From this step on, Claude runs every `cf` command (`npx cf dev`, `npx cf deploy`) and you approve it. To learn each command, ask about it: [Let Claude Run the Cloudflare CLI](../docs/cloudflare-cli-with-your-agent.md) has the prompts, and its first one is worth pasting at the start of every thread.
+> 🛠️ **OpenCode (Claude) runs the Cloudflare CLI, not you.** From this step on, OpenCode (Claude) runs every `cf` command (`npx cf dev`, `npx cf deploy`) and you approve it. To learn each command, ask about it: [Let OpenCode (Claude) Run the Cloudflare CLI](../docs/cloudflare-cli-with-your-agent.md) has the prompts, and its first one is worth pasting at the start of every thread.
 
-**1. Start a new thread for this step in your bootcamp's Claude project, and make sure Claude plans before it writes code (the prompt asks it to). All code for this step goes in `step-01-hello-world/`.**
+**1. Start a new thread for this step in your bootcamp's OpenCode (Claude) project, and make sure OpenCode (Claude) plans before it writes code (the prompt asks it to). All code for this step goes in `step-01-hello-world/`.**
 
 ```text
 Use the build-mcp-server skill. I want a minimal remote MCP server in TypeScript, deployed to Cloudflare Workers over Streamable HTTP, with no auth yet. Serve /mcp with Cloudflare's stateless createMcpHandler (from agents/mcp/server) and MCP SDK v2, which is the @modelcontextprotocol/server package at the version agents lists as its peer dependency (never @modelcontextprotocol/sdk, which is v1), following the handler API docs linked in this step, not the deprecated McpAgent class. Create the handler once at module level, and give it a factory that builds a new McpServer and registers the tools on every request. Nothing about a request may be kept in module scope. Ask me any questions you need, then propose a plan and a file layout before writing code.
 ```
 
-**2. Approve the plan, then let Claude scaffold the project.**
+**2. Approve the plan, then let OpenCode (Claude) scaffold the project.**
 
 ```text
 Scaffold the project in step-01-hello-world/ with Cloudflare's CLI, cf 1.0 (npx cf init, choosing npm; if it asks a question you can't answer, stop and ask me): package.json, tsconfig, cloudflare.config.ts, vite.config.ts and the server entry point. Name the Worker learn-mcp-step-01 in cloudflare.config.ts and expose the MCP endpoint at /mcp. Pin TypeScript 7 and use it only to type-check (noEmit), because cf builds the code with Cloudflare's Vite plugin. In tsconfig, use moduleResolution "bundler" and isolatedModules, include .cloudflare/types, and list node in types (install @types/node). Set compatibilityDate in cloudflare.config.ts to today's date in UTC, with no nodejs_compat flag, because Node.js compatibility is on by default for dates from 2026-08-04. Add a typecheck script that runs cf workers types && tsc, and check that .cloudflare/ is git-ignored. Leave the existing README.md in that folder unchanged, because it belongs to the bootcamp. Explain each file in one or two sentences.
@@ -129,9 +129,9 @@ Add a test with Vitest and Cloudflare's Vitest plugin (@cloudflare/vitest-plugin
 Walk me through signing in with npx cf auth login (I'll approve it in the browser myself) and deploying this Worker with cf deploy. After deploying, tell me the exact MCP URL to use in clients.
 ```
 
-**7. Connect from Claude and ChatGPT. This part happens in their settings, not in Claude Code.**
+**7. Connect from OpenCode (Claude) and ChatGPT. This part happens in their settings, not in OpenCode (Claude Code).**
 
-In Claude you add the server once, under **Customize → Connectors**, and it then works in claude.ai, Claude Desktop and the mobile apps. Every step has a new URL, so you add one connector per step: the Free plan allows only one custom connector, so remove the previous step's first; on a paid plan, turn on only the step you are testing in each chat so the model doesn't call an older server's tools ([Anthropic: custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)).
+In OpenCode (Claude) you add the server once, under **Customize → Connectors**, and it then works in claude.ai, Claude Desktop and the mobile apps. Every step has a new URL, so you add one connector per step: the Free plan allows only one custom connector, so remove the previous step's first; on a paid plan, turn on only the step you are testing in each chat so the model doesn't call an older server's tools ([Anthropic: custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)).
 
 ```text
 Give me step-by-step instructions to add this server as a custom connector on my Claude account (once, under Customize → Connectors) and in ChatGPT (as a custom MCP server), and a test prompt for each that should make the model call `greet`. Check the steps against Anthropic's and OpenAI's current docs, because both menus change.
@@ -166,11 +166,11 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 - **C.** A remote server that ChatGPT reaches by URL, with an MCPB bundle for Claude Desktop and claude.ai users
 - **D.** A remote server reached over Streamable HTTP at an HTTPS `/mcp` URL, added once as a connector in each AI app
 
-**3.** A developer has just deployed a new MCP server, and Claude can't use its tools. They don't yet know whether the fault is in the server or in the connector setup. What should they do first? *Choose one.*
+**3.** A developer has just deployed a new MCP server, and OpenCode (Claude) can't use its tools. They don't yet know whether the fault is in the server or in the connector setup. What should they do first? *Choose one.*
 
 - **A.** Call the deployed `/mcp` URL with the MCP Inspector, list the tools and call one, to test the server on its own
-- **B.** Remove the connector from Claude and add it again, because a fresh connection usually clears a failed setup
-- **C.** Rewrite the tool descriptions so that Claude is more likely to call them when the user asks for something
+- **B.** Remove the connector from OpenCode (Claude) and add it again, because a fresh connection usually clears a failed setup
+- **C.** Rewrite the tool descriptions so that OpenCode (Claude) is more likely to call them when the user asks for something
 - **D.** Redeploy the Worker with a newer compatibility date, so the runtime picks up the latest MCP support
 
 **4.** A tutorial shows an MCP client that sends `initialize`, stores an `Mcp-Session-Id` header and reuses it on every call. A developer is building a server to the 2026-07-28 specification. What should the server do about sessions? *Choose one.*
@@ -187,21 +187,21 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 - **C.** Set `readOnlyHint` on `get_time` only, so that the model prefers it for any question that just reads information
 - **D.** Add a `category` field to each tool's output schema, so that the model learns which tool answers time questions
 
-**6.** A learner asks Claude Code to scaffold a Worker. The first deploy fails with an error saying the `compatibilityDate` is in the future. The learner works in Karachi, and it is 2 a.m. local time. What went wrong? *Choose one.*
+**6.** A learner asks OpenCode (Claude Code) to scaffold a Worker. The first deploy fails with an error saying the `compatibilityDate` is in the future. The learner works in Karachi, and it is 2 a.m. local time. What went wrong? *Choose one.*
 
 - **A.** `cf` rejects every date that is less than seven days old, so the date must be set to last week
 - **B.** Compatibility dates must match the date in the account's region, which Cloudflare sets when the account is created
 - **C.** The date was set from the local calendar, which is ahead of UTC, so set `compatibilityDate` to today's date in UTC
 - **D.** The date must be the release date of the installed `cf` version, which the project's lockfile pins
 
-**7.** A developer gives Claude Code a large first task in an unfamiliar repository: "build the MCP server and deploy it". Which way of working best limits the damage a wrong assumption could do? *Choose one.*
+**7.** A developer gives OpenCode (Claude Code) a large first task in an unfamiliar repository: "build the MCP server and deploy it". Which way of working best limits the damage a wrong assumption could do? *Choose one.*
 
 - **A.** Run it in auto mode inside a sandboxed container, then review the full diff and the deploy log once it finishes
 - **B.** Ask for a plan first, read it against the step's requirements, and approve edits before they are made
 - **C.** Let it edit and test freely, but require approval for the final `cf deploy` command only
 - **D.** Split it into small prompts run one after another, and accept each result as soon as its tests pass
 
-**8.** A learner opens the Code tab in Claude Desktop to build step 1. They want Claude to edit the files in their local fork and run `cf dev` on their own machine. What should they choose before sending the first message? *Choose one.*
+**8.** A learner opens the Code tab in Claude Desktop to build step 1. They want OpenCode (Claude) to edit the files in their local fork and run `cf dev` on their own machine. What should they choose before sending the first message? *Choose one.*
 
 - **A.** A Cloud environment, then pick their fork as the repository the session works on
 - **B.** An SSH environment that points at the Cloudflare account which will host the Worker
@@ -210,7 +210,7 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 
 **9.** A student must prove that their stateless server never mixes users' data. Which test gives the strongest evidence? *Choose one.*
 
-- **A.** Calling `greet` once in Claude and once in ChatGPT, and checking that each reply looks correct
+- **A.** Calling `greet` once in OpenCode (Claude) and once in ChatGPT, and checking that each reply looks correct
 - **B.** Sending 20 concurrent `tools/call` requests with different names, and checking each reply has its own name
 - **C.** Running the tests against `cf dev` with one test user, and checking every tool returns the right shape
 - **D.** Turning on Workers logs, and confirming that each request in the traces carries a different request ID
@@ -222,18 +222,18 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 - **C.** Workers start fast, scale with demand and cost almost nothing when idle, with no machine for the client to run
 - **D.** Workers give each request a reserved CPU core and memory, so response times stay flat however many calls arrive
 
-**11.** A teammate says, "Claude is the MCP server, and our Worker is the client that calls it." Which description of the roles is right? *Choose one.*
+**11.** A teammate says, "OpenCode (Claude) is the MCP server, and our Worker is the client that calls it." Which description of the roles is right? *Choose one.*
 
 - **A.** The Worker is the host, because it holds the tools and decides which of them the model may call
-- **B.** Claude is the server, because it receives the user's message and serves the model's answer back
-- **C.** Claude Desktop is the client and claude.ai is the host, so each Claude surface plays a different role
-- **D.** Claude is the host running an MCP client, and the Worker is the server that offers the tools
+- **B.** OpenCode (Claude) is the server, because it receives the user's message and serves the model's answer back
+- **C.** Claude Desktop is the client and claude.ai is the host, so each OpenCode (Claude) surface plays a different role
+- **D.** OpenCode (Claude) is the host running an MCP client, and the Worker is the server that offers the tools
 
-**12.** A learner added their server as a custom connector in claude.ai on their laptop. They also want to call the tool from the Claude app on their phone. What do they need to do? *Choose one.*
+**12.** A learner added their server as a custom connector in claude.ai on their laptop. They also want to call the tool from the OpenCode (Claude) app on their phone. What do they need to do? *Choose one.*
 
-- **A.** Add the same `/mcp` URL again inside the mobile app, as each Claude app keeps its own separate list of connectors
+- **A.** Add the same `/mcp` URL again inside the mobile app, as each OpenCode (Claude) app keeps its own separate list of connectors
 - **B.** Deploy a second copy of the Worker for phones, as a mobile app can't reach the `workers.dev` URL the browser uses
-- **C.** Nothing: a custom connector added once to the Claude account also works in Desktop or the mobile apps
+- **C.** Nothing: a custom connector added once to the OpenCode (Claude) account also works in Desktop or the mobile apps
 - **D.** Package the server as an MCPB bundle and install it on the phone, as the mobile apps can only run local servers
 
 **13.** A client wants a tool that reads files in a folder on each employee's laptop. Their sales assistant already runs as a remote server on Cloudflare Workers. What fits the laptop-files job? *Choose one.*
@@ -246,9 +246,9 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 **14.** The server runs locally with `npm run dev`, and the learner wants to see the tool list and call `greet` before deploying. What should they do? *Choose one.*
 
 - **A.** Point the MCP Inspector at the local `/mcp` URL that `cf dev` prints, then call `greet` there
-- **B.** Deploy first and add the server in Claude, as the Inspector can only connect to servers on a public HTTPS URL
+- **B.** Deploy first and add the server in OpenCode (Claude), as the Inspector can only connect to servers on a public HTTPS URL
 - **C.** Open the local `/mcp` URL in a browser tab, as a plain GET request to it returns the tools the server registered
-- **D.** Ask Claude Code whether the tools look right, as it can read the code and predict how a client would call them
+- **D.** Ask OpenCode (Claude Code) whether the tools look right, as it can read the code and predict how a client would call them
 
 **15.** Under the 2026-07-28 specification, a client wants to know whether a server supports MCP Apps before it shows a widget. How does it find out? *Choose one.*
 
@@ -282,9 +282,9 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 
 **10. C.** Serverless Workers suit traffic that starts small and may grow, with nothing to manage. (A) overstates it: sign-in is code the server adds (Better Auth in step 4), and it doesn't answer this client's traffic question, (B) is wrong, because Workers keep nothing between calls, and (D) is false, because requests share machines under per-request CPU limits rather than reserved cores. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.4 What if a different copy answers the next call?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/)
 
-**11. D.** The AI app is the host, its MCP client opens the connection, and your Worker is the server that answers with tools. (A) gives the Worker the host's job, but the Worker only answers requests and the model chooses which tools to call; (B) mixes up serving a chat with serving MCP: Claude asks your server for tools, it doesn't offer tools to it; and (C) splits one role across two products, when each Claude app is a host that runs its own MCP client. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [17.1 How does an AI app ask a connector for help?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/mcp-in-one-picture/)
+**11. D.** The AI app is the host, its MCP client opens the connection, and your Worker is the server that answers with tools. (A) gives the Worker the host's job, but the Worker only answers requests and the model chooses which tools to call; (B) mixes up serving a chat with serving MCP: OpenCode (Claude) asks your server for tools, it doesn't offer tools to it; and (C) splits one role across two products, when each OpenCode (Claude) app is a host that runs its own MCP client. *Domain 8, Tools and MCP (8.2 MCP Server Development and Integration). Read:* [17.1 How does an AI app ask a connector for help?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/mcp-in-one-picture/)
 
-**12. C.** A custom connector belongs to the Claude account, not to one app, so it follows the learner to Desktop and mobile. (A) repeats work the account already did, since connectors are stored with the account; (B) invents a network limit: the phone reaches the same public HTTPS URL as the browser; and (D) confuses remote and local servers; MCPB bundles are for desktop apps, and this server is remote. *Domain 2, Applications and Integration (2.2 Application Boundary and Surface Behavior). Read:* [17.1 How does an AI app ask a connector for help?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/mcp-in-one-picture/)
+**12. C.** A custom connector belongs to the OpenCode (Claude) account, not to one app, so it follows the learner to Desktop and mobile. (A) repeats work the account already did, since connectors are stored with the account; (B) invents a network limit: the phone reaches the same public HTTPS URL as the browser; and (D) confuses remote and local servers; MCPB bundles are for desktop apps, and this server is remote. *Domain 2, Applications and Integration (2.2 Application Boundary and Surface Behavior). Read:* [17.1 How does an AI app ask a connector for help?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/mcp-in-one-picture/)
 
 **13. A.** Only a process running on the laptop can read the laptop's files, which is the job local servers over stdio are for. (B) runs in Cloudflare's network, where a path on someone's laptop means nothing; (C) also runs in Cloudflare, and copying a laptop folder into it would need a local program anyway; and (D) treats a reach problem as a time problem; the remote server still can't see the laptop's disk. *Domain 1, Agents and Workflows (1.1 Architecture and Runtime Selection). Read:* [17.1 How does an AI app ask a connector for help?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/mcp-in-one-picture/)
 
@@ -304,7 +304,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The server is deployed to your own Cloudflare account and the `/mcp` URL works
 - [ ] It works in claude.ai or Claude Desktop
 - [ ] It works in ChatGPT (custom MCP server)
-- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing the model calling `greet` in **Claude** and **ChatGPT**
+- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing the model calling `greet` in **OpenCode (Claude)** and **ChatGPT**
 - [ ] NOTES.md starts with this step's live `/mcp` URL
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-01-done` and pushed (in GitHub Desktop: **History**, right-click the commit, **Create Tag…**, then **Push origin**)
