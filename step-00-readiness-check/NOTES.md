@@ -9,10 +9,10 @@ Hours: 1
 
 | Tool | Version seen | Note |
 | --- | --- | --- |
-| `node --version` | `v24.17.0` | Below the required 24.22.1 (Node 24 LTS) — upgrade before Step 01, then update this line |
-| `npm --version` | `11.13.0` | Ran via `npm.cmd`; PowerShell's execution policy blocked `npm.ps1` until changed |
+| `node --version` | `v26.15.1` | OK — current Node (meets the Node 24 LTS 24.22.1+ requirement) |
+| `npm --version` | `12.2.3` | OK (PowerShell execution policy fixed so `npm` works directly) |
 | `git --version` | `2.53.0.windows.2` | OK |
-| `npx cf --version` | `1.4.0` | OK — Cloudflare CLI 1.0 (replaces Wrangler); the agent runs it and I approve each command |
+| `npx cf --version` | `1.4.0` (confirm in your terminal) | OK — Cloudflare CLI 1.0 (replaces Wrangler); the agent runs it and I approve each command |
 
 ## Skills available in this environment
 
