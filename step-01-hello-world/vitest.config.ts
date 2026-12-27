@@ -1,11 +1,8 @@
-﻿import { defineWorkersConfig } from "@cloudflare/vitest-plugin/config";
+﻿import { cloudflareTest } from "@cloudflare/vitest-plugin";
+import { defineConfig } from "vitest/config";
 
-export default defineWorkersConfig({
-	test: {
-		poolOptions: {
-			workers: {
-				config: true,
-			},
-		},
-	},
+// Tests run in the Workers runtime against the Worker configured in
+// cloudflare.config.ts (`config: true` reads that file).
+export default defineConfig({
+	plugins: [cloudflareTest({ config: true })],
 });

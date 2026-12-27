@@ -31,6 +31,19 @@ async function callGreet(name: string, id: number): Promise<JsonRpcResponse> {
 	});
 
 	expect(response.status).toBe(200);
+
+	// Streamable HTTP may answer with either plain JSON or a Server-Sent
+	// Events frame; the test accepts both, like a real MCP client.
+	const contentType = response.headers.get("content-type") ?? "";
+	if (contentType.includes("text/event-stream")) {
+		const body = await response.text();
+		const dataLine = body
+			.split("\n")
+			.find((line) => line.startsWith("data: "));
+		expect(dataLine).toBeDefined();
+		return JSON.parse(dataLine!.slice("data: ".length)) as JsonRpcResponse;
+	}
+
 	return (await response.json()) as JsonRpcResponse;
 }
 
@@ -46,14 +59,11 @@ describe("greet tool", () => {
 			const name = names[index];
 			expect(result.error).toBeUndefined();
 			const text = result.result?.content?.[0]?.text ?? "";
-			expect(text).toContain(name);
 
-			// The response must belong to this request, not another concurrent one.
-			for (const other of names) {
-				if (other !== name) {
-					expect(text).not.toContain(other);
-				}
-			}
+			// The response must greet exactly this request's person. A shared
+			// McpServer would have mixed another concurrent name into it.
+			const greeted = text.match(/^Hello, (.+)! Welcome/);
+			expect(greeted?.[1]).toBe(name);
 
 			expect(result.result?.structuredContent).toMatchObject({ name });
 		});

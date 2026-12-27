@@ -4,12 +4,12 @@
 		"lib": ["es2024"],
 		"module": "preserve",
 		"moduleResolution": "bundler",
-		"types": ["node"],
+		"types": ["node", "@cloudflare/vitest-plugin/types"],
 		"strict": true,
 		"noEmit": true,
 		"allowImportingTsExtensions": true,
 		"isolatedModules": true,
 		"skipLibCheck": true
 	},
-	"include": ["src", "test", "cloudflare.config.ts"]
+	"include": ["src", "test", "cloudflare.config.ts", ".cloudflare/types"]
 }
